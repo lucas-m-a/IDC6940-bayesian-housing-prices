@@ -444,7 +444,7 @@
   <meta name="generator" content="quarto-1.4.550">
 
   <meta name="author" content="Lucas Alderfer and Hunter Evans (Advisors: Dr. Cohen and Dr. Seals)">
-  <meta name="dcterms.date" content="2026-12-02">
+  <meta name="dcterms.date" content="2026-12-03">
   <title>Lucas Alderfer and Hunter Evans - Modeling Pinellas Home Prices</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -1174,7 +1174,7 @@ Lucas Alderfer and Hunter Evans (Advisors: Dr. Cohen and Dr. Seals)
 </div>
 </div>
 
-  <p class="date">2026-12-02</p>
+  <p class="date">2026-12-03</p>
 </section>
 <section id="research-question" class="title-slide slide level1 smaller center">
 <h1>Research Question</h1>
@@ -1226,7 +1226,7 @@ Lucas Alderfer and Hunter Evans (Advisors: Dr. Cohen and Dr. Seals)
 <ul>
 <li>There 245,000 data points in our data set. This goes from the years 2000-2015.</li>
 <li>This data covers 27 cities/municipalities.</li>
-<li>Outcome variable: Log of adjusted price (adjusted by Case-Shriller)</li>
+<li>Outcome variable: Log of adjusted price (adjusted by Case-Schiller Index)</li>
 <li>We used 12 predictors.
 <ul>
 <li><strong>Temporal Trends:</strong> Sale Year</li>
@@ -1332,13 +1332,12 @@ Lucas Alderfer and Hunter Evans (Advisors: Dr. Cohen and Dr. Seals)
 <table>
 <caption>Unified Performance and Fit Comparison Across All Modeling Tiers</caption>
 <colgroup>
-<col style="width: 37%">
-<col style="width: 7%">
-<col style="width: 7%">
+<col style="width: 42%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 14%">
 <col style="width: 12%">
-<col style="width: 11%">
-<col style="width: 11%">
-<col style="width: 11%">
+<col style="width: 12%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -1346,7 +1345,6 @@ Lucas Alderfer and Hunter Evans (Advisors: Dr. Cohen and Dr. Seals)
 <th style="text-align: right;">RMSE</th>
 <th style="text-align: right;">MAE</th>
 <th style="text-align: right;">Pseudo R²</th>
-<th style="text-align: right;">AIC</th>
 <th style="text-align: right;">DIC</th>
 <th style="text-align: right;">WAIC</th>
 </tr>
@@ -1357,7 +1355,6 @@ Lucas Alderfer and Hunter Evans (Advisors: Dr. Cohen and Dr. Seals)
 <td style="text-align: right;">0.690</td>
 <td style="text-align: right;">0.461</td>
 <td style="text-align: right;">0.402</td>
-<td style="text-align: right;">514735.1</td>
 <td style="text-align: right;">NA</td>
 <td style="text-align: right;">NA</td>
 </tr>
@@ -1366,18 +1363,16 @@ Lucas Alderfer and Hunter Evans (Advisors: Dr. Cohen and Dr. Seals)
 <td style="text-align: right;">0.679</td>
 <td style="text-align: right;">0.448</td>
 <td style="text-align: right;">0.422</td>
-<td style="text-align: right;">NA</td>
-<td style="text-align: right;">506325.1</td>
-<td style="text-align: right;">503194.1</td>
+<td style="text-align: right;">506326.7</td>
+<td style="text-align: right;">503274.3</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">3. Primary INLA Spatial Model</td>
 <td style="text-align: right;">0.609</td>
 <td style="text-align: right;">0.384</td>
 <td style="text-align: right;">0.534</td>
-<td style="text-align: right;">NA</td>
-<td style="text-align: right;">460295.8</td>
-<td style="text-align: right;">457196.9</td>
+<td style="text-align: right;">460297.5</td>
+<td style="text-align: right;">457199.1</td>
 </tr>
 </tbody>
 </table>
@@ -1391,7 +1386,7 @@ Lucas Alderfer and Hunter Evans (Advisors: Dr. Cohen and Dr. Seals)
 \begin{aligned}
 \widehat{\ln(\text{Price}_i)} = 11.558 &amp;- 0.004 \cdot \text{Sale Year}_i + 0.049 \cdot \text{Frontage (Lake)}_i \\
 &amp;+ 0.332 \cdot \text{Frontage (Bay)}_i + 0.258 \cdot \text{Frontage (Other)}_i + 0.160 \cdot \text{Seawall}_i \\
-&amp;+ 0.000 \cdot \text{CCCL Dist}_i + 0.069 \cdot \text{TB Dist}_i - 0.185 \cdot \text{Quality (Fair)}_i \\
+&amp;+ 0.002 \cdot \text{CCCL Dist}_i + 0.069 \cdot \text{TB Dist}_i - 0.185 \cdot \text{Quality (Fair)}_i \\
 &amp;+ 0.158 \cdot \text{Quality (Above Avg)}_i + 0.203 \cdot \text{Heated Area}_i + 0.028 \cdot \text{Acreage}_i \\
 &amp;+ 0.335 \cdot \text{Barrier Municipality}_i - 0.022 \cdot \text{Stories (2)}_i - 0.057 \cdot \text{Stories (3+)}_i \\
 &amp;+ 0.053 \cdot \text{Foundation}_i + u_{j[i]} + \xi(\mathbf{s}_i)
@@ -1417,7 +1412,7 @@ Lucas Alderfer and Hunter Evans (Advisors: Dr. Cohen and Dr. Seals)
 </section>
 <section id="continuous-factors-interpretation" class="slide level2 smaller">
 <h2>Continuous Factors Interpretation</h2>
-<p>Continuous predictor coefficients were converted using <span class="math inline">\(100(e^\beta_1)\)</span> to show the estimated percentage change in housing prices. Standardized predictors represent a one-standard-deviation increase, while sale year represents a one year increase.</p>
+<p>Continuous predictor coefficients were converted using <span class="math inline">\(100 \times (exp (\beta) - 1)\)</span> to show the estimated percentage change in housing prices. Standardized predictors represent a one-standard-deviation increase, while sale year represents a one year increase.</p>
 <table>
 <colgroup>
 <col style="width: 19%">
@@ -1461,7 +1456,7 @@ Lucas Alderfer and Hunter Evans (Advisors: Dr. Cohen and Dr. Seals)
 <td style="text-align: left;">Distance to CCCL</td>
 <td style="text-align: right;">3,929.47 m</td>
 <td style="text-align: right;">0.0021</td>
-<td style="text-align: center;">[-0.055, 0.058]</td>
+<td style="text-align: center;"><strong>[-0.055, 0.058]</strong></td>
 <td style="text-align: right;">+0.21%</td>
 </tr>
 <tr class="odd">
@@ -1474,7 +1469,7 @@ Lucas Alderfer and Hunter Evans (Advisors: Dr. Cohen and Dr. Seals)
 </tbody>
 </table>
 </section>
-<section id="categorical-factors-interpretation" class="slide level2 scrollable">
+<section id="categorical-factors-interpretation" class="slide level2 smaller">
 <h2>Categorical Factors Interpretation</h2>
 <p>Posterior estimates for categorical predictors in the primary Bayesian hierarchical spatial model. Percentage changes are calculated relative to the corresponding reference category.</p>
 <table>
@@ -1530,35 +1525,59 @@ Lucas Alderfer and Hunter Evans (Advisors: Dr. Cohen and Dr. Seals)
 <td style="text-align: center;">[0.146, 0.171]</td>
 <td style="text-align: right;">+17.12%</td>
 </tr>
-<tr class="even">
+</tbody>
+</table>
+</section>
+<section id="categorical-factors-interpretation-cont." class="slide level2 smaller">
+<h2>Categorical Factors Interpretation (cont.)</h2>
+<p>Posterior estimates for categorical predictors in the primary Bayesian hierarchical spatial model. Percentage changes are calculated relative to the corresponding reference category.</p>
+<table>
+<colgroup>
+<col style="width: 19%">
+<col style="width: 19%">
+<col style="width: 19%">
+<col style="width: 23%">
+<col style="width: 19%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Predictor</th>
+<th style="text-align: left;">Comparison</th>
+<th style="text-align: right;">Posterior Mean (<span class="math inline">\(\beta\)</span>)</th>
+<th style="text-align: center;">95% Credible Interval</th>
+<th style="text-align: right;">Estimated Price Change</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
 <td style="text-align: left;">Foundation footing</td>
 <td style="text-align: left;">Yes vs. no</td>
 <td style="text-align: right;">0.053</td>
 <td style="text-align: center;">[0.039, 0.066]</td>
 <td style="text-align: right;">+5.44%</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">Lake frontage</td>
 <td style="text-align: left;">Lake vs. no frontage</td>
 <td style="text-align: right;">0.049</td>
 <td style="text-align: center;">[0.030, 0.069]</td>
 <td style="text-align: right;">+5.02%</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">Fair construction quality</td>
 <td style="text-align: left;">Fair vs. Average</td>
 <td style="text-align: right;">-0.185</td>
 <td style="text-align: center;">[-0.196, -0.174]</td>
 <td style="text-align: right;">-16.89%</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">Three or more stories</td>
 <td style="text-align: left;">3+ vs. 1 story</td>
 <td style="text-align: right;">-0.057</td>
 <td style="text-align: center;">[-0.085, -0.029]</td>
 <td style="text-align: right;">-5.54%</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">Two stories</td>
 <td style="text-align: left;">2 vs. 1 story</td>
 <td style="text-align: right;">-0.022</td>
