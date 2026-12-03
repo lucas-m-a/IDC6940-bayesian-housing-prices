@@ -1243,11 +1243,11 @@ Lucas Alderfer and Hunter Evans (Advisors: Dr. Cohen and Dr. Seals)
 <li><strong>Baseline Benchmark (No grouping, no space)</strong></li>
 <li><strong>Model Specification:</strong>
 <ul>
-<li><span class="math inline">\(ln({Price}_i) = \Beta_0 + **X_i\Beta** + \epsilon_i\)</span></li>
+<li><span class="math inline">\(ln({Price}_i) = \beta_0 + \mathbf{X_i \beta} + \epsilon_i\)</span></li>
 </ul></li>
 <li><strong>Key Components:</strong>
 <ul>
-<li><span class="math inline">\(\Beta_0 + **X_i\Beta**\)</span>: Global intercept and fixed effects for property traits, coastal proximity and sale year.</li>
+<li><span class="math inline">\(\beta_0 + \mathbf{X_i \beta}\)</span>: Global intercept and fixed effects for property traits, coastal proximity and sale year.</li>
 <li><span class="math inline">\(\epsilon_i\)</span>: Unstructured sale level residual error (no municipality grouping or spatial structure).</li>
 </ul></li>
 </ul>
@@ -1259,11 +1259,11 @@ Lucas Alderfer and Hunter Evans (Advisors: Dr. Cohen and Dr. Seals)
 <li><strong>Accounting for City Level Differences</strong></li>
 <li><strong>Model Specification:</strong>
 <ul>
-<li><span class="math inline">\(ln({Price}_i) = \Beta_0 + **X_i\Beta** + \mu_{j[i]} + \epsilon_i\)</span></li>
+<li><span class="math inline">\(ln({Price}_i) = \beta_0 + \mathbf{X_i \beta} + \mu_{j[i]} + \epsilon_i\)</span></li>
 </ul></li>
 <li><strong>Key Components:</strong>
 <ul>
-<li><span class="math inline">\(\Beta_0 + **X_i\Beta**\)</span>: Global intercept and fixed effects for property traits, coastal proximity and sale year.</li>
+<li><span class="math inline">\(\beta_0 + \mathbf{X_i \beta}\)</span>: Global intercept and fixed effects for property traits, coastal proximity and sale year.</li>
 <li><span class="math inline">\(\mu_{j[i]}\)</span>: Partially pooled random intercept for the property’s municipality (j = 1,…,27).</li>
 <li><span class="math inline">\(\epsilon_i\)</span>: Unstructured sale level residual error (no municipality grouping or spatial structure).</li>
 </ul></li>
@@ -1276,13 +1276,13 @@ Lucas Alderfer and Hunter Evans (Advisors: Dr. Cohen and Dr. Seals)
 <li><strong>Capturing Both City Borders and Smooth Neighborhood Space</strong></li>
 <li><strong>Model Specification:</strong>
 <ul>
-<li><span class="math inline">\(ln({Price}_i) = \Beta_0 + **X_i\Beta** + \mu_{j[i]} + \epsilon_i\)</span></li>
+<li><span class="math inline">\(ln({Price}_i) = \Beta_0 + \mathbf{X_i \beta} + \mu_{j[i]} + \epsilon_i\)</span></li>
 </ul></li>
 <li><strong>Key Components:</strong>
 <ul>
-<li><span class="math inline">\(\Beta_0 + **X_i\Beta**\)</span>: Global intercept and fixed effects for property traits, coastal proximity and sale year.</li>
+<li><span class="math inline">\(\Beta_0 + \mathbf{X_i \beta}\)</span>: Global intercept and fixed effects for property traits, coastal proximity and sale year.</li>
 <li><span class="math inline">\(\mu_{j[i]}\)</span>: Partially pooled random intercept for the property’s municipality (j = 1,…,27).</li>
-<li><span class="math inline">\(\xi(**s**_i)\)</span>: Continuous Matérn SPDE spatial field interpolated across the triangulated mesh vertices.</li>
+<li><span class="math inline">\(\xi(\mathbf{s_i})\)</span>: Continuous Matérn SPDE spatial field interpolated across the triangulated mesh vertices.</li>
 <li><span class="math inline">\(\epsilon_i\)</span>: Unstructured sale level residual error (no municipality grouping or spatial structure).</li>
 </ul></li>
 </ul>
@@ -1340,8 +1340,8 @@ Lucas Alderfer and Hunter Evans (Advisors: Dr. Cohen and Dr. Seals)
 <td style="text-align: right;">0.448</td>
 <td style="text-align: right;">0.422</td>
 <td style="text-align: right;">NA</td>
-<td style="text-align: right;">506325.0</td>
-<td style="text-align: right;">503147.2</td>
+<td style="text-align: right;">506326.0</td>
+<td style="text-align: right;">503202.4</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">3. Primary INLA Spatial Model</td>
@@ -1349,8 +1349,8 @@ Lucas Alderfer and Hunter Evans (Advisors: Dr. Cohen and Dr. Seals)
 <td style="text-align: right;">0.384</td>
 <td style="text-align: right;">0.534</td>
 <td style="text-align: right;">NA</td>
-<td style="text-align: right;">460294.9</td>
-<td style="text-align: right;">457211.5</td>
+<td style="text-align: right;">460295.2</td>
+<td style="text-align: right;">457206.1</td>
 </tr>
 </tbody>
 </table>

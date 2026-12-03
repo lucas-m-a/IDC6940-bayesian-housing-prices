@@ -660,10 +660,10 @@ F-statistic: 1.1e+04 on 15 and 245461 DF,  p-value: &lt; 2.2e-16</code></pre>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>Time used:
-    Pre = 1.7, Running = 36.5, Post = 9.59, Total = 47.8 
+    Pre = 1.72, Running = 58.2, Post = 9.76, Total = 69.6 
 Fixed effects:
                               mean        sd 0.025quant 0.5quant 0.975quant
-(Intercept)                  1.520 10970.563 -23725.049    0.335  23734.317
+(Intercept)                 -0.467 13392.500 -33020.070   -0.199  33017.986
 sale_year_c                 -0.004     0.000     -0.004   -0.004     -0.003
 frontage_groupLake           0.092     0.010      0.073    0.092      0.110
 frontage_groupBay            0.312     0.015      0.283    0.312      0.342
@@ -679,23 +679,23 @@ barrier_municipalityBarrier  0.000    31.623    -62.009    0.000     62.009
 stories_group2              -0.071     0.005     -0.082   -0.071     -0.060
 stories_group3+             -0.119     0.014     -0.147   -0.119     -0.091
 foundation_groupYes          0.132     0.007      0.119    0.132      0.146
-                              mode   kld
-(Intercept)                  2.142 0.028
-sale_year_c                 -0.004 0.000
-frontage_groupLake           0.092 0.000
-frontage_groupBay            0.312 0.000
-frontage_groupOther          0.318 0.000
-seawall_groupYes             0.322 0.000
-cccl_distance_b              0.125 0.000
-tb_distance_b                0.130 0.000
-quality_groupFair           -0.479 0.000
-quality_groupAbove Average   0.268 0.000
-heated_area_b                0.315 0.000
-acreage_b                    0.015 0.000
-barrier_municipalityBarrier  0.000 0.000
-stories_group2              -0.071 0.000
-stories_group3+             -0.119 0.000
-foundation_groupYes          0.132 0.000
+                              mode kld
+(Intercept)                 -0.379   0
+sale_year_c                 -0.004   0
+frontage_groupLake           0.092   0
+frontage_groupBay            0.312   0
+frontage_groupOther          0.318   0
+seawall_groupYes             0.322   0
+cccl_distance_b              0.125   0
+tb_distance_b                0.130   0
+quality_groupFair           -0.479   0
+quality_groupAbove Average   0.268   0
+heated_area_b                0.315   0
+acreage_b                    0.015   0
+barrier_municipalityBarrier  0.000   0
+stories_group2              -0.071   0
+stories_group3+             -0.119   0
+foundation_groupYes          0.132   0
 
 Random effects:
   Name    Model
@@ -706,17 +706,17 @@ Model hyperparameters:
 Precision for the Gaussian observations 2.17 0.006       2.16     2.17
 Precision for city_id                   0.00 0.000       0.00     0.00
                                         0.975quant mode
-Precision for the Gaussian observations       2.19 2.17
+Precision for the Gaussian observations       2.18 2.17
 Precision for city_id                         0.00 0.00
 
-Deviance Information Criterion (DIC) ...............: 506324.98
-Deviance Information Criterion (DIC, saturated) ....: 245524.12
-Effective number of parameters .....................: 41.61
+Deviance Information Criterion (DIC) ...............: 506324.71
+Deviance Information Criterion (DIC, saturated) ....: 245180.83
+Effective number of parameters .....................: 41.01
 
-Watanabe-Akaike information criterion (WAIC) ...: 503196.40
-Effective number of parameters .................: 56.58
+Watanabe-Akaike information criterion (WAIC) ...: 503219.18
+Effective number of parameters .................: 56.86
 
-Marginal log-Likelihood:  -255532.07 
+Marginal log-Likelihood:  -255480.72 
 CPO, PIT is computed 
 Posterior summaries for the linear predictor and the fitted values are computed
 (Posterior marginals needs also 'control.compute=list(return.marginals.predictor=TRUE)')</code></pre>
@@ -725,86 +725,86 @@ Posterior summaries for the linear predictor and the fitted values are computed
 <div class="cell">
 <div class="cell-output cell-output-stdout">
 <pre><code>                                     mean           sd    0.025quant
-(Intercept)                  1.519717e+00 1.097056e+04 -2.372505e+04
-sale_year_c                 -3.831207e-03 2.795973e-04 -4.379470e-03
-frontage_groupLake           9.173355e-02 9.501675e-03  7.310170e-02
-frontage_groupBay            3.124940e-01 1.519466e-02  2.826987e-01
-frontage_groupOther          3.177161e-01 1.032880e-02  2.974624e-01
-seawall_groupYes             3.219899e-01 1.116481e-02  3.000968e-01
-cccl_distance_b              1.251247e-01 2.881237e-03  1.194749e-01
-tb_distance_b                1.302433e-01 3.524853e-03  1.233314e-01
-quality_groupFair           -4.790986e-01 5.164250e-03 -4.892252e-01
-quality_groupAbove Average   2.675840e-01 5.623423e-03  2.565570e-01
-heated_area_b                3.152818e-01 2.290384e-03  3.107906e-01
-acreage_b                    1.484502e-02 1.510747e-03  1.188259e-02
-barrier_municipalityBarrier  2.960896e-08 3.162254e+01 -6.200867e+01
-stories_group2              -7.088216e-02 5.472939e-03 -8.161406e-02
-stories_group3+             -1.191706e-01 1.431385e-02 -1.472387e-01
-foundation_groupYes          1.322515e-01 6.872484e-03  1.187752e-01
+(Intercept)                 -4.674831e-01 1.339250e+04 -3.302007e+04
+sale_year_c                 -3.831207e-03 2.797927e-04 -4.379853e-03
+frontage_groupLake           9.173355e-02 9.508317e-03  7.308867e-02
+frontage_groupBay            3.124940e-01 1.520528e-02  2.826779e-01
+frontage_groupOther          3.177161e-01 1.033602e-02  2.974482e-01
+seawall_groupYes             3.219899e-01 1.117262e-02  3.000815e-01
+cccl_distance_b              1.251247e-01 2.883251e-03  1.194709e-01
+tb_distance_b                1.302433e-01 3.527317e-03  1.233266e-01
+quality_groupFair           -4.790986e-01 5.167860e-03 -4.892323e-01
+quality_groupAbove Average   2.675840e-01 5.627354e-03  2.565493e-01
+heated_area_b                3.152818e-01 2.291985e-03  3.107874e-01
+acreage_b                    1.484502e-02 1.511803e-03  1.188052e-02
+barrier_municipalityBarrier -1.219266e-08 3.162254e+01 -6.200867e+01
+stories_group2              -7.088216e-02 5.476764e-03 -8.162156e-02
+stories_group3+             -1.191706e-01 1.432385e-02 -1.472583e-01
+foundation_groupYes          1.322515e-01 6.877288e-03  1.187658e-01
                                  0.5quant    0.975quant          mode
-(Intercept)                  3.346242e-01  2.373432e+04  2.142087e+00
-sale_year_c                 -3.831207e-03 -3.282944e-03 -3.831207e-03
-frontage_groupLake           9.173355e-02  1.103654e-01  9.173355e-02
-frontage_groupBay            3.124940e-01  3.422892e-01  3.124940e-01
-frontage_groupOther          3.177161e-01  3.379699e-01  3.177161e-01
-seawall_groupYes             3.219899e-01  3.438830e-01  3.219899e-01
-cccl_distance_b              1.251247e-01  1.307745e-01  1.251247e-01
-tb_distance_b                1.302433e-01  1.371552e-01  1.302433e-01
-quality_groupFair           -4.790986e-01 -4.689720e-01 -4.790986e-01
-quality_groupAbove Average   2.675840e-01  2.786110e-01  2.675840e-01
-heated_area_b                3.152818e-01  3.197730e-01  3.152818e-01
-acreage_b                    1.484502e-02  1.780745e-02  1.484502e-02
-barrier_municipalityBarrier  2.960903e-08  6.200867e+01  2.960897e-08
-stories_group2              -7.088216e-02 -6.015027e-02 -7.088216e-02
-stories_group3+             -1.191706e-01 -9.110257e-02 -1.191706e-01
-foundation_groupYes          1.322515e-01  1.457277e-01  1.322515e-01
+(Intercept)                 -1.987804e-01  3.301799e+04 -3.794823e-01
+sale_year_c                 -3.831207e-03 -3.282561e-03 -3.831207e-03
+frontage_groupLake           9.173355e-02  1.103784e-01  9.173355e-02
+frontage_groupBay            3.124940e-01  3.423100e-01  3.124940e-01
+frontage_groupOther          3.177161e-01  3.379841e-01  3.177161e-01
+seawall_groupYes             3.219899e-01  3.438983e-01  3.219899e-01
+cccl_distance_b              1.251247e-01  1.307785e-01  1.251247e-01
+tb_distance_b                1.302433e-01  1.371600e-01  1.302433e-01
+quality_groupFair           -4.790986e-01 -4.689649e-01 -4.790986e-01
+quality_groupAbove Average   2.675840e-01  2.786187e-01  2.675840e-01
+heated_area_b                3.152818e-01  3.197761e-01  3.152818e-01
+acreage_b                    1.484502e-02  1.780952e-02  1.484502e-02
+barrier_municipalityBarrier -1.219260e-08  6.200867e+01 -1.219267e-08
+stories_group2              -7.088216e-02 -6.014276e-02 -7.088216e-02
+stories_group3+             -1.191706e-01 -9.108295e-02 -1.191706e-01
+foundation_groupYes          1.322515e-01  1.457372e-01  1.322515e-01
                                      kld
-(Intercept)                 2.848047e-02
-sale_year_c                 5.485790e-11
-frontage_groupLake          5.485229e-11
-frontage_groupBay           5.484888e-11
-frontage_groupOther         5.486209e-11
-seawall_groupYes            5.485811e-11
-cccl_distance_b             5.485276e-11
-tb_distance_b               5.487034e-11
-quality_groupFair           5.489780e-11
-quality_groupAbove Average  5.485618e-11
-heated_area_b               5.357047e-11
-acreage_b                   5.485442e-11
-barrier_municipalityBarrier 5.526823e-11
-stories_group2              5.486657e-11
-stories_group3+             5.485153e-11
-foundation_groupYes         5.489028e-11</code></pre>
+(Intercept)                 2.107164e-05
+sale_year_c                 5.482457e-11
+frontage_groupLake          5.482365e-11
+frontage_groupBay           5.484731e-11
+frontage_groupOther         5.481794e-11
+seawall_groupYes            5.486488e-11
+cccl_distance_b             5.477615e-11
+tb_distance_b               5.486342e-11
+quality_groupFair           5.430150e-11
+quality_groupAbove Average  5.467001e-11
+heated_area_b               5.481654e-11
+acreage_b                   5.482525e-11
+barrier_municipalityBarrier 5.526817e-11
+stories_group2              5.482609e-11
+stories_group3+             5.482989e-11
+foundation_groupYes         5.483196e-11</code></pre>
 </div>
 <div class="cell-output cell-output-stdout">
-<pre><code>   ID      mean       sd 0.025quant 0.5quant 0.975quant      mode        kld
-1   1 10.168842 10970.56  -23722.63 11.35394   23736.74  9.546473 0.02848047
-2   2 10.371609 10970.60  -23722.47 11.55667   23736.99  9.749308 0.02848025
-3   3 10.039718 10970.56  -23722.76 11.22481   23736.61  9.417348 0.02848047
-4   4 10.411817 10970.56  -23722.38 11.59691   23736.98  9.789448 0.02848047
-5   5  9.774152 10970.56  -23723.02 10.95924   23736.34  9.151782 0.02848047
-6   6  9.915247 10970.56  -23722.88 11.10034   23736.48  9.292877 0.02848047
-7   7  9.822128 10970.56  -23722.97 11.00722   23736.39  9.199758 0.02848047
-8   8  9.692404 10970.56  -23723.10 10.87750   23736.26  9.070034 0.02848047
-9   9 10.277655 10970.60  -23722.56 11.46272   23736.89  9.655354 0.02848025
-10 10 10.697132 10970.60  -23722.14 11.88220   23737.31 10.074830 0.02848025
-11 11  9.550557 10970.56  -23723.25 10.73565   23736.12  8.928187 0.02848047
-12 12  9.802334 10970.56  -23722.99 10.98743   23736.37  9.179964 0.02848047
-13 13 10.074238 10970.60  -23722.77 11.25930   23736.69  9.451937 0.02848025
-14 14 10.031746 10970.60  -23722.81 11.21681   23736.65  9.409444 0.02848025
-15 15  9.683065 10970.56  -23723.11 10.86816   23736.25  9.060695 0.02848047
-16 16  9.727869 10970.56  -23723.07 10.91296   23736.30  9.105500 0.02848047
-17 17  9.459653 10970.56  -23723.34 10.64475   23736.03  8.837283 0.02848047
-18 18 10.110782 10970.60  -23722.73 11.29585   23736.72  9.488480 0.02848025
-19 19  9.980520 10970.60  -23722.86 11.16559   23736.59  9.358219 0.02848025
-20 20  9.828945 10970.56  -23722.97 11.01404   23736.40  9.206575 0.02848047
-21 21  9.744496 10970.56  -23723.05 10.92959   23736.31  9.122127 0.02848047
-22 22  9.665825 10970.56  -23723.13 10.85092   23736.24  9.043455 0.02848047
-23 23 10.457326 10970.60  -23722.38 11.64239   23737.07  9.835025 0.02848025
-24 24  9.540392 10970.56  -23723.26 10.72548   23736.11  8.918022 0.02848047
-25 25  9.291386 10970.56  -23723.51 10.47648   23735.86  8.669016 0.02848047
-26 26 10.313361 10970.56  -23722.48 11.49845   23736.88  9.690991 0.02848047
-27 27 10.308539 10970.60  -23722.53 11.49361   23736.92  9.686238 0.02848025</code></pre>
+<pre><code>   ID     mean       sd 0.025quant 0.5quant 0.975quant     mode          kld
+1   1 12.15604 13392.50  -33006.30 11.88734   33031.76 12.06804 2.107164e-05
+2   2 12.35881 13392.49  -33006.06 12.09012   33031.92 12.27081 2.104043e-05
+3   3 12.02692 13392.50  -33006.43 11.75822   33031.63 11.93892 2.107164e-05
+4   4 12.39902 13392.50  -33006.05 12.13031   33032.00 12.31102 2.107164e-05
+5   5 11.76135 13392.50  -33006.69 11.49265   33031.36 11.67335 2.107164e-05
+6   6 11.90245 13392.50  -33006.55 11.63374   33031.51 11.81445 2.107164e-05
+7   7 11.80933 13392.50  -33006.64 11.54063   33031.41 11.72133 2.107164e-05
+8   8 11.67960 13392.50  -33006.77 11.41090   33031.28 11.59160 2.107164e-05
+9   9 12.26486 13392.49  -33006.15 11.99617   33031.83 12.17686 2.104043e-05
+10 10 12.68434 13392.49  -33005.73 12.41564   33032.25 12.59633 2.104043e-05
+11 11 11.53776 13392.50  -33006.92 11.26905   33031.14 11.44976 2.107164e-05
+12 12 11.78953 13392.50  -33006.66 11.52083   33031.39 11.70153 2.107164e-05
+13 13 12.06144 13392.49  -33006.35 11.79275   33031.63 11.97344 2.104043e-05
+14 14 12.01895 13392.49  -33006.39 11.75026   33031.58 11.93095 2.104043e-05
+15 15 11.67026 13392.50  -33006.78 11.40156   33031.27 11.58226 2.107164e-05
+16 16 11.71507 13392.50  -33006.74 11.44637   33031.32 11.62707 2.107164e-05
+17 17 11.44685 13392.50  -33007.01 11.17815   33031.05 11.35885 2.107164e-05
+18 18 12.09799 13392.49  -33006.32 11.82929   33031.66 12.00998 2.104043e-05
+19 19 11.96772 13392.49  -33006.45 11.69903   33031.53 11.87972 2.104043e-05
+20 20 11.81615 13392.50  -33006.64 11.54744   33031.42 11.72814 2.107164e-05
+21 21 11.73170 13392.50  -33006.72 11.46299   33031.33 11.64370 2.107164e-05
+22 22 11.65303 13392.50  -33006.80 11.38432   33031.26 11.56502 2.107164e-05
+23 23 12.44453 13392.49  -33005.97 12.17584   33032.01 12.35653 2.104043e-05
+24 24 11.52759 13392.50  -33006.93 11.25889   33031.13 11.43959 2.107164e-05
+25 25 11.27859 13392.50  -33007.17 11.00988   33030.88 11.19059 2.107164e-05
+26 26 12.30056 13392.50  -33006.15 12.03186   33031.90 12.21256 2.107164e-05
+27 27 12.29574 13392.49  -33006.12 12.02705   33031.86 12.20774 2.104043e-05</code></pre>
 </div>
 </div>
 <div class="cell">
@@ -823,7 +823,7 @@ foundation_groupYes         5.489028e-11</code></pre>
 <pre><code># A tibble: 1 × 4
   Model                  N     DIC    WAIC
   &lt;chr&gt;              &lt;int&gt;   &lt;dbl&gt;   &lt;dbl&gt;
-1 INLA municipality 245477 506325. 503196.</code></pre>
+1 INLA municipality 245477 506325. 503219.</code></pre>
 </div>
 </div>
 <div class="cell">
@@ -1014,22 +1014,22 @@ foundation_groupYes         5.489028e-11</code></pre>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>Time used:
-    Pre = 1.67, Running = 52.6, Post = 19.6, Total = 73.9 
+    Pre = 1.71, Running = 50.1, Post = 19.7, Total = 71.6 
 Fixed effects:
                               mean    sd 0.025quant 0.5quant 0.975quant   mode
-intercept                   11.559 0.061     11.440   11.558     11.683 11.558
+intercept                   11.559 0.060     11.442   11.559     11.678 11.559
 sale_year_c                 -0.004 0.000     -0.004   -0.004     -0.003 -0.004
 frontage_Lake                0.049 0.010      0.030    0.049      0.069  0.049
 frontage_Bay                 0.332 0.017      0.299    0.332      0.365  0.332
 frontage_Other               0.258 0.012      0.235    0.258      0.281  0.258
 seawall_groupYes             0.160 0.012      0.136    0.160      0.184  0.160
-cccl_distance_b              0.002 0.029     -0.056    0.002      0.058  0.002
-tb_distance_b                0.070 0.031      0.009    0.070      0.132  0.070
+cccl_distance_b              0.002 0.029     -0.055    0.002      0.058  0.002
+tb_distance_b                0.071 0.031      0.009    0.071      0.132  0.071
 quality_groupFair           -0.185 0.006     -0.196   -0.185     -0.174 -0.185
 quality_groupAbove.Average   0.158 0.006      0.146    0.158      0.171  0.158
 heated_area_b                0.203 0.002      0.198    0.203      0.208  0.203
 acreage_b                    0.028 0.002      0.025    0.028      0.031  0.028
-barrier_municipalityBarrier  0.338 0.120      0.106    0.336      0.579  0.336
+barrier_municipalityBarrier  0.339 0.118      0.109    0.338      0.573  0.338
 stories_group2              -0.022 0.006     -0.033   -0.022     -0.011 -0.022
 stories_group3.             -0.057 0.014     -0.085   -0.057     -0.029 -0.057
 foundation_groupYes          0.053 0.007      0.039    0.053      0.066  0.053
@@ -1058,24 +1058,24 @@ Random effects:
 
 Model hyperparameters:
                                             mean     sd 0.025quant 0.5quant
-Precision for the Gaussian observations    2.656  0.008      2.640    2.656
-Precision for site_city                   22.698 10.069      6.626   21.471
-Range for spatial_field                 1556.485 67.377   1429.001 1554.705
-Stdev for spatial_field                    0.398  0.012      0.375    0.397
+Precision for the Gaussian observations    2.653  0.008      2.636    2.654
+Precision for site_city                   15.171  5.228      6.219   14.726
+Range for spatial_field                 1480.066 66.071   1345.146 1481.656
+Stdev for spatial_field                    0.396  0.012      0.373    0.396
                                         0.975quant     mode
-Precision for the Gaussian observations      2.670    2.657
-Precision for site_city                     44.468   17.856
-Range for spatial_field                   1694.245 1550.457
-Stdev for spatial_field                      0.423    0.397
+Precision for the Gaussian observations      2.667    2.656
+Precision for site_city                     26.123   13.856
+Range for spatial_field                   1604.262 1493.328
+Stdev for spatial_field                      0.419    0.396
 
-Deviance Information Criterion (DIC) ...............: 460301.96
-Deviance Information Criterion (DIC, saturated) ....: 248976.07
-Effective number of parameters .....................: 3461.49
+Deviance Information Criterion (DIC) ...............: 460300.91
+Deviance Information Criterion (DIC, saturated) ....: 249028.31
+Effective number of parameters .....................: 3457.86
 
-Watanabe-Akaike information criterion (WAIC) ...: 457199.91
-Effective number of parameters .................: 3614.17
+Watanabe-Akaike information criterion (WAIC) ...: 457191.97
+Effective number of parameters .................: 3609.38
 
-Marginal log-Likelihood:  -232581.28 
+Marginal log-Likelihood:  -232582.24 
 CPO, PIT is computed 
 Posterior summaries for the linear predictor and the fitted values are computed
 (Posterior marginals needs also 'control.compute=list(return.marginals.predictor=TRUE)')</code></pre>
@@ -1105,12 +1105,12 @@ Posterior summaries for the linear predictor and the fitted values are computed
 <table class="table table-sm table-striped small">
 <caption>Unified Performance and Fit Comparison Across All Modeling Tiers</caption>
 <colgroup>
-<col style="width: 38%">
+<col style="width: 37%">
 <col style="width: 7%">
 <col style="width: 7%">
 <col style="width: 12%">
 <col style="width: 11%">
-<col style="width: 9%">
+<col style="width: 11%">
 <col style="width: 11%">
 </colgroup>
 <thead>
@@ -1140,8 +1140,8 @@ Posterior summaries for the linear predictor and the fitted values are computed
 <td style="text-align: right;">0.448</td>
 <td style="text-align: right;">0.422</td>
 <td style="text-align: right;">NA</td>
-<td style="text-align: right;">506325</td>
-<td style="text-align: right;">503196.4</td>
+<td style="text-align: right;">506324.7</td>
+<td style="text-align: right;">503219.2</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">3. Primary INLA Spatial Model</td>
@@ -1149,8 +1149,8 @@ Posterior summaries for the linear predictor and the fitted values are computed
 <td style="text-align: right;">0.384</td>
 <td style="text-align: right;">0.534</td>
 <td style="text-align: right;">NA</td>
-<td style="text-align: right;">460302</td>
-<td style="text-align: right;">457199.9</td>
+<td style="text-align: right;">460300.9</td>
+<td style="text-align: right;">457192.0</td>
 </tr>
 </tbody>
 </table>
@@ -1263,7 +1263,7 @@ Posterior summaries for the linear predictor and the fitted values are computed
 <td style="text-align: left;">(Intercept)</td>
 <td style="text-align: right;">11.1680</td>
 <td style="text-align: left;">TRUE</td>
-<td style="text-align: right;">1.5197</td>
+<td style="text-align: right;">-0.4675</td>
 <td style="text-align: left;">FALSE</td>
 <td style="text-align: right;">NA</td>
 <td style="text-align: left;">NA</td>
@@ -1319,7 +1319,7 @@ Posterior summaries for the linear predictor and the fitted values are computed
 <td style="text-align: left;">TRUE</td>
 <td style="text-align: right;">0.1251</td>
 <td style="text-align: left;">TRUE</td>
-<td style="text-align: right;">0.0015</td>
+<td style="text-align: right;">0.0020</td>
 <td style="text-align: left;">FALSE</td>
 </tr>
 <tr class="even">
@@ -1328,7 +1328,7 @@ Posterior summaries for the linear predictor and the fitted values are computed
 <td style="text-align: left;">TRUE</td>
 <td style="text-align: right;">0.1302</td>
 <td style="text-align: left;">TRUE</td>
-<td style="text-align: right;">0.0703</td>
+<td style="text-align: right;">0.0706</td>
 <td style="text-align: left;">TRUE</td>
 </tr>
 <tr class="odd">
@@ -1373,7 +1373,7 @@ Posterior summaries for the linear predictor and the fitted values are computed
 <td style="text-align: left;">TRUE</td>
 <td style="text-align: right;">0.0000</td>
 <td style="text-align: left;">FALSE</td>
-<td style="text-align: right;">0.3379</td>
+<td style="text-align: right;">0.3388</td>
 <td style="text-align: left;">TRUE</td>
 </tr>
 <tr class="even">
@@ -2090,123 +2090,123 @@ Wikle, Christopher K., Andrew Zammit-Mangion, and Noel A. C. Cressie. 2019. <em>
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">(Intercept)</td>
-<td style="text-align: right;">1.5197172</td>
-<td style="text-align: right;">1.097056e+04</td>
-<td style="text-align: right;">-2.372505e+04</td>
-<td style="text-align: right;">0.3346242</td>
-<td style="text-align: right;">23734.3165173</td>
-<td style="text-align: right;">2.1420870</td>
-<td style="text-align: right;">0.0284805</td>
+<td style="text-align: right;">-0.4674831</td>
+<td style="text-align: right;">1.339250e+04</td>
+<td style="text-align: right;">-3.302007e+04</td>
+<td style="text-align: right;">-0.1987804</td>
+<td style="text-align: right;">33017.9856011</td>
+<td style="text-align: right;">-0.3794823</td>
+<td style="text-align: right;">2.11e-05</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">sale_year_c</td>
 <td style="text-align: right;">-0.0038312</td>
-<td style="text-align: right;">2.796000e-04</td>
-<td style="text-align: right;">-4.379500e-03</td>
+<td style="text-align: right;">2.798000e-04</td>
+<td style="text-align: right;">-4.379900e-03</td>
 <td style="text-align: right;">-0.0038312</td>
-<td style="text-align: right;">-0.0032829</td>
+<td style="text-align: right;">-0.0032826</td>
 <td style="text-align: right;">-0.0038312</td>
-<td style="text-align: right;">0.0000000</td>
+<td style="text-align: right;">0.00e+00</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">frontage_groupLake</td>
 <td style="text-align: right;">0.0917336</td>
-<td style="text-align: right;">9.501700e-03</td>
-<td style="text-align: right;">7.310170e-02</td>
+<td style="text-align: right;">9.508300e-03</td>
+<td style="text-align: right;">7.308870e-02</td>
 <td style="text-align: right;">0.0917336</td>
-<td style="text-align: right;">0.1103654</td>
+<td style="text-align: right;">0.1103784</td>
 <td style="text-align: right;">0.0917336</td>
-<td style="text-align: right;">0.0000000</td>
+<td style="text-align: right;">0.00e+00</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">frontage_groupBay</td>
 <td style="text-align: right;">0.3124940</td>
-<td style="text-align: right;">1.519470e-02</td>
-<td style="text-align: right;">2.826987e-01</td>
+<td style="text-align: right;">1.520530e-02</td>
+<td style="text-align: right;">2.826779e-01</td>
 <td style="text-align: right;">0.3124940</td>
-<td style="text-align: right;">0.3422892</td>
+<td style="text-align: right;">0.3423100</td>
 <td style="text-align: right;">0.3124940</td>
-<td style="text-align: right;">0.0000000</td>
+<td style="text-align: right;">0.00e+00</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">frontage_groupOther</td>
 <td style="text-align: right;">0.3177161</td>
-<td style="text-align: right;">1.032880e-02</td>
-<td style="text-align: right;">2.974624e-01</td>
+<td style="text-align: right;">1.033600e-02</td>
+<td style="text-align: right;">2.974482e-01</td>
 <td style="text-align: right;">0.3177161</td>
-<td style="text-align: right;">0.3379699</td>
+<td style="text-align: right;">0.3379841</td>
 <td style="text-align: right;">0.3177161</td>
-<td style="text-align: right;">0.0000000</td>
+<td style="text-align: right;">0.00e+00</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">seawall_groupYes</td>
 <td style="text-align: right;">0.3219899</td>
-<td style="text-align: right;">1.116480e-02</td>
-<td style="text-align: right;">3.000968e-01</td>
+<td style="text-align: right;">1.117260e-02</td>
+<td style="text-align: right;">3.000815e-01</td>
 <td style="text-align: right;">0.3219899</td>
-<td style="text-align: right;">0.3438830</td>
+<td style="text-align: right;">0.3438983</td>
 <td style="text-align: right;">0.3219899</td>
-<td style="text-align: right;">0.0000000</td>
+<td style="text-align: right;">0.00e+00</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">cccl_distance_b</td>
 <td style="text-align: right;">0.1251247</td>
-<td style="text-align: right;">2.881200e-03</td>
-<td style="text-align: right;">1.194749e-01</td>
+<td style="text-align: right;">2.883300e-03</td>
+<td style="text-align: right;">1.194709e-01</td>
 <td style="text-align: right;">0.1251247</td>
-<td style="text-align: right;">0.1307745</td>
+<td style="text-align: right;">0.1307785</td>
 <td style="text-align: right;">0.1251247</td>
-<td style="text-align: right;">0.0000000</td>
+<td style="text-align: right;">0.00e+00</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">tb_distance_b</td>
 <td style="text-align: right;">0.1302433</td>
-<td style="text-align: right;">3.524900e-03</td>
-<td style="text-align: right;">1.233314e-01</td>
+<td style="text-align: right;">3.527300e-03</td>
+<td style="text-align: right;">1.233266e-01</td>
 <td style="text-align: right;">0.1302433</td>
-<td style="text-align: right;">0.1371552</td>
+<td style="text-align: right;">0.1371600</td>
 <td style="text-align: right;">0.1302433</td>
-<td style="text-align: right;">0.0000000</td>
+<td style="text-align: right;">0.00e+00</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">quality_groupFair</td>
 <td style="text-align: right;">-0.4790986</td>
-<td style="text-align: right;">5.164300e-03</td>
-<td style="text-align: right;">-4.892252e-01</td>
+<td style="text-align: right;">5.167900e-03</td>
+<td style="text-align: right;">-4.892323e-01</td>
 <td style="text-align: right;">-0.4790986</td>
-<td style="text-align: right;">-0.4689720</td>
+<td style="text-align: right;">-0.4689649</td>
 <td style="text-align: right;">-0.4790986</td>
-<td style="text-align: right;">0.0000000</td>
+<td style="text-align: right;">0.00e+00</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">quality_groupAbove Average</td>
 <td style="text-align: right;">0.2675840</td>
-<td style="text-align: right;">5.623400e-03</td>
-<td style="text-align: right;">2.565570e-01</td>
+<td style="text-align: right;">5.627400e-03</td>
+<td style="text-align: right;">2.565493e-01</td>
 <td style="text-align: right;">0.2675840</td>
-<td style="text-align: right;">0.2786110</td>
+<td style="text-align: right;">0.2786187</td>
 <td style="text-align: right;">0.2675840</td>
-<td style="text-align: right;">0.0000000</td>
+<td style="text-align: right;">0.00e+00</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">heated_area_b</td>
 <td style="text-align: right;">0.3152818</td>
-<td style="text-align: right;">2.290400e-03</td>
-<td style="text-align: right;">3.107906e-01</td>
+<td style="text-align: right;">2.292000e-03</td>
+<td style="text-align: right;">3.107874e-01</td>
 <td style="text-align: right;">0.3152818</td>
-<td style="text-align: right;">0.3197730</td>
+<td style="text-align: right;">0.3197761</td>
 <td style="text-align: right;">0.3152818</td>
-<td style="text-align: right;">0.0000000</td>
+<td style="text-align: right;">0.00e+00</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">acreage_b</td>
 <td style="text-align: right;">0.0148450</td>
-<td style="text-align: right;">1.510700e-03</td>
-<td style="text-align: right;">1.188260e-02</td>
+<td style="text-align: right;">1.511800e-03</td>
+<td style="text-align: right;">1.188050e-02</td>
 <td style="text-align: right;">0.0148450</td>
-<td style="text-align: right;">0.0178074</td>
+<td style="text-align: right;">0.0178095</td>
 <td style="text-align: right;">0.0148450</td>
-<td style="text-align: right;">0.0000000</td>
+<td style="text-align: right;">0.00e+00</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">barrier_municipalityBarrier</td>
@@ -2214,39 +2214,39 @@ Wikle, Christopher K., Andrew Zammit-Mangion, and Noel A. C. Cressie. 2019. <em>
 <td style="text-align: right;">3.162254e+01</td>
 <td style="text-align: right;">-6.200867e+01</td>
 <td style="text-align: right;">0.0000000</td>
-<td style="text-align: right;">62.0086676</td>
+<td style="text-align: right;">62.0086679</td>
 <td style="text-align: right;">0.0000000</td>
-<td style="text-align: right;">0.0000000</td>
+<td style="text-align: right;">0.00e+00</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">stories_group2</td>
 <td style="text-align: right;">-0.0708822</td>
-<td style="text-align: right;">5.472900e-03</td>
-<td style="text-align: right;">-8.161410e-02</td>
+<td style="text-align: right;">5.476800e-03</td>
+<td style="text-align: right;">-8.162160e-02</td>
 <td style="text-align: right;">-0.0708822</td>
-<td style="text-align: right;">-0.0601503</td>
+<td style="text-align: right;">-0.0601428</td>
 <td style="text-align: right;">-0.0708822</td>
-<td style="text-align: right;">0.0000000</td>
+<td style="text-align: right;">0.00e+00</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">stories_group3+</td>
 <td style="text-align: right;">-0.1191706</td>
-<td style="text-align: right;">1.431380e-02</td>
-<td style="text-align: right;">-1.472387e-01</td>
+<td style="text-align: right;">1.432390e-02</td>
+<td style="text-align: right;">-1.472583e-01</td>
 <td style="text-align: right;">-0.1191706</td>
-<td style="text-align: right;">-0.0911026</td>
+<td style="text-align: right;">-0.0910829</td>
 <td style="text-align: right;">-0.1191706</td>
-<td style="text-align: right;">0.0000000</td>
+<td style="text-align: right;">0.00e+00</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">foundation_groupYes</td>
 <td style="text-align: right;">0.1322515</td>
-<td style="text-align: right;">6.872500e-03</td>
-<td style="text-align: right;">1.187752e-01</td>
+<td style="text-align: right;">6.877300e-03</td>
+<td style="text-align: right;">1.187658e-01</td>
 <td style="text-align: right;">0.1322515</td>
-<td style="text-align: right;">0.1457277</td>
+<td style="text-align: right;">0.1457372</td>
 <td style="text-align: right;">0.1322515</td>
-<td style="text-align: right;">0.0000000</td>
+<td style="text-align: right;">0.00e+00</td>
 </tr>
 </tbody>
 </table>
@@ -2264,13 +2264,13 @@ Wikle, Christopher K., Andrew Zammit-Mangion, and Noel A. C. Cressie. 2019. <em>
 <table class="table table-sm table-striped small">
 <colgroup>
 <col style="width: 4%">
-<col style="width: 13%">
+<col style="width: 12%">
 <col style="width: 12%">
 <col style="width: 15%">
 <col style="width: 12%">
 <col style="width: 15%">
-<col style="width: 13%">
-<col style="width: 13%">
+<col style="width: 12%">
+<col style="width: 12%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -2287,273 +2287,273 @@ Wikle, Christopher K., Andrew Zammit-Mangion, and Noel A. C. Cressie. 2019. <em>
 <tbody>
 <tr class="odd">
 <td style="text-align: right;">1</td>
-<td style="text-align: right;">10.168842</td>
-<td style="text-align: right;">10970.56</td>
-<td style="text-align: right;">-23722.63</td>
-<td style="text-align: right;">11.35394</td>
-<td style="text-align: right;">23736.74</td>
-<td style="text-align: right;">9.546473</td>
-<td style="text-align: right;">0.0284805</td>
+<td style="text-align: right;">12.15604</td>
+<td style="text-align: right;">13392.50</td>
+<td style="text-align: right;">-33006.30</td>
+<td style="text-align: right;">11.88734</td>
+<td style="text-align: right;">33031.76</td>
+<td style="text-align: right;">12.06804</td>
+<td style="text-align: right;">2.11e-05</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">2</td>
-<td style="text-align: right;">10.371609</td>
-<td style="text-align: right;">10970.60</td>
-<td style="text-align: right;">-23722.47</td>
-<td style="text-align: right;">11.55668</td>
-<td style="text-align: right;">23736.99</td>
-<td style="text-align: right;">9.749308</td>
-<td style="text-align: right;">0.0284803</td>
+<td style="text-align: right;">12.35881</td>
+<td style="text-align: right;">13392.49</td>
+<td style="text-align: right;">-33006.06</td>
+<td style="text-align: right;">12.09012</td>
+<td style="text-align: right;">33031.92</td>
+<td style="text-align: right;">12.27081</td>
+<td style="text-align: right;">2.10e-05</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">3</td>
-<td style="text-align: right;">10.039718</td>
-<td style="text-align: right;">10970.56</td>
-<td style="text-align: right;">-23722.76</td>
-<td style="text-align: right;">11.22481</td>
-<td style="text-align: right;">23736.61</td>
-<td style="text-align: right;">9.417348</td>
-<td style="text-align: right;">0.0284805</td>
+<td style="text-align: right;">12.02692</td>
+<td style="text-align: right;">13392.50</td>
+<td style="text-align: right;">-33006.43</td>
+<td style="text-align: right;">11.75822</td>
+<td style="text-align: right;">33031.63</td>
+<td style="text-align: right;">11.93892</td>
+<td style="text-align: right;">2.11e-05</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">4</td>
-<td style="text-align: right;">10.411817</td>
-<td style="text-align: right;">10970.56</td>
-<td style="text-align: right;">-23722.38</td>
-<td style="text-align: right;">11.59691</td>
-<td style="text-align: right;">23736.98</td>
-<td style="text-align: right;">9.789447</td>
-<td style="text-align: right;">0.0284805</td>
+<td style="text-align: right;">12.39902</td>
+<td style="text-align: right;">13392.50</td>
+<td style="text-align: right;">-33006.05</td>
+<td style="text-align: right;">12.13031</td>
+<td style="text-align: right;">33032.00</td>
+<td style="text-align: right;">12.31102</td>
+<td style="text-align: right;">2.11e-05</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">5</td>
-<td style="text-align: right;">9.774152</td>
-<td style="text-align: right;">10970.56</td>
-<td style="text-align: right;">-23723.02</td>
-<td style="text-align: right;">10.95924</td>
-<td style="text-align: right;">23736.34</td>
-<td style="text-align: right;">9.151782</td>
-<td style="text-align: right;">0.0284805</td>
+<td style="text-align: right;">11.76135</td>
+<td style="text-align: right;">13392.50</td>
+<td style="text-align: right;">-33006.69</td>
+<td style="text-align: right;">11.49265</td>
+<td style="text-align: right;">33031.36</td>
+<td style="text-align: right;">11.67335</td>
+<td style="text-align: right;">2.11e-05</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">6</td>
-<td style="text-align: right;">9.915247</td>
-<td style="text-align: right;">10970.56</td>
-<td style="text-align: right;">-23722.88</td>
-<td style="text-align: right;">11.10034</td>
-<td style="text-align: right;">23736.48</td>
-<td style="text-align: right;">9.292877</td>
-<td style="text-align: right;">0.0284805</td>
+<td style="text-align: right;">11.90245</td>
+<td style="text-align: right;">13392.50</td>
+<td style="text-align: right;">-33006.55</td>
+<td style="text-align: right;">11.63374</td>
+<td style="text-align: right;">33031.51</td>
+<td style="text-align: right;">11.81445</td>
+<td style="text-align: right;">2.11e-05</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">7</td>
-<td style="text-align: right;">9.822128</td>
-<td style="text-align: right;">10970.56</td>
-<td style="text-align: right;">-23722.97</td>
-<td style="text-align: right;">11.00722</td>
-<td style="text-align: right;">23736.39</td>
-<td style="text-align: right;">9.199758</td>
-<td style="text-align: right;">0.0284805</td>
+<td style="text-align: right;">11.80933</td>
+<td style="text-align: right;">13392.50</td>
+<td style="text-align: right;">-33006.64</td>
+<td style="text-align: right;">11.54063</td>
+<td style="text-align: right;">33031.41</td>
+<td style="text-align: right;">11.72133</td>
+<td style="text-align: right;">2.11e-05</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">8</td>
-<td style="text-align: right;">9.692404</td>
-<td style="text-align: right;">10970.56</td>
-<td style="text-align: right;">-23723.10</td>
-<td style="text-align: right;">10.87750</td>
-<td style="text-align: right;">23736.26</td>
-<td style="text-align: right;">9.070034</td>
-<td style="text-align: right;">0.0284805</td>
+<td style="text-align: right;">11.67960</td>
+<td style="text-align: right;">13392.50</td>
+<td style="text-align: right;">-33006.77</td>
+<td style="text-align: right;">11.41090</td>
+<td style="text-align: right;">33031.28</td>
+<td style="text-align: right;">11.59160</td>
+<td style="text-align: right;">2.11e-05</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">9</td>
-<td style="text-align: right;">10.277655</td>
-<td style="text-align: right;">10970.60</td>
-<td style="text-align: right;">-23722.56</td>
-<td style="text-align: right;">11.46272</td>
-<td style="text-align: right;">23736.89</td>
-<td style="text-align: right;">9.655354</td>
-<td style="text-align: right;">0.0284803</td>
+<td style="text-align: right;">12.26486</td>
+<td style="text-align: right;">13392.49</td>
+<td style="text-align: right;">-33006.15</td>
+<td style="text-align: right;">11.99617</td>
+<td style="text-align: right;">33031.83</td>
+<td style="text-align: right;">12.17686</td>
+<td style="text-align: right;">2.10e-05</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">10</td>
-<td style="text-align: right;">10.697131</td>
-<td style="text-align: right;">10970.60</td>
-<td style="text-align: right;">-23722.14</td>
-<td style="text-align: right;">11.88220</td>
-<td style="text-align: right;">23737.31</td>
-<td style="text-align: right;">10.074830</td>
-<td style="text-align: right;">0.0284803</td>
+<td style="text-align: right;">12.68434</td>
+<td style="text-align: right;">13392.49</td>
+<td style="text-align: right;">-33005.73</td>
+<td style="text-align: right;">12.41564</td>
+<td style="text-align: right;">33032.25</td>
+<td style="text-align: right;">12.59633</td>
+<td style="text-align: right;">2.10e-05</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">11</td>
-<td style="text-align: right;">9.550557</td>
-<td style="text-align: right;">10970.56</td>
-<td style="text-align: right;">-23723.25</td>
-<td style="text-align: right;">10.73565</td>
-<td style="text-align: right;">23736.12</td>
-<td style="text-align: right;">8.928187</td>
-<td style="text-align: right;">0.0284805</td>
+<td style="text-align: right;">11.53776</td>
+<td style="text-align: right;">13392.50</td>
+<td style="text-align: right;">-33006.92</td>
+<td style="text-align: right;">11.26905</td>
+<td style="text-align: right;">33031.14</td>
+<td style="text-align: right;">11.44976</td>
+<td style="text-align: right;">2.11e-05</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">12</td>
-<td style="text-align: right;">9.802334</td>
-<td style="text-align: right;">10970.56</td>
-<td style="text-align: right;">-23722.99</td>
-<td style="text-align: right;">10.98743</td>
-<td style="text-align: right;">23736.37</td>
-<td style="text-align: right;">9.179964</td>
-<td style="text-align: right;">0.0284805</td>
+<td style="text-align: right;">11.78953</td>
+<td style="text-align: right;">13392.50</td>
+<td style="text-align: right;">-33006.66</td>
+<td style="text-align: right;">11.52083</td>
+<td style="text-align: right;">33031.39</td>
+<td style="text-align: right;">11.70153</td>
+<td style="text-align: right;">2.11e-05</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">13</td>
-<td style="text-align: right;">10.074238</td>
-<td style="text-align: right;">10970.60</td>
-<td style="text-align: right;">-23722.77</td>
-<td style="text-align: right;">11.25930</td>
-<td style="text-align: right;">23736.69</td>
-<td style="text-align: right;">9.451937</td>
-<td style="text-align: right;">0.0284803</td>
+<td style="text-align: right;">12.06144</td>
+<td style="text-align: right;">13392.49</td>
+<td style="text-align: right;">-33006.35</td>
+<td style="text-align: right;">11.79275</td>
+<td style="text-align: right;">33031.63</td>
+<td style="text-align: right;">11.97344</td>
+<td style="text-align: right;">2.10e-05</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">14</td>
-<td style="text-align: right;">10.031746</td>
-<td style="text-align: right;">10970.60</td>
-<td style="text-align: right;">-23722.81</td>
-<td style="text-align: right;">11.21681</td>
-<td style="text-align: right;">23736.65</td>
-<td style="text-align: right;">9.409444</td>
-<td style="text-align: right;">0.0284803</td>
+<td style="text-align: right;">12.01895</td>
+<td style="text-align: right;">13392.49</td>
+<td style="text-align: right;">-33006.39</td>
+<td style="text-align: right;">11.75026</td>
+<td style="text-align: right;">33031.58</td>
+<td style="text-align: right;">11.93095</td>
+<td style="text-align: right;">2.10e-05</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">15</td>
-<td style="text-align: right;">9.683065</td>
-<td style="text-align: right;">10970.56</td>
-<td style="text-align: right;">-23723.11</td>
-<td style="text-align: right;">10.86816</td>
-<td style="text-align: right;">23736.25</td>
-<td style="text-align: right;">9.060695</td>
-<td style="text-align: right;">0.0284805</td>
+<td style="text-align: right;">11.67026</td>
+<td style="text-align: right;">13392.50</td>
+<td style="text-align: right;">-33006.78</td>
+<td style="text-align: right;">11.40156</td>
+<td style="text-align: right;">33031.27</td>
+<td style="text-align: right;">11.58226</td>
+<td style="text-align: right;">2.11e-05</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">16</td>
-<td style="text-align: right;">9.727869</td>
-<td style="text-align: right;">10970.56</td>
-<td style="text-align: right;">-23723.07</td>
-<td style="text-align: right;">10.91296</td>
-<td style="text-align: right;">23736.30</td>
-<td style="text-align: right;">9.105500</td>
-<td style="text-align: right;">0.0284805</td>
+<td style="text-align: right;">11.71507</td>
+<td style="text-align: right;">13392.50</td>
+<td style="text-align: right;">-33006.74</td>
+<td style="text-align: right;">11.44637</td>
+<td style="text-align: right;">33031.32</td>
+<td style="text-align: right;">11.62707</td>
+<td style="text-align: right;">2.11e-05</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">17</td>
-<td style="text-align: right;">9.459653</td>
-<td style="text-align: right;">10970.56</td>
-<td style="text-align: right;">-23723.34</td>
-<td style="text-align: right;">10.64475</td>
-<td style="text-align: right;">23736.03</td>
-<td style="text-align: right;">8.837283</td>
-<td style="text-align: right;">0.0284805</td>
+<td style="text-align: right;">11.44685</td>
+<td style="text-align: right;">13392.50</td>
+<td style="text-align: right;">-33007.01</td>
+<td style="text-align: right;">11.17815</td>
+<td style="text-align: right;">33031.05</td>
+<td style="text-align: right;">11.35885</td>
+<td style="text-align: right;">2.11e-05</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">18</td>
-<td style="text-align: right;">10.110781</td>
-<td style="text-align: right;">10970.60</td>
-<td style="text-align: right;">-23722.73</td>
-<td style="text-align: right;">11.29585</td>
-<td style="text-align: right;">23736.72</td>
-<td style="text-align: right;">9.488480</td>
-<td style="text-align: right;">0.0284803</td>
+<td style="text-align: right;">12.09799</td>
+<td style="text-align: right;">13392.49</td>
+<td style="text-align: right;">-33006.32</td>
+<td style="text-align: right;">11.82929</td>
+<td style="text-align: right;">33031.66</td>
+<td style="text-align: right;">12.00998</td>
+<td style="text-align: right;">2.10e-05</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">19</td>
-<td style="text-align: right;">9.980520</td>
-<td style="text-align: right;">10970.60</td>
-<td style="text-align: right;">-23722.86</td>
-<td style="text-align: right;">11.16559</td>
-<td style="text-align: right;">23736.59</td>
-<td style="text-align: right;">9.358218</td>
-<td style="text-align: right;">0.0284803</td>
+<td style="text-align: right;">11.96772</td>
+<td style="text-align: right;">13392.49</td>
+<td style="text-align: right;">-33006.45</td>
+<td style="text-align: right;">11.69903</td>
+<td style="text-align: right;">33031.53</td>
+<td style="text-align: right;">11.87972</td>
+<td style="text-align: right;">2.10e-05</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">20</td>
-<td style="text-align: right;">9.828945</td>
-<td style="text-align: right;">10970.56</td>
-<td style="text-align: right;">-23722.97</td>
-<td style="text-align: right;">11.01404</td>
-<td style="text-align: right;">23736.40</td>
-<td style="text-align: right;">9.206575</td>
-<td style="text-align: right;">0.0284805</td>
+<td style="text-align: right;">11.81615</td>
+<td style="text-align: right;">13392.50</td>
+<td style="text-align: right;">-33006.64</td>
+<td style="text-align: right;">11.54744</td>
+<td style="text-align: right;">33031.42</td>
+<td style="text-align: right;">11.72814</td>
+<td style="text-align: right;">2.11e-05</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">21</td>
-<td style="text-align: right;">9.744496</td>
-<td style="text-align: right;">10970.56</td>
-<td style="text-align: right;">-23723.05</td>
-<td style="text-align: right;">10.92959</td>
-<td style="text-align: right;">23736.31</td>
-<td style="text-align: right;">9.122127</td>
-<td style="text-align: right;">0.0284805</td>
+<td style="text-align: right;">11.73170</td>
+<td style="text-align: right;">13392.50</td>
+<td style="text-align: right;">-33006.72</td>
+<td style="text-align: right;">11.46299</td>
+<td style="text-align: right;">33031.33</td>
+<td style="text-align: right;">11.64370</td>
+<td style="text-align: right;">2.11e-05</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">22</td>
-<td style="text-align: right;">9.665825</td>
-<td style="text-align: right;">10970.56</td>
-<td style="text-align: right;">-23723.13</td>
-<td style="text-align: right;">10.85092</td>
-<td style="text-align: right;">23736.24</td>
-<td style="text-align: right;">9.043455</td>
-<td style="text-align: right;">0.0284805</td>
+<td style="text-align: right;">11.65303</td>
+<td style="text-align: right;">13392.50</td>
+<td style="text-align: right;">-33006.80</td>
+<td style="text-align: right;">11.38432</td>
+<td style="text-align: right;">33031.26</td>
+<td style="text-align: right;">11.56502</td>
+<td style="text-align: right;">2.11e-05</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">23</td>
-<td style="text-align: right;">10.457326</td>
-<td style="text-align: right;">10970.60</td>
-<td style="text-align: right;">-23722.38</td>
-<td style="text-align: right;">11.64239</td>
-<td style="text-align: right;">23737.07</td>
-<td style="text-align: right;">9.835025</td>
-<td style="text-align: right;">0.0284803</td>
+<td style="text-align: right;">12.44453</td>
+<td style="text-align: right;">13392.49</td>
+<td style="text-align: right;">-33005.97</td>
+<td style="text-align: right;">12.17584</td>
+<td style="text-align: right;">33032.01</td>
+<td style="text-align: right;">12.35653</td>
+<td style="text-align: right;">2.10e-05</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">24</td>
-<td style="text-align: right;">9.540392</td>
-<td style="text-align: right;">10970.56</td>
-<td style="text-align: right;">-23723.26</td>
-<td style="text-align: right;">10.72548</td>
-<td style="text-align: right;">23736.11</td>
-<td style="text-align: right;">8.918022</td>
-<td style="text-align: right;">0.0284805</td>
+<td style="text-align: right;">11.52759</td>
+<td style="text-align: right;">13392.50</td>
+<td style="text-align: right;">-33006.93</td>
+<td style="text-align: right;">11.25889</td>
+<td style="text-align: right;">33031.13</td>
+<td style="text-align: right;">11.43959</td>
+<td style="text-align: right;">2.11e-05</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">25</td>
-<td style="text-align: right;">9.291386</td>
-<td style="text-align: right;">10970.56</td>
-<td style="text-align: right;">-23723.51</td>
-<td style="text-align: right;">10.47648</td>
-<td style="text-align: right;">23735.86</td>
-<td style="text-align: right;">8.669016</td>
-<td style="text-align: right;">0.0284805</td>
+<td style="text-align: right;">11.27859</td>
+<td style="text-align: right;">13392.50</td>
+<td style="text-align: right;">-33007.17</td>
+<td style="text-align: right;">11.00988</td>
+<td style="text-align: right;">33030.88</td>
+<td style="text-align: right;">11.19059</td>
+<td style="text-align: right;">2.11e-05</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">26</td>
-<td style="text-align: right;">10.313361</td>
-<td style="text-align: right;">10970.56</td>
-<td style="text-align: right;">-23722.48</td>
-<td style="text-align: right;">11.49845</td>
-<td style="text-align: right;">23736.88</td>
-<td style="text-align: right;">9.690991</td>
-<td style="text-align: right;">0.0284805</td>
+<td style="text-align: right;">12.30056</td>
+<td style="text-align: right;">13392.50</td>
+<td style="text-align: right;">-33006.15</td>
+<td style="text-align: right;">12.03186</td>
+<td style="text-align: right;">33031.90</td>
+<td style="text-align: right;">12.21256</td>
+<td style="text-align: right;">2.11e-05</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">27</td>
-<td style="text-align: right;">10.308539</td>
-<td style="text-align: right;">10970.60</td>
-<td style="text-align: right;">-23722.53</td>
-<td style="text-align: right;">11.49361</td>
-<td style="text-align: right;">23736.92</td>
-<td style="text-align: right;">9.686238</td>
-<td style="text-align: right;">0.0284803</td>
+<td style="text-align: right;">12.29574</td>
+<td style="text-align: right;">13392.49</td>
+<td style="text-align: right;">-33006.12</td>
+<td style="text-align: right;">12.02705</td>
+<td style="text-align: right;">33031.86</td>
+<td style="text-align: right;">12.20774</td>
+<td style="text-align: right;">2.10e-05</td>
 </tr>
 </tbody>
 </table>
@@ -2588,8 +2588,8 @@ Wikle, Christopher K., Andrew Zammit-Mangion, and Noel A. C. Cressie. 2019. <em>
 <tr class="odd">
 <td style="text-align: left;">INLA municipality</td>
 <td style="text-align: right;">245477</td>
-<td style="text-align: right;">506325</td>
-<td style="text-align: right;">503196.4</td>
+<td style="text-align: right;">506324.7</td>
+<td style="text-align: right;">503219.2</td>
 </tr>
 </tbody>
 </table>
