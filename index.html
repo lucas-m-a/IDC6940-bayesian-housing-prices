@@ -239,7 +239,7 @@ window.Quarto = {
 <section id="baseline-and-comparative-model-specifications" class="level2">
 <h2 class="anchored" data-anchor-id="baseline-and-comparative-model-specifications">Baseline and Comparative Model Specifications</h2>
 <p>To see how effective our model is, we fit two other models for comparison. First, a standard Ordinary Least Squares (OLS) regression model is fitted using the same property, environmental, and temporal fixed-effect predictors to establish a non-spatial baseline. The OLS model does not include municipality identifiers or municipality-level random effects.</p>
-<p>Second, to see the impact of the spatial component (SPDE mesh) that we implement in our primary model, a non-spatial Bayesian hierarchical model is estimated incorporating only city-level random intercepts <span class="math inline">\(\mu_i\)</span> alongside the fixed effects, omitting the spatial field <span class="math inline">\(s(r_i)\)</span>. Both this model and our primary are approximated using INLA.</p>
+<p>Second, to see the impact of the spatial component (SPDE mesh) that we implement in our primary model, a non-spatial Bayesian hierarchical model is estimated incorporating only city-level random intercepts <span class="math inline">\(\mu_i\)</span> alongside the fixed effects, omitting the spatial field <span class="math inline">\(\xi(r_i)\)</span>. Both this model and our primary are approximated using INLA.</p>
 <p>These two models provide a relevant way to compare to our primary model. The OLS allows for a baseline comparison, with no other advanced modeling factors included such as spatial or linear mixed effects. The non-spatial Bayesian model includes the random intercept for municipality, but leaves out the spatial component that our primary model includes. This provides a way to see if the continuous spatial random field portion of our primary model adds any useful information beyond the municipality-level structure.</p>
 <p>The municipality random effects and continuous spatial field represent distinct sources of spatial variation. Municipality random effects capture baseline differences associated with city level differences. In cities local taxes, zonings, and baselines can all be different. The spatial field represents geographic dependence across the coordinate space itself. Properties may be geographically close while belonging to different municipalities, or may belong to the same municipality while being geographically distant. Including both components allows the primary model to represent these different forms of geographic variation concurrently.</p>
 </section>
@@ -501,40 +501,6 @@ Table&nbsp;1: Summary of Model Variables, Types, and Coding
 <h2 class="anchored" data-anchor-id="model-comparison-and-fit">Model Comparison and Fit:</h2>
 <p>In this analysis we fit three models to compare. All three models use the same set of property, environmental, and temporal predictors, with differences in their geographic structures. Model 1 is a normal Ordinary Least Squares (OLS) model without a municipality-level effect. Model 2 is a Bayesian INLA with a hierarchical structure of random intercept around city. Finally, Model 3 is our primary model, which is a Bayesian INLA with a spatial structure and a hierarchical structure of random intercept around city. The models are compared using RMSE, MAE, and Pseudo R-Square, calculated using fitted values across the full analytical dataset. The Bayesian models are additionally compared using DIC and WAIC. The results are presented in Table 2.</p>
 <div class="cell">
-<div class="cell-output cell-output-stdout">
-<pre><code>
-Call:
-lm(formula = hedonic_formula_std, data = bayes_data)
-
-Residuals:
-    Min      1Q  Median      3Q     Max 
--8.1762 -0.2075  0.1620  0.3811  4.7581 
-
-Coefficients:
-                              Estimate Std. Error  t value Pr(&gt;|t|)    
-(Intercept)                 11.1679827  0.0073455 1520.386   &lt;2e-16 ***
-sale_year_c                 -0.0040681  0.0002844  -14.306   &lt;2e-16 ***
-frontage_groupLake           0.1224865  0.0096302   12.719   &lt;2e-16 ***
-frontage_groupBay            0.2719966  0.0153396   17.732   &lt;2e-16 ***
-frontage_groupOther          0.3334996  0.0104592   31.886   &lt;2e-16 ***
-seawall_groupYes             0.2815757  0.0112678   24.989   &lt;2e-16 ***
-cccl_distance_b              0.0211068  0.0017399   12.131   &lt;2e-16 ***
-tb_distance_b                0.0664708  0.0016656   39.908   &lt;2e-16 ***
-quality_groupFair           -0.4881745  0.0051699  -94.426   &lt;2e-16 ***
-quality_groupAbove Average   0.2979554  0.0056560   52.680   &lt;2e-16 ***
-heated_area_b                0.3533373  0.0022556  156.646   &lt;2e-16 ***
-acreage_b                    0.0140791  0.0015335    9.181   &lt;2e-16 ***
-barrier_municipalityBarrier  0.4977836  0.0088356   56.338   &lt;2e-16 ***
-stories_group2              -0.1160215  0.0055212  -21.014   &lt;2e-16 ***
-stories_group3+             -0.1661518  0.0144470  -11.501   &lt;2e-16 ***
-foundation_groupYes          0.1398297  0.0069487   20.123   &lt;2e-16 ***
----
-Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
-
-Residual standard error: 0.6904 on 245461 degrees of freedom
-Multiple R-squared:  0.402, Adjusted R-squared:  0.4019 
-F-statistic: 1.1e+04 on 15 and 245461 DF,  p-value: &lt; 2.2e-16</code></pre>
-</div>
 <div class="cell-output-display">
 <table class="table table-sm table-striped small">
 <colgroup>
@@ -573,173 +539,23 @@ F-statistic: 1.1e+04 on 15 and 245461 DF,  p-value: &lt; 2.2e-16</code></pre>
 </div>
 <div class="cell">
 <div class="cell-output cell-output-stdout">
-<pre><code>Time used:
-    Pre = 1.6, Running = 47.1, Post = 8.77, Total = 57.5 
-Fixed effects:
-                              mean       sd 0.025quant 0.5quant 0.975quant
-(Intercept)                  0.089 4476.788 -10539.355   -0.063  10540.525
-sale_year_c                 -0.004    0.000     -0.004   -0.004     -0.003
-frontage_groupLake           0.092    0.010      0.073    0.092      0.110
-frontage_groupBay            0.312    0.015      0.283    0.312      0.342
-frontage_groupOther          0.318    0.010      0.297    0.318      0.338
-seawall_groupYes             0.322    0.011      0.300    0.322      0.344
-cccl_distance_b              0.125    0.003      0.119    0.125      0.131
-tb_distance_b                0.130    0.004      0.123    0.130      0.137
-quality_groupFair           -0.479    0.005     -0.489   -0.479     -0.469
-quality_groupAbove Average   0.268    0.006      0.257    0.268      0.279
-heated_area_b                0.315    0.002      0.311    0.315      0.320
-acreage_b                    0.015    0.002      0.012    0.015      0.018
-barrier_municipalityBarrier  0.000   31.623    -62.009    0.000     62.009
-stories_group2              -0.071    0.005     -0.082   -0.071     -0.060
-stories_group3+             -0.119    0.014     -0.147   -0.119     -0.091
-foundation_groupYes          0.132    0.007      0.119    0.132      0.146
-                              mode kld
-(Intercept)                  0.019   0
-sale_year_c                 -0.004   0
-frontage_groupLake           0.092   0
-frontage_groupBay            0.312   0
-frontage_groupOther          0.318   0
-seawall_groupYes             0.322   0
-cccl_distance_b              0.125   0
-tb_distance_b                0.130   0
-quality_groupFair           -0.479   0
-quality_groupAbove Average   0.268   0
-heated_area_b                0.315   0
-acreage_b                    0.015   0
-barrier_municipalityBarrier  0.000   0
-stories_group2              -0.071   0
-stories_group3+             -0.119   0
-foundation_groupYes          0.132   0
-
-Random effects:
-  Name    Model
-    city_id IID model
-
-Model hyperparameters:
-                                        mean    sd 0.025quant 0.5quant
-Precision for the Gaussian observations 2.18 0.006       2.17     2.18
-Precision for city_id                   0.00 0.000       0.00     0.00
-                                        0.975quant mode
-Precision for the Gaussian observations       2.19 2.18
-Precision for city_id                         0.00 0.00
-
-Deviance Information Criterion (DIC) ...............: 506324.44
-Deviance Information Criterion (DIC, saturated) ....: 245568.76
-Effective number of parameters .....................: 41.03
-
-Watanabe-Akaike information criterion (WAIC) ...: 503193.88
-Effective number of parameters .................: 56.95
-
-Marginal log-Likelihood:  -255059.24 
-CPO, PIT is computed 
-Posterior summaries for the linear predictor and the fitted values are computed
-(Posterior marginals needs also 'control.compute=list(return.marginals.predictor=TRUE)')</code></pre>
-</div>
-</div>
-<div class="cell">
-<div class="cell-output cell-output-stdout">
-<pre><code>                                     mean           sd    0.025quant
-(Intercept)                  8.853001e-02 4.476788e+03 -1.053935e+04
-sale_year_c                 -3.831207e-03 2.795716e-04 -4.379419e-03
-frontage_groupLake           9.173355e-02 9.500802e-03  7.310341e-02
-frontage_groupBay            3.124940e-01 1.519327e-02  2.827015e-01
-frontage_groupOther          3.177161e-01 1.032785e-02  2.974642e-01
-seawall_groupYes             3.219899e-01 1.116379e-02  3.000988e-01
-cccl_distance_b              1.251247e-01 2.880972e-03  1.194754e-01
-tb_distance_b                1.302433e-01 3.524529e-03  1.233320e-01
-quality_groupFair           -4.790986e-01 5.163776e-03 -4.892243e-01
-quality_groupAbove Average   2.675840e-01 5.622906e-03  2.565580e-01
-heated_area_b                3.152818e-01 2.290173e-03  3.107910e-01
-acreage_b                    1.484502e-02 1.510608e-03  1.188286e-02
-barrier_municipalityBarrier  3.323844e-08 3.162254e+01 -6.200867e+01
-stories_group2              -7.088216e-02 5.472436e-03 -8.161307e-02
-stories_group3+             -1.191706e-01 1.431253e-02 -1.472361e-01
-foundation_groupYes          1.322515e-01 6.871853e-03  1.187764e-01
-                                 0.5quant    0.975quant          mode
-(Intercept)                 -6.256061e-02  1.054053e+04  1.875679e-02
-sale_year_c                 -3.831207e-03 -3.282994e-03 -3.831207e-03
-frontage_groupLake           9.173355e-02  1.103637e-01  9.173355e-02
-frontage_groupBay            3.124940e-01  3.422865e-01  3.124940e-01
-frontage_groupOther          3.177161e-01  3.379680e-01  3.177161e-01
-seawall_groupYes             3.219899e-01  3.438809e-01  3.219899e-01
-cccl_distance_b              1.251247e-01  1.307740e-01  1.251247e-01
-tb_distance_b                1.302433e-01  1.371546e-01  1.302433e-01
-quality_groupFair           -4.790986e-01 -4.689729e-01 -4.790986e-01
-quality_groupAbove Average   2.675840e-01  2.786100e-01  2.675840e-01
-heated_area_b                3.152818e-01  3.197726e-01  3.152818e-01
-acreage_b                    1.484502e-02  1.780717e-02  1.484502e-02
-barrier_municipalityBarrier  3.323851e-08  6.200867e+01  3.323843e-08
-stories_group2              -7.088216e-02 -6.015125e-02 -7.088216e-02
-stories_group3+             -1.191706e-01 -9.110515e-02 -1.191706e-01
-foundation_groupYes          1.322515e-01  1.457265e-01  1.322515e-01
-                                     kld
-(Intercept)                 7.842668e-05
-sale_year_c                 5.482464e-11
-frontage_groupLake          5.482874e-11
-frontage_groupBay           5.478382e-11
-frontage_groupOther         5.490470e-11
-seawall_groupYes            5.489603e-11
-cccl_distance_b             5.486284e-11
-tb_distance_b               5.481061e-11
-quality_groupFair           5.412721e-11
-quality_groupAbove Average  5.508573e-11
-heated_area_b               5.490329e-11
-acreage_b                   5.482887e-11
-barrier_municipalityBarrier 5.526817e-11
-stories_group2              5.482597e-11
-stories_group3+             5.482563e-11
-foundation_groupYes         5.479016e-11</code></pre>
-</div>
-<div class="cell-output cell-output-stdout">
-<pre><code>   ID     mean       sd 0.025quant 0.5quant 0.975quant     mode          kld
-1   1 11.60003 4476.788  -10528.84 11.75112   10551.04 11.66980 7.842668e-05
-2   2 11.80280 4476.903  -10528.73 11.95388   10551.34 11.87257 7.840847e-05
-3   3 11.47091 4476.788  -10528.97 11.62200   10550.91 11.54068 7.842668e-05
-4   4 11.84300 4476.788  -10528.59 11.99410   10551.29 11.91278 7.842668e-05
-5   5 11.20534 4476.788  -10529.23 11.35643   10550.65 11.27511 7.842668e-05
-6   6 11.34643 4476.788  -10529.09 11.49752   10550.79 11.41621 7.842668e-05
-7   7 11.25331 4476.788  -10529.18 11.40441   10550.70 11.32309 7.842668e-05
-8   8 11.12359 4476.788  -10529.31 11.27468   10550.57 11.19336 7.842668e-05
-9   9 11.70885 4476.903  -10528.82 11.85993   10551.25 11.77862 7.840847e-05
-10 10 12.12832 4476.903  -10528.40 12.27940   10551.67 12.19810 7.840847e-05
-11 11 10.98174 4476.788  -10529.45 11.13283   10550.42 11.05152 7.842668e-05
-12 12 11.23352 4476.788  -10529.20 11.38461   10550.68 11.30329 7.842668e-05
-13 13 11.50543 4476.903  -10529.03 11.65651   10551.04 11.57520 7.840847e-05
-14 14 11.46294 4476.903  -10529.07 11.61402   10551.00 11.53271 7.840847e-05
-15 15 11.11425 4476.788  -10529.32 11.26534   10550.56 11.18402 7.842668e-05
-16 16 11.15906 4476.788  -10529.28 11.31015   10550.60 11.22883 7.842668e-05
-17 17 10.89084 4476.788  -10529.55 11.04193   10550.33 10.96061 7.842668e-05
-18 18 11.54197 4476.903  -10528.99 11.69305   10551.08 11.61175 7.840847e-05
-19 19 11.41171 4476.903  -10529.12 11.56279   10550.95 11.48149 7.840847e-05
-20 20 11.26013 4476.788  -10529.18 11.41122   10550.70 11.32991 7.842668e-05
-21 21 11.17568 4476.788  -10529.26 11.32677   10550.62 11.24546 7.842668e-05
-22 22 11.09701 4476.788  -10529.34 11.24810   10550.54 11.16679 7.842668e-05
-23 23 11.88852 4476.903  -10528.64 12.03960   10551.43 11.95829 7.840847e-05
-24 24 10.97158 4476.788  -10529.47 11.12267   10550.41 11.04135 7.842668e-05
-25 25 10.72257 4476.788  -10529.71 10.87366   10550.17 10.79235 7.842668e-05
-26 26 11.74455 4476.788  -10528.69 11.89564   10551.19 11.81432 7.842668e-05
-27 27 11.73973 4476.903  -10528.79 11.89081   10551.28 11.80951 7.840847e-05</code></pre>
-</div>
-</div>
-<div class="cell">
-<div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 1 × 4
   Model                  N     DIC    WAIC
   &lt;chr&gt;              &lt;int&gt;   &lt;dbl&gt;   &lt;dbl&gt;
-1 INLA municipality 245477 506324. 503194.</code></pre>
+1 INLA municipality 245477 506325. 503200.</code></pre>
 </div>
 </div>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">12345</span>)</span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>mesh_n <span class="ot">&lt;-</span> <span class="fu">min</span>(<span class="dv">15000</span>L, <span class="fu">nrow</span>(projected_coords))</span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>mesh_sample_id <span class="ot">&lt;-</span> <span class="fu">sample</span>(</span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">seq_len</span>(<span class="fu">nrow</span>(projected_coords)),</span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">size =</span> mesh_n)</span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>mesh_coords <span class="ot">&lt;-</span> projected_coords[mesh_sample_id, , drop <span class="ot">=</span> <span class="cn">FALSE</span>]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">12345</span>)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>mesh_n <span class="ot">&lt;-</span> <span class="fu">min</span>(<span class="dv">15000</span>L, <span class="fu">nrow</span>(projected_coords))</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>mesh_sample_id <span class="ot">&lt;-</span> <span class="fu">sample</span>(</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">seq_len</span>(<span class="fu">nrow</span>(projected_coords)),</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">size =</span> mesh_n)</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>mesh_coords <span class="ot">&lt;-</span> projected_coords[mesh_sample_id, , drop <span class="ot">=</span> <span class="cn">FALSE</span>]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 </div>
 <div class="cell">
@@ -818,108 +634,40 @@ foundation_groupYes         5.479016e-11</code></pre>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>spatial_formula <span class="ot">&lt;-</span> y <span class="sc">~</span> <span class="dv">0</span> <span class="sc">+</span> intercept <span class="sc">+</span> sale_year_c <span class="sc">+</span> frontage_Lake <span class="sc">+</span> frontage_Bay <span class="sc">+</span> frontage_Other <span class="sc">+</span> seawall_groupYes <span class="sc">+</span> cccl_distance_b <span class="sc">+</span> tb_distance_b <span class="sc">+</span> quality_groupFair <span class="sc">+</span> quality_groupAbove.Average <span class="sc">+</span> heated_area_b <span class="sc">+</span> acreage_b <span class="sc">+</span> barrier_municipalityBarrier <span class="sc">+</span> stories_group2 <span class="sc">+</span> stories_group3. <span class="sc">+</span> foundation_groupYes <span class="sc">+</span> <span class="fu">f</span>(site_city, <span class="at">model =</span> <span class="st">"iid"</span>) <span class="sc">+</span> <span class="fu">f</span>(spatial_field, <span class="at">model =</span> spde)</span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>inla_spatial <span class="ot">&lt;-</span> <span class="fu">inla</span>(</span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">formula =</span> spatial_formula,</span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">family =</span> <span class="st">"gaussian"</span>,</span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> <span class="fu">inla.stack.data</span>(spatial_stack),</span>
-<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">control.predictor =</span> <span class="fu">list</span>(<span class="at">A =</span> <span class="fu">inla.stack.A</span>(spatial_stack), <span class="at">compute =</span> <span class="cn">TRUE</span>, <span class="at">link =</span> <span class="dv">1</span>),</span>
-<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">control.compute =</span> <span class="fu">list</span>(<span class="at">dic =</span> <span class="cn">TRUE</span>, <span class="at">waic =</span> <span class="cn">TRUE</span>, <span class="at">cpo =</span> <span class="cn">TRUE</span>, <span class="at">return.marginals.predictor =</span> <span class="cn">TRUE</span>, <span class="at">config =</span> <span class="cn">TRUE</span>),</span>
-<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">control.inla =</span> <span class="fu">list</span>(<span class="at">strategy =</span> <span class="st">"simplified.laplace"</span>),</span>
-<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">verbose =</span> <span class="cn">FALSE</span></span>
-<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(inla_spatial)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>spatial_formula <span class="ot">&lt;-</span> y <span class="sc">~</span> <span class="dv">0</span> <span class="sc">+</span> intercept <span class="sc">+</span> sale_year_c <span class="sc">+</span> frontage_Lake <span class="sc">+</span> frontage_Bay <span class="sc">+</span> frontage_Other <span class="sc">+</span> seawall_groupYes <span class="sc">+</span> cccl_distance_b <span class="sc">+</span> tb_distance_b <span class="sc">+</span> quality_groupFair <span class="sc">+</span> quality_groupAbove.Average <span class="sc">+</span> heated_area_b <span class="sc">+</span> acreage_b <span class="sc">+</span> barrier_municipalityBarrier <span class="sc">+</span> stories_group2 <span class="sc">+</span> stories_group3. <span class="sc">+</span> foundation_groupYes <span class="sc">+</span> <span class="fu">f</span>(site_city, <span class="at">model =</span> <span class="st">"iid"</span>) <span class="sc">+</span> <span class="fu">f</span>(spatial_field, <span class="at">model =</span> spde)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>inla_spatial <span class="ot">&lt;-</span> <span class="fu">inla</span>(</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">formula =</span> spatial_formula,</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">family =</span> <span class="st">"gaussian"</span>,</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> <span class="fu">inla.stack.data</span>(spatial_stack),</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">control.predictor =</span> <span class="fu">list</span>(<span class="at">A =</span> <span class="fu">inla.stack.A</span>(spatial_stack), <span class="at">compute =</span> <span class="cn">TRUE</span>, <span class="at">link =</span> <span class="dv">1</span>),</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">control.compute =</span> <span class="fu">list</span>(<span class="at">dic =</span> <span class="cn">TRUE</span>, <span class="at">waic =</span> <span class="cn">TRUE</span>, <span class="at">cpo =</span> <span class="cn">TRUE</span>, <span class="at">return.marginals.predictor =</span> <span class="cn">TRUE</span>, <span class="at">config =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">control.inla =</span> <span class="fu">list</span>(<span class="at">strategy =</span> <span class="st">"simplified.laplace"</span>),</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">verbose =</span> <span class="cn">FALSE</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(inla_spatial)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
-<div class="cell-output cell-output-stdout">
-<pre><code>Time used:
-    Pre = 1.58, Running = 59.8, Post = 18.6, Total = 80 
-Fixed effects:
-                              mean    sd 0.025quant 0.5quant 0.975quant   mode
-intercept                   11.559 0.060     11.442   11.559     11.680 11.559
-sale_year_c                 -0.004 0.000     -0.004   -0.004     -0.003 -0.004
-frontage_Lake                0.049 0.010      0.030    0.049      0.069  0.049
-frontage_Bay                 0.332 0.017      0.299    0.332      0.365  0.332
-frontage_Other               0.258 0.012      0.235    0.258      0.281  0.258
-seawall_groupYes             0.160 0.012      0.136    0.160      0.184  0.160
-cccl_distance_b              0.002 0.029     -0.056    0.002      0.058  0.002
-tb_distance_b                0.070 0.031      0.009    0.070      0.132  0.070
-quality_groupFair           -0.185 0.006     -0.196   -0.185     -0.174 -0.185
-quality_groupAbove.Average   0.158 0.006      0.146    0.158      0.171  0.158
-heated_area_b                0.203 0.002      0.198    0.203      0.208  0.203
-acreage_b                    0.028 0.002      0.025    0.028      0.031  0.028
-barrier_municipalityBarrier  0.338 0.118      0.107    0.337      0.575  0.337
-stories_group2              -0.022 0.006     -0.033   -0.022     -0.011 -0.022
-stories_group3.             -0.057 0.014     -0.085   -0.057     -0.029 -0.057
-foundation_groupYes          0.053 0.007      0.039    0.053      0.066  0.053
-                            kld
-intercept                     0
-sale_year_c                   0
-frontage_Lake                 0
-frontage_Bay                  0
-frontage_Other                0
-seawall_groupYes              0
-cccl_distance_b               0
-tb_distance_b                 0
-quality_groupFair             0
-quality_groupAbove.Average    0
-heated_area_b                 0
-acreage_b                     0
-barrier_municipalityBarrier   0
-stories_group2                0
-stories_group3.               0
-foundation_groupYes           0
-
-Random effects:
-  Name    Model
-    site_city IID model
-   spatial_field SPDE2 model
-
-Model hyperparameters:
-                                           mean     sd 0.025quant 0.5quant
-Precision for the Gaussian observations    2.66  0.008       2.64     2.66
-Precision for site_city                   20.54  6.729       9.11    19.91
-Range for spatial_field                 1597.25 75.943    1440.81  1599.53
-Stdev for spatial_field                    0.41  0.014       0.38     0.41
-                                        0.975quant     mode
-Precision for the Gaussian observations      2.672    2.656
-Precision for site_city                     34.955   18.853
-Range for spatial_field                   1738.115 1615.928
-Stdev for spatial_field                      0.435    0.413
-
-Deviance Information Criterion (DIC) ...............: 460297.92
-Deviance Information Criterion (DIC, saturated) ....: 248919.16
-Effective number of parameters .....................: 3461.93
-
-Watanabe-Akaike information criterion (WAIC) ...: 457201.30
-Effective number of parameters .................: 3615.50
-
-Marginal log-Likelihood:  -232579.65 
-CPO, PIT is computed 
-Posterior summaries for the linear predictor and the fitted values are computed
-(Posterior marginals needs also 'control.compute=list(return.marginals.predictor=TRUE)')</code></pre>
-</div>
 </div>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>ols_fitted <span class="ot">&lt;-</span> <span class="fu">fitted</span>(ols_model)</span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>inla_city_fitted <span class="ot">&lt;-</span> inla_city<span class="sc">$</span>summary.fitted.values[<span class="dv">1</span><span class="sc">:</span><span class="fu">nrow</span>(bayes_data),<span class="st">"mean"</span>]</span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>inla_spatial_fitted <span class="ot">&lt;-</span> inla_spatial<span class="sc">$</span>summary.fitted.values[<span class="dv">1</span><span class="sc">:</span><span class="fu">nrow</span>(bayes_data),<span class="st">"mean"</span>]</span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>y_obs <span class="ot">&lt;-</span> bayes_data<span class="sc">$</span>log_price</span>
-<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>evaluate_model <span class="ot">&lt;-</span> <span class="cf">function</span>(y_true,y_pred,model_name,<span class="at">dic_val =</span> <span class="cn">NA</span>,<span class="at">waic_val =</span> <span class="cn">NA</span>) {</span>
-<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>  res <span class="ot">&lt;-</span> y_true<span class="sc">-</span>y_pred</span>
-<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tibble</span>(<span class="at">Model =</span> model_name, <span class="at">RMSE =</span> <span class="fu">sqrt</span>(<span class="fu">mean</span>(res<span class="sc">^</span><span class="dv">2</span>)), <span class="at">MAE =</span> <span class="fu">mean</span>(<span class="fu">abs</span>(res)), <span class="st">`</span><span class="at">Pseudo R²</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">cor</span>(y_true,y_pred)<span class="sc">^</span><span class="dv">2</span>, <span class="at">DIC =</span> dic_val, <span class="at">WAIC =</span> waic_val)}</span>
-<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>comprehensive_comparison <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(</span>
-<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">evaluate_model</span>(y_obs,ols_fitted,<span class="st">"1. OLS Hedonic Baseline"</span>),</span>
-<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">evaluate_model</span>(y_obs,inla_city_fitted,<span class="st">"2. INLA Municipality Model"</span>,<span class="at">dic_val =</span> inla_city<span class="sc">$</span>dic<span class="sc">$</span>dic,<span class="at">waic_val =</span> inla_city<span class="sc">$</span>waic<span class="sc">$</span>waic),</span>
-<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">evaluate_model</span>(y_obs,inla_spatial_fitted,<span class="st">"3. Primary INLA Spatial Model"</span>,<span class="at">dic_val =</span> inla_spatial<span class="sc">$</span>dic<span class="sc">$</span>dic,<span class="at">waic_val =</span> inla_spatial<span class="sc">$</span>waic<span class="sc">$</span>waic)</span>
-<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(comprehensive_comparison,<span class="at">digits =</span> <span class="dv">3</span>,<span class="at">caption =</span> <span class="st">"Unified Performance and Fit Comparison Across All Modeling Tiers"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>ols_fitted <span class="ot">&lt;-</span> <span class="fu">fitted</span>(ols_model)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>inla_city_fitted <span class="ot">&lt;-</span> inla_city<span class="sc">$</span>summary.fitted.values[<span class="dv">1</span><span class="sc">:</span><span class="fu">nrow</span>(bayes_data),<span class="st">"mean"</span>]</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>inla_spatial_fitted <span class="ot">&lt;-</span> inla_spatial<span class="sc">$</span>summary.fitted.values[<span class="dv">1</span><span class="sc">:</span><span class="fu">nrow</span>(bayes_data),<span class="st">"mean"</span>]</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>y_obs <span class="ot">&lt;-</span> bayes_data<span class="sc">$</span>log_price</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>evaluate_model <span class="ot">&lt;-</span> <span class="cf">function</span>(y_true,y_pred,model_name,<span class="at">dic_val =</span> <span class="cn">NA</span>,<span class="at">waic_val =</span> <span class="cn">NA</span>) {</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>  res <span class="ot">&lt;-</span> y_true<span class="sc">-</span>y_pred</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tibble</span>(<span class="at">Model =</span> model_name, <span class="at">RMSE =</span> <span class="fu">sqrt</span>(<span class="fu">mean</span>(res<span class="sc">^</span><span class="dv">2</span>)), <span class="at">MAE =</span> <span class="fu">mean</span>(<span class="fu">abs</span>(res)), <span class="st">`</span><span class="at">Pseudo R²</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">cor</span>(y_true,y_pred)<span class="sc">^</span><span class="dv">2</span>, <span class="at">DIC =</span> dic_val, <span class="at">WAIC =</span> waic_val)}</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>comprehensive_comparison <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">evaluate_model</span>(y_obs,ols_fitted,<span class="st">"1. OLS Hedonic Baseline"</span>),</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">evaluate_model</span>(y_obs,inla_city_fitted,<span class="st">"2. INLA Municipality Model"</span>,<span class="at">dic_val =</span> inla_city<span class="sc">$</span>dic<span class="sc">$</span>dic,<span class="at">waic_val =</span> inla_city<span class="sc">$</span>waic<span class="sc">$</span>waic),</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">evaluate_model</span>(y_obs,inla_spatial_fitted,<span class="st">"3. Primary INLA Spatial Model"</span>,<span class="at">dic_val =</span> inla_spatial<span class="sc">$</span>dic<span class="sc">$</span>dic,<span class="at">waic_val =</span> inla_spatial<span class="sc">$</span>waic<span class="sc">$</span>waic)</span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(comprehensive_comparison,<span class="at">digits =</span> <span class="dv">3</span>,<span class="at">caption =</span> <span class="st">"Unified Performance and Fit Comparison Across All Modeling Tiers"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 <div class="cell-output-display">
 <table class="table table-sm table-striped small">
@@ -956,16 +704,16 @@ Posterior summaries for the linear predictor and the fitted values are computed
 <td style="text-align: right;">0.679</td>
 <td style="text-align: right;">0.448</td>
 <td style="text-align: right;">0.422</td>
-<td style="text-align: right;">506324.4</td>
-<td style="text-align: right;">503193.9</td>
+<td style="text-align: right;">506325.0</td>
+<td style="text-align: right;">503199.7</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">3. Primary INLA Spatial Model</td>
 <td style="text-align: right;">0.609</td>
 <td style="text-align: right;">0.384</td>
 <td style="text-align: right;">0.534</td>
-<td style="text-align: right;">460297.9</td>
-<td style="text-align: right;">457201.3</td>
+<td style="text-align: right;">460304.4</td>
+<td style="text-align: right;">457199.2</td>
 </tr>
 </tbody>
 </table>
@@ -978,26 +726,26 @@ Posterior summaries for the linear predictor and the fitted values are computed
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>ols_coefs <span class="ot">&lt;-</span> broom<span class="sc">::</span><span class="fu">tidy</span>(ols_model) <span class="sc">%&gt;%</span></span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Significant_OLS =</span> p.value <span class="sc">&lt;</span> <span class="fl">0.05</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(term, <span class="at">estimate_ols =</span> estimate, Significant_OLS)</span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>get_inla_significance <span class="ot">&lt;-</span> <span class="cf">function</span>(inla_model, model_name) {</span>
-<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>  df <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(inla_model<span class="sc">$</span>summary.fixed)</span>
-<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>  df<span class="sc">$</span>term <span class="ot">&lt;-</span> <span class="fu">rownames</span>(df)</span>
-<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>  df <span class="sc">%&gt;%</span></span>
-<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">Significant_Bayes =</span> (<span class="st">`</span><span class="at">0.025quant</span><span class="st">`</span> <span class="sc">*</span> <span class="st">`</span><span class="at">0.975quant</span><span class="st">`</span>) <span class="sc">&gt;</span> <span class="dv">0</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>    <span class="fu">select</span>(term, <span class="sc">!!</span><span class="fu">paste0</span>(<span class="st">"estimate_"</span>, model_name) <span class="sc">:</span><span class="er">=</span> mean, <span class="sc">!!</span><span class="fu">paste0</span>(<span class="st">"Sig_"</span>, model_name) <span class="sc">:</span><span class="er">=</span> Significant_Bayes)</span>
-<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>inla_city_coefs <span class="ot">&lt;-</span> <span class="fu">get_inla_significance</span>(inla_city, <span class="st">"municipality"</span>)</span>
-<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>inla_spatial_coefs <span class="ot">&lt;-</span> <span class="fu">get_inla_significance</span>(inla_spatial, <span class="st">"spatial"</span>)</span>
-<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a>model_significance_summary <span class="ot">&lt;-</span> ols_coefs <span class="sc">%&gt;%</span></span>
-<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(inla_city_coefs, <span class="at">by =</span> <span class="st">"term"</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(inla_spatial_coefs, <span class="at">by =</span> <span class="st">"term"</span>)</span>
-<span id="cb12-19"><a href="#cb12-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-20"><a href="#cb12-20" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(model_significance_summary, <span class="at">digits =</span> <span class="dv">4</span>, <span class="at">caption =</span> <span class="st">"Comparison of Parameter Estimates and Significance Across Models (95% Credible Intervals Exclude Zero for Bayesian Models)"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>ols_coefs <span class="ot">&lt;-</span> broom<span class="sc">::</span><span class="fu">tidy</span>(ols_model) <span class="sc">%&gt;%</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Significant_OLS =</span> p.value <span class="sc">&lt;</span> <span class="fl">0.05</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(term, <span class="at">estimate_ols =</span> estimate, Significant_OLS)</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>get_inla_significance <span class="ot">&lt;-</span> <span class="cf">function</span>(inla_model, model_name) {</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>  df <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(inla_model<span class="sc">$</span>summary.fixed)</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>  df<span class="sc">$</span>term <span class="ot">&lt;-</span> <span class="fu">rownames</span>(df)</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>  df <span class="sc">%&gt;%</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">Significant_Bayes =</span> (<span class="st">`</span><span class="at">0.025quant</span><span class="st">`</span> <span class="sc">*</span> <span class="st">`</span><span class="at">0.975quant</span><span class="st">`</span>) <span class="sc">&gt;</span> <span class="dv">0</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>    <span class="fu">select</span>(term, <span class="sc">!!</span><span class="fu">paste0</span>(<span class="st">"estimate_"</span>, model_name) <span class="sc">:</span><span class="er">=</span> mean, <span class="sc">!!</span><span class="fu">paste0</span>(<span class="st">"Sig_"</span>, model_name) <span class="sc">:</span><span class="er">=</span> Significant_Bayes)</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>inla_city_coefs <span class="ot">&lt;-</span> <span class="fu">get_inla_significance</span>(inla_city, <span class="st">"municipality"</span>)</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>inla_spatial_coefs <span class="ot">&lt;-</span> <span class="fu">get_inla_significance</span>(inla_spatial, <span class="st">"spatial"</span>)</span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>model_significance_summary <span class="ot">&lt;-</span> ols_coefs <span class="sc">%&gt;%</span></span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(inla_city_coefs, <span class="at">by =</span> <span class="st">"term"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(inla_spatial_coefs, <span class="at">by =</span> <span class="st">"term"</span>)</span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(model_significance_summary, <span class="at">digits =</span> <span class="dv">4</span>, <span class="at">caption =</span> <span class="st">"Comparison of Parameter Estimates and Significance Across Models (95% Credible Intervals Exclude Zero for Bayesian Models)"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 <div class="cell-output-display">
 <table class="table table-sm table-striped small">
@@ -1027,7 +775,7 @@ Posterior summaries for the linear predictor and the fitted values are computed
 <td style="text-align: left;">(Intercept)</td>
 <td style="text-align: right;">11.1680</td>
 <td style="text-align: left;">TRUE</td>
-<td style="text-align: right;">0.0885</td>
+<td style="text-align: right;">-0.2194</td>
 <td style="text-align: left;">FALSE</td>
 <td style="text-align: right;">NA</td>
 <td style="text-align: left;">NA</td>
@@ -1083,7 +831,7 @@ Posterior summaries for the linear predictor and the fitted values are computed
 <td style="text-align: left;">TRUE</td>
 <td style="text-align: right;">0.1251</td>
 <td style="text-align: left;">TRUE</td>
-<td style="text-align: right;">0.0015</td>
+<td style="text-align: right;">0.0023</td>
 <td style="text-align: left;">FALSE</td>
 </tr>
 <tr class="even">
@@ -1092,7 +840,7 @@ Posterior summaries for the linear predictor and the fitted values are computed
 <td style="text-align: left;">TRUE</td>
 <td style="text-align: right;">0.1302</td>
 <td style="text-align: left;">TRUE</td>
-<td style="text-align: right;">0.0704</td>
+<td style="text-align: right;">0.0707</td>
 <td style="text-align: left;">TRUE</td>
 </tr>
 <tr class="odd">
@@ -1119,7 +867,7 @@ Posterior summaries for the linear predictor and the fitted values are computed
 <td style="text-align: left;">TRUE</td>
 <td style="text-align: right;">0.3153</td>
 <td style="text-align: left;">TRUE</td>
-<td style="text-align: right;">0.2033</td>
+<td style="text-align: right;">0.2034</td>
 <td style="text-align: left;">TRUE</td>
 </tr>
 <tr class="even">
@@ -1137,7 +885,7 @@ Posterior summaries for the linear predictor and the fitted values are computed
 <td style="text-align: left;">TRUE</td>
 <td style="text-align: right;">0.0000</td>
 <td style="text-align: left;">FALSE</td>
-<td style="text-align: right;">0.3381</td>
+<td style="text-align: right;">0.3393</td>
 <td style="text-align: left;">TRUE</td>
 </tr>
 <tr class="even">
@@ -1189,8 +937,8 @@ Posterior summaries for the linear predictor and the fitted values are computed
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(mesh, <span class="at">asp =</span> <span class="dv">1</span>, <span class="at">main =</span> <span class="st">"INLA SPDE Mesh - Pinellas County"</span>)</span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="fu">points</span>(mesh_coords, <span class="at">pch =</span> <span class="dv">16</span>, <span class="at">cex =</span> <span class="fl">0.1</span>, <span class="at">col =</span> <span class="st">"#7DA3A1"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(mesh, <span class="at">asp =</span> <span class="dv">1</span>, <span class="at">main =</span> <span class="st">"INLA SPDE Mesh - Pinellas County"</span>)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">points</span>(mesh_coords, <span class="at">pch =</span> <span class="dv">16</span>, <span class="at">cex =</span> <span class="fl">0.1</span>, <span class="at">col =</span> <span class="st">"#7DA3A1"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -1434,37 +1182,37 @@ Walls, Margaret, Nicholas Magliocca, and Virginia McConnell. 2018. <span>“Mode
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>cat_summary_fn <span class="ot">&lt;-</span> <span class="cf">function</span>(data,var_col,var_label,<span class="at">ref_level =</span> <span class="cn">NULL</span>) {</span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  out <span class="ot">&lt;-</span> data <span class="sc">%&gt;%</span></span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(.data[[var_col]])) <span class="sc">%&gt;%</span></span>
-<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">cat_chr =</span> <span class="fu">as.character</span>(.data[[var_col]])) <span class="sc">%&gt;%</span></span>
-<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">count</span>(cat_chr,<span class="at">name =</span> <span class="st">"n_obs"</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">total_n =</span> <span class="fu">sum</span>(n_obs),<span class="at">pct_val =</span> (n_obs<span class="sc">/</span>total_n)<span class="sc">*</span><span class="dv">100</span>)</span>
-<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="sc">!</span><span class="fu">is.null</span>(ref_level)) {</span>
-<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>    out <span class="ot">&lt;-</span> out <span class="sc">%&gt;%</span></span>
-<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>      <span class="fu">mutate</span>(<span class="at">Category =</span> <span class="fu">if_else</span>(cat_chr <span class="sc">==</span> ref_level,<span class="fu">paste0</span>(cat_chr,<span class="st">" (Reference)"</span>),cat_chr))</span>
-<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>  } <span class="cf">else</span> {</span>
-<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>    out <span class="ot">&lt;-</span> out <span class="sc">%&gt;%</span></span>
-<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>      <span class="fu">mutate</span>(<span class="at">Category =</span> cat_chr)</span>
-<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a>  }</span>
-<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a>  out <span class="sc">%&gt;%</span></span>
-<span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(</span>
-<span id="cb14-18"><a href="#cb14-18" aria-hidden="true" tabindex="-1"></a>      <span class="at">Variable =</span> <span class="fu">if_else</span>(<span class="fu">row_number</span>() <span class="sc">==</span> <span class="dv">1</span>L,var_label,<span class="st">""</span>),</span>
-<span id="cb14-19"><a href="#cb14-19" aria-hidden="true" tabindex="-1"></a>      <span class="at">N =</span> <span class="fu">format</span>(n_obs,<span class="at">big.mark =</span> <span class="st">","</span>),</span>
-<span id="cb14-20"><a href="#cb14-20" aria-hidden="true" tabindex="-1"></a>      <span class="at">Percent =</span> <span class="fu">formatC</span>(pct_val,<span class="at">format =</span> <span class="st">"f"</span>,<span class="at">digits =</span> <span class="dv">2</span>)</span>
-<span id="cb14-21"><a href="#cb14-21" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">%&gt;%</span></span>
-<span id="cb14-22"><a href="#cb14-22" aria-hidden="true" tabindex="-1"></a>    <span class="fu">select</span>(Variable,Category,N,Percent)</span>
-<span id="cb14-23"><a href="#cb14-23" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb14-24"><a href="#cb14-24" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-25"><a href="#cb14-25" aria-hidden="true" tabindex="-1"></a>table_1b <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(</span>
-<span id="cb14-26"><a href="#cb14-26" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat_summary_fn</span>(bayes_data,<span class="st">"quality_group"</span>,<span class="st">"Quality"</span>,<span class="at">ref_level =</span> <span class="st">"Average"</span>),</span>
-<span id="cb14-27"><a href="#cb14-27" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat_summary_fn</span>(bayes_data,<span class="st">"stories_group"</span>,<span class="st">"Stories"</span>,<span class="at">ref_level =</span> <span class="st">"1"</span>),</span>
-<span id="cb14-28"><a href="#cb14-28" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat_summary_fn</span>(bayes_data,<span class="st">"foundation_group"</span>,<span class="st">"Foundation"</span>,<span class="at">ref_level =</span> <span class="st">"No"</span>)</span>
-<span id="cb14-29"><a href="#cb14-29" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb14-30"><a href="#cb14-30" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">nrow</span>(table_1b) <span class="sc">&gt;</span> <span class="dv">0</span>)</span>
-<span id="cb14-31"><a href="#cb14-31" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(table_1b,<span class="at">caption =</span> <span class="st">"Table 1b. Categorical Property Characteristics"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>cat_summary_fn <span class="ot">&lt;-</span> <span class="cf">function</span>(data,var_col,var_label,<span class="at">ref_level =</span> <span class="cn">NULL</span>) {</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  out <span class="ot">&lt;-</span> data <span class="sc">%&gt;%</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(.data[[var_col]])) <span class="sc">%&gt;%</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">cat_chr =</span> <span class="fu">as.character</span>(.data[[var_col]])) <span class="sc">%&gt;%</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">count</span>(cat_chr,<span class="at">name =</span> <span class="st">"n_obs"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">total_n =</span> <span class="fu">sum</span>(n_obs),<span class="at">pct_val =</span> (n_obs<span class="sc">/</span>total_n)<span class="sc">*</span><span class="dv">100</span>)</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="sc">!</span><span class="fu">is.null</span>(ref_level)) {</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>    out <span class="ot">&lt;-</span> out <span class="sc">%&gt;%</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>      <span class="fu">mutate</span>(<span class="at">Category =</span> <span class="fu">if_else</span>(cat_chr <span class="sc">==</span> ref_level,<span class="fu">paste0</span>(cat_chr,<span class="st">" (Reference)"</span>),cat_chr))</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>  } <span class="cf">else</span> {</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>    out <span class="ot">&lt;-</span> out <span class="sc">%&gt;%</span></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>      <span class="fu">mutate</span>(<span class="at">Category =</span> cat_chr)</span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>  out <span class="sc">%&gt;%</span></span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(</span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>      <span class="at">Variable =</span> <span class="fu">if_else</span>(<span class="fu">row_number</span>() <span class="sc">==</span> <span class="dv">1</span>L,var_label,<span class="st">""</span>),</span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>      <span class="at">N =</span> <span class="fu">format</span>(n_obs,<span class="at">big.mark =</span> <span class="st">","</span>),</span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>      <span class="at">Percent =</span> <span class="fu">formatC</span>(pct_val,<span class="at">format =</span> <span class="st">"f"</span>,<span class="at">digits =</span> <span class="dv">2</span>)</span>
+<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">%&gt;%</span></span>
+<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a>    <span class="fu">select</span>(Variable,Category,N,Percent)</span>
+<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-25"><a href="#cb9-25" aria-hidden="true" tabindex="-1"></a>table_1b <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(</span>
+<span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat_summary_fn</span>(bayes_data,<span class="st">"quality_group"</span>,<span class="st">"Quality"</span>,<span class="at">ref_level =</span> <span class="st">"Average"</span>),</span>
+<span id="cb9-27"><a href="#cb9-27" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat_summary_fn</span>(bayes_data,<span class="st">"stories_group"</span>,<span class="st">"Stories"</span>,<span class="at">ref_level =</span> <span class="st">"1"</span>),</span>
+<span id="cb9-28"><a href="#cb9-28" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat_summary_fn</span>(bayes_data,<span class="st">"foundation_group"</span>,<span class="st">"Foundation"</span>,<span class="at">ref_level =</span> <span class="st">"No"</span>)</span>
+<span id="cb9-29"><a href="#cb9-29" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb9-30"><a href="#cb9-30" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">nrow</span>(table_1b) <span class="sc">&gt;</span> <span class="dv">0</span>)</span>
+<span id="cb9-31"><a href="#cb9-31" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(table_1b,<span class="at">caption =</span> <span class="st">"Table 1b. Categorical Property Characteristics"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 <div class="cell-output-display">
 <table class="table table-sm table-striped small">
@@ -1537,15 +1285,15 @@ Walls, Margaret, Nicholas Magliocca, and Virginia McConnell. 2018. <span>“Mode
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>table_1c <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(</span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat_summary_fn</span>(bayes_data, <span class="st">"frontage_group"</span>, <span class="st">"Frontage"</span>, <span class="at">ref_level =</span> <span class="st">"None"</span>),</span>
-<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat_summary_fn</span>(bayes_data, <span class="st">"seawall_group"</span>,  <span class="st">"Sea Wall"</span>, <span class="at">ref_level =</span> <span class="st">"No"</span>)</span>
-<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
-<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>  table_1c,</span>
-<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">caption =</span> <span class="st">"Table 1c. Waterfront Characteristics"</span></span>
-<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>table_1c <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat_summary_fn</span>(bayes_data, <span class="st">"frontage_group"</span>, <span class="st">"Frontage"</span>, <span class="at">ref_level =</span> <span class="st">"None"</span>),</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat_summary_fn</span>(bayes_data, <span class="st">"seawall_group"</span>,  <span class="st">"Sea Wall"</span>, <span class="at">ref_level =</span> <span class="st">"No"</span>)</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>  table_1c,</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">caption =</span> <span class="st">"Table 1c. Waterfront Characteristics"</span></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 <div class="cell-output-display">
 <table class="table table-sm table-striped small">
@@ -1606,15 +1354,15 @@ Walls, Margaret, Nicholas Magliocca, and Virginia McConnell. 2018. <span>“Mode
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>barrier_rows <span class="ot">&lt;-</span> <span class="fu">cat_summary_fn</span>(bayes_data,<span class="st">"barrier_municipality"</span>,<span class="st">"Barrier Island Municipality"</span>,<span class="at">ref_level =</span> <span class="st">"Non-Barrier"</span>)</span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>city_count_row <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">Variable =</span> <span class="st">"Site City"</span>,</span>
-<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">Category =</span> <span class="st">"Number of distinct municipalities"</span>,</span>
-<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">N =</span> <span class="fu">format</span>(<span class="fu">n_distinct</span>(bayes_data<span class="sc">$</span>site_city),<span class="at">big.mark =</span> <span class="st">","</span>),</span>
-<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">Percent =</span> <span class="st">"-"</span></span>
-<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>table_1d <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(barrier_rows,city_count_row)</span>
-<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(table_1d,<span class="at">caption =</span> <span class="st">"Table 1d. Regional Characteristics"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>barrier_rows <span class="ot">&lt;-</span> <span class="fu">cat_summary_fn</span>(bayes_data,<span class="st">"barrier_municipality"</span>,<span class="st">"Barrier Island Municipality"</span>,<span class="at">ref_level =</span> <span class="st">"Non-Barrier"</span>)</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>city_count_row <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">Variable =</span> <span class="st">"Site City"</span>,</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">Category =</span> <span class="st">"Number of distinct municipalities"</span>,</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">N =</span> <span class="fu">format</span>(<span class="fu">n_distinct</span>(bayes_data<span class="sc">$</span>site_city),<span class="at">big.mark =</span> <span class="st">","</span>),</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">Percent =</span> <span class="st">"-"</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>table_1d <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(barrier_rows,city_count_row)</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(table_1d,<span class="at">caption =</span> <span class="st">"Table 1d. Regional Characteristics"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 <div class="cell-output-display">
 <table class="table table-sm table-striped small">
@@ -1705,12 +1453,12 @@ Walls, Margaret, Nicholas Magliocca, and Virginia McConnell. 2018. <span>“Mode
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>price_cap <span class="ot">&lt;-</span> <span class="fu">quantile</span>(bayes_data<span class="sc">$</span>adj_price,<span class="fl">0.99</span>,<span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(bayes_data,<span class="fu">aes</span>(<span class="at">x =</span> adj_price)) <span class="sc">+</span></span>
-<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">80</span>,<span class="at">fill =</span> <span class="st">"#7DA3A1"</span>,<span class="at">color =</span> <span class="st">"white"</span>,<span class="at">alpha =</span> <span class="fl">0.85</span>) <span class="sc">+</span></span>
-<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span>dollar,<span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">0</span>,price_cap)) <span class="sc">+</span></span>
-<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Distribution of Adjusted Sale Price"</span>,<span class="at">subtitle =</span> <span class="st">"X-axis capped at 99th percentile for visualization"</span>,<span class="at">x =</span> <span class="st">"Adjusted sale price ($)"</span>,<span class="at">y =</span> <span class="st">"Count"</span>) <span class="sc">+</span></span>
-<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>price_cap <span class="ot">&lt;-</span> <span class="fu">quantile</span>(bayes_data<span class="sc">$</span>adj_price,<span class="fl">0.99</span>,<span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(bayes_data,<span class="fu">aes</span>(<span class="at">x =</span> adj_price)) <span class="sc">+</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">80</span>,<span class="at">fill =</span> <span class="st">"#7DA3A1"</span>,<span class="at">color =</span> <span class="st">"white"</span>,<span class="at">alpha =</span> <span class="fl">0.85</span>) <span class="sc">+</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span>dollar,<span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">0</span>,price_cap)) <span class="sc">+</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Distribution of Adjusted Sale Price"</span>,<span class="at">subtitle =</span> <span class="st">"X-axis capped at 99th percentile for visualization"</span>,<span class="at">x =</span> <span class="st">"Adjusted sale price ($)"</span>,<span class="at">y =</span> <span class="st">"Count"</span>) <span class="sc">+</span></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -1726,12 +1474,12 @@ Walls, Margaret, Nicholas Magliocca, and Virginia McConnell. 2018. <span>“Mode
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>bayes_data <span class="sc">%&gt;%</span></span>
-<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(sale_year) <span class="sc">%&gt;%</span></span>
-<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> sale_year,<span class="at">y =</span> n)) <span class="sc">+</span></span>
-<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">fill =</span> <span class="st">"#7DA3A1"</span>,<span class="at">alpha =</span> <span class="fl">0.85</span>) <span class="sc">+</span></span>
-<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Number of Sales by Year"</span>,<span class="at">x =</span> <span class="st">"Sale year"</span>,<span class="at">y =</span> <span class="st">"Number of sales"</span>) <span class="sc">+</span></span>
-<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>bayes_data <span class="sc">%&gt;%</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(sale_year) <span class="sc">%&gt;%</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> sale_year,<span class="at">y =</span> n)) <span class="sc">+</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">fill =</span> <span class="st">"#7DA3A1"</span>,<span class="at">alpha =</span> <span class="fl">0.85</span>) <span class="sc">+</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Number of Sales by Year"</span>,<span class="at">x =</span> <span class="st">"Sale year"</span>,<span class="at">y =</span> <span class="st">"Number of sales"</span>) <span class="sc">+</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -1747,12 +1495,12 @@ Walls, Margaret, Nicholas Magliocca, and Virginia McConnell. 2018. <span>“Mode
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(bayes_data,<span class="fu">aes</span>(<span class="at">x =</span> sale_year,<span class="at">y =</span> log_price)) <span class="sc">+</span></span>
-<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_bin2d</span>(<span class="at">bins =</span> <span class="dv">70</span>) <span class="sc">+</span></span>
-<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_viridis_c</span>() <span class="sc">+</span></span>
-<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>,<span class="at">se =</span> <span class="cn">TRUE</span>,<span class="at">color =</span> <span class="st">"white"</span>) <span class="sc">+</span></span>
-<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Log Price Across Sale Years"</span>,<span class="at">x =</span> <span class="st">"Sale year"</span>,<span class="at">y =</span> <span class="st">"Log adjusted sale price"</span>,<span class="at">fill =</span> <span class="st">"Count"</span>) <span class="sc">+</span></span>
-<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(bayes_data,<span class="fu">aes</span>(<span class="at">x =</span> sale_year,<span class="at">y =</span> log_price)) <span class="sc">+</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_bin2d</span>(<span class="at">bins =</span> <span class="dv">70</span>) <span class="sc">+</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_viridis_c</span>() <span class="sc">+</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>,<span class="at">se =</span> <span class="cn">TRUE</span>,<span class="at">color =</span> <span class="st">"white"</span>) <span class="sc">+</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Log Price Across Sale Years"</span>,<span class="at">x =</span> <span class="st">"Sale year"</span>,<span class="at">y =</span> <span class="st">"Log adjusted sale price"</span>,<span class="at">fill =</span> <span class="st">"Count"</span>) <span class="sc">+</span></span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -1768,10 +1516,10 @@ Walls, Margaret, Nicholas Magliocca, and Virginia McConnell. 2018. <span>“Mode
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(bayes_data, <span class="fu">aes</span>(<span class="at">x =</span> frontage_group, <span class="at">y =</span> log_price)) <span class="sc">+</span></span>
-<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">outlier.alpha =</span> <span class="fl">0.03</span>, <span class="at">fill =</span> <span class="st">"#EAEFEF"</span>) <span class="sc">+</span></span>
-<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Log Price by Frontage Group"</span>, <span class="at">x =</span> <span class="st">"Frontage group"</span>, <span class="at">y =</span> <span class="st">"Log adjusted sale price"</span>) <span class="sc">+</span></span>
-<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(bayes_data, <span class="fu">aes</span>(<span class="at">x =</span> frontage_group, <span class="at">y =</span> log_price)) <span class="sc">+</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">outlier.alpha =</span> <span class="fl">0.03</span>, <span class="at">fill =</span> <span class="st">"#EAEFEF"</span>) <span class="sc">+</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Log Price by Frontage Group"</span>, <span class="at">x =</span> <span class="st">"Frontage group"</span>, <span class="at">y =</span> <span class="st">"Log adjusted sale price"</span>) <span class="sc">+</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -1787,10 +1535,10 @@ Walls, Margaret, Nicholas Magliocca, and Virginia McConnell. 2018. <span>“Mode
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(bayes_data, <span class="fu">aes</span>(<span class="at">x =</span> quality_group, <span class="at">y =</span> log_price)) <span class="sc">+</span></span>
-<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">outlier.alpha =</span> <span class="fl">0.03</span>, <span class="at">fill =</span> <span class="st">"#EAEFEF"</span>) <span class="sc">+</span></span>
-<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Log Price by Property Quality"</span>, <span class="at">x =</span> <span class="st">"Quality group"</span>, <span class="at">y =</span> <span class="st">"Log adjusted sale price"</span>) <span class="sc">+</span></span>
-<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(bayes_data, <span class="fu">aes</span>(<span class="at">x =</span> quality_group, <span class="at">y =</span> log_price)) <span class="sc">+</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">outlier.alpha =</span> <span class="fl">0.03</span>, <span class="at">fill =</span> <span class="st">"#EAEFEF"</span>) <span class="sc">+</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Log Price by Property Quality"</span>, <span class="at">x =</span> <span class="st">"Quality group"</span>, <span class="at">y =</span> <span class="st">"Log adjusted sale price"</span>) <span class="sc">+</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -1806,10 +1554,10 @@ Walls, Margaret, Nicholas Magliocca, and Virginia McConnell. 2018. <span>“Mode
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(bayes_data, <span class="fu">aes</span>(<span class="at">x =</span> seawall_group, <span class="at">y =</span> log_price)) <span class="sc">+</span></span>
-<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">outlier.alpha =</span> <span class="fl">0.03</span>, <span class="at">fill =</span> <span class="st">"#EAEFEF"</span>) <span class="sc">+</span></span>
-<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Log Price by Seawall Presence"</span>, <span class="at">x =</span> <span class="st">"Seawall present"</span>, <span class="at">y =</span> <span class="st">"Log adjusted sale price"</span>) <span class="sc">+</span></span>
-<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(bayes_data, <span class="fu">aes</span>(<span class="at">x =</span> seawall_group, <span class="at">y =</span> log_price)) <span class="sc">+</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">outlier.alpha =</span> <span class="fl">0.03</span>, <span class="at">fill =</span> <span class="st">"#EAEFEF"</span>) <span class="sc">+</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Log Price by Seawall Presence"</span>, <span class="at">x =</span> <span class="st">"Seawall present"</span>, <span class="at">y =</span> <span class="st">"Log adjusted sale price"</span>) <span class="sc">+</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -1825,10 +1573,10 @@ Walls, Margaret, Nicholas Magliocca, and Virginia McConnell. 2018. <span>“Mode
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(bayes_data, <span class="fu">aes</span>(<span class="at">x =</span> stories_group, <span class="at">y =</span> log_price)) <span class="sc">+</span></span>
-<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">outlier.alpha =</span> <span class="fl">0.03</span>, <span class="at">fill =</span> <span class="st">"#EAEFEF"</span>) <span class="sc">+</span></span>
-<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Log Price by Number of Stories"</span>, <span class="at">x =</span> <span class="st">"Stories group"</span>, <span class="at">y =</span> <span class="st">"Log adjusted sale price"</span>) <span class="sc">+</span></span>
-<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(bayes_data, <span class="fu">aes</span>(<span class="at">x =</span> stories_group, <span class="at">y =</span> log_price)) <span class="sc">+</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">outlier.alpha =</span> <span class="fl">0.03</span>, <span class="at">fill =</span> <span class="st">"#EAEFEF"</span>) <span class="sc">+</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Log Price by Number of Stories"</span>, <span class="at">x =</span> <span class="st">"Stories group"</span>, <span class="at">y =</span> <span class="st">"Log adjusted sale price"</span>) <span class="sc">+</span></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -1844,10 +1592,10 @@ Walls, Margaret, Nicholas Magliocca, and Virginia McConnell. 2018. <span>“Mode
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(bayes_data, <span class="fu">aes</span>(<span class="at">x =</span> foundation_group, <span class="at">y =</span> log_price)) <span class="sc">+</span></span>
-<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">outlier.alpha =</span> <span class="fl">0.03</span>, <span class="at">fill =</span> <span class="st">"#EAEFEF"</span>) <span class="sc">+</span></span>
-<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Log Price by Foundation Type"</span>, <span class="at">x =</span> <span class="st">"Continuous footing foundation"</span>, <span class="at">y =</span> <span class="st">"Log adjusted sale price"</span>) <span class="sc">+</span></span>
-<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(bayes_data, <span class="fu">aes</span>(<span class="at">x =</span> foundation_group, <span class="at">y =</span> log_price)) <span class="sc">+</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">outlier.alpha =</span> <span class="fl">0.03</span>, <span class="at">fill =</span> <span class="st">"#EAEFEF"</span>) <span class="sc">+</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Log Price by Foundation Type"</span>, <span class="at">x =</span> <span class="st">"Continuous footing foundation"</span>, <span class="at">y =</span> <span class="st">"Log adjusted sale price"</span>) <span class="sc">+</span></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -1863,10 +1611,10 @@ Walls, Margaret, Nicholas Magliocca, and Virginia McConnell. 2018. <span>“Mode
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(bayes_data, <span class="fu">aes</span>(<span class="at">x =</span> barrier_municipality, <span class="at">y =</span> log_price)) <span class="sc">+</span></span>
-<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">outlier.alpha =</span> <span class="fl">0.03</span>, <span class="at">fill =</span> <span class="st">"#EAEFEF"</span>) <span class="sc">+</span></span>
-<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Log Price by Barrier Municipality Status"</span>, <span class="at">x =</span> <span class="st">"Barrier municipality"</span>, <span class="at">y =</span> <span class="st">"Log adjusted sale price"</span>) <span class="sc">+</span></span>
-<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(bayes_data, <span class="fu">aes</span>(<span class="at">x =</span> barrier_municipality, <span class="at">y =</span> log_price)) <span class="sc">+</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">outlier.alpha =</span> <span class="fl">0.03</span>, <span class="at">fill =</span> <span class="st">"#EAEFEF"</span>) <span class="sc">+</span></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Log Price by Barrier Municipality Status"</span>, <span class="at">x =</span> <span class="st">"Barrier municipality"</span>, <span class="at">y =</span> <span class="st">"Log adjusted sale price"</span>) <span class="sc">+</span></span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -1882,18 +1630,18 @@ Walls, Margaret, Nicholas Magliocca, and Virginia McConnell. 2018. <span>“Mode
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>cat_data_long <span class="ot">&lt;-</span> bayes_data <span class="sc">%&gt;%</span></span>
-<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(frontage_group,seawall_group,quality_group,barrier_municipality,stories_group,foundation_group) <span class="sc">%&gt;%</span></span>
-<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">everything</span>(),as.character)) <span class="sc">%&gt;%</span></span>
-<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(<span class="fu">everything</span>(),<span class="at">names_to =</span> <span class="st">"Variable"</span>,<span class="at">values_to =</span> <span class="st">"Category"</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(Variable,Category)</span>
-<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(cat_data_long,<span class="fu">aes</span>(<span class="at">x =</span> Category,<span class="at">y =</span> n)) <span class="sc">+</span></span>
-<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">fill =</span> <span class="st">"#7DA3A1"</span>,<span class="at">alpha =</span> <span class="fl">0.85</span>) <span class="sc">+</span></span>
-<span id="cb26-9"><a href="#cb26-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> Variable,<span class="at">scales =</span> <span class="st">"free"</span>,<span class="at">ncol =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
-<span id="cb26-10"><a href="#cb26-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Categorical Predictor Frequencies"</span>,<span class="at">x =</span> <span class="cn">NULL</span>,<span class="at">y =</span> <span class="st">"Count"</span>) <span class="sc">+</span></span>
-<span id="cb26-11"><a href="#cb26-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
-<span id="cb26-12"><a href="#cb26-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">35</span>,<span class="at">hjust =</span> <span class="dv">1</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>cat_data_long <span class="ot">&lt;-</span> bayes_data <span class="sc">%&gt;%</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(frontage_group,seawall_group,quality_group,barrier_municipality,stories_group,foundation_group) <span class="sc">%&gt;%</span></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">everything</span>(),as.character)) <span class="sc">%&gt;%</span></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(<span class="fu">everything</span>(),<span class="at">names_to =</span> <span class="st">"Variable"</span>,<span class="at">values_to =</span> <span class="st">"Category"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(Variable,Category)</span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(cat_data_long,<span class="fu">aes</span>(<span class="at">x =</span> Category,<span class="at">y =</span> n)) <span class="sc">+</span></span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">fill =</span> <span class="st">"#7DA3A1"</span>,<span class="at">alpha =</span> <span class="fl">0.85</span>) <span class="sc">+</span></span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> Variable,<span class="at">scales =</span> <span class="st">"free"</span>,<span class="at">ncol =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Categorical Predictor Frequencies"</span>,<span class="at">x =</span> <span class="cn">NULL</span>,<span class="at">y =</span> <span class="st">"Count"</span>) <span class="sc">+</span></span>
+<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb21-12"><a href="#cb21-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">35</span>,<span class="at">hjust =</span> <span class="dv">1</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -1909,15 +1657,15 @@ Walls, Margaret, Nicholas Magliocca, and Virginia McConnell. 2018. <span>“Mode
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>cont_data_long <span class="ot">&lt;-</span> bayes_data <span class="sc">%&gt;%</span></span>
-<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(cccl_distance, tb_distance, heated_area, acreage) <span class="sc">%&gt;%</span></span>
-<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(<span class="fu">everything</span>(), <span class="at">names_to =</span> <span class="st">"Variable"</span>, <span class="at">values_to =</span> <span class="st">"Value"</span>)</span>
-<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(cont_data_long, <span class="fu">aes</span>(<span class="at">x =</span> Value)) <span class="sc">+</span></span>
-<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">60</span>, <span class="at">fill =</span> <span class="st">"#7DA3A1"</span>, <span class="at">color =</span> <span class="st">"white"</span>, <span class="at">alpha =</span> <span class="fl">0.85</span>) <span class="sc">+</span></span>
-<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>Variable, <span class="at">scales =</span> <span class="st">"free"</span>, <span class="at">ncol =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
-<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Distributions of Continuous Predictors"</span>, <span class="at">x =</span> <span class="st">"Raw value"</span>, <span class="at">y =</span> <span class="st">"Count"</span>) <span class="sc">+</span></span>
-<span id="cb27-9"><a href="#cb27-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>cont_data_long <span class="ot">&lt;-</span> bayes_data <span class="sc">%&gt;%</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(cccl_distance, tb_distance, heated_area, acreage) <span class="sc">%&gt;%</span></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(<span class="fu">everything</span>(), <span class="at">names_to =</span> <span class="st">"Variable"</span>, <span class="at">values_to =</span> <span class="st">"Value"</span>)</span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(cont_data_long, <span class="fu">aes</span>(<span class="at">x =</span> Value)) <span class="sc">+</span></span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">60</span>, <span class="at">fill =</span> <span class="st">"#7DA3A1"</span>, <span class="at">color =</span> <span class="st">"white"</span>, <span class="at">alpha =</span> <span class="fl">0.85</span>) <span class="sc">+</span></span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>Variable, <span class="at">scales =</span> <span class="st">"free"</span>, <span class="at">ncol =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Distributions of Continuous Predictors"</span>, <span class="at">x =</span> <span class="st">"Raw value"</span>, <span class="at">y =</span> <span class="st">"Count"</span>) <span class="sc">+</span></span>
+<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -1933,12 +1681,12 @@ Walls, Margaret, Nicholas Magliocca, and Virginia McConnell. 2018. <span>“Mode
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(bayes_data, <span class="fu">aes</span>(<span class="at">x =</span> heated_area, <span class="at">y =</span> log_price)) <span class="sc">+</span></span>
-<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_bin2d</span>(<span class="at">bins =</span> <span class="dv">100</span>) <span class="sc">+</span></span>
-<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_viridis_c</span>() <span class="sc">+</span></span>
-<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"gam"</span>, <span class="at">se =</span> <span class="cn">TRUE</span>, <span class="at">color =</span> <span class="st">"white"</span>) <span class="sc">+</span></span>
-<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Heated Area vs. Log-Adjusted Sale Price"</span>, <span class="at">x =</span> <span class="st">"Heated area (sq ft)"</span>, <span class="at">y =</span> <span class="st">"Log adjusted sale price"</span>, <span class="at">fill =</span> <span class="st">"Count"</span>) <span class="sc">+</span></span>
-<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(bayes_data, <span class="fu">aes</span>(<span class="at">x =</span> heated_area, <span class="at">y =</span> log_price)) <span class="sc">+</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_bin2d</span>(<span class="at">bins =</span> <span class="dv">100</span>) <span class="sc">+</span></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_viridis_c</span>() <span class="sc">+</span></span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"gam"</span>, <span class="at">se =</span> <span class="cn">TRUE</span>, <span class="at">color =</span> <span class="st">"white"</span>) <span class="sc">+</span></span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Heated Area vs. Log-Adjusted Sale Price"</span>, <span class="at">x =</span> <span class="st">"Heated area (sq ft)"</span>, <span class="at">y =</span> <span class="st">"Log adjusted sale price"</span>, <span class="at">fill =</span> <span class="st">"Count"</span>) <span class="sc">+</span></span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -1954,17 +1702,17 @@ Walls, Margaret, Nicholas Magliocca, and Virginia McConnell. 2018. <span>“Mode
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>city_summary <span class="ot">&lt;-</span> bayes_data <span class="sc">%&gt;%</span></span>
-<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(site_city) <span class="sc">%&gt;%</span></span>
-<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">mean_log_price =</span> <span class="fu">mean</span>(log_price, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="at">count =</span> <span class="fu">n</span>(), <span class="at">.groups =</span> <span class="st">"drop"</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(count <span class="sc">&gt;=</span> <span class="dv">50</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(mean_log_price))</span>
-<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-7"><a href="#cb29-7" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(city_summary, <span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">reorder</span>(site_city, mean_log_price), <span class="at">y =</span> mean_log_price)) <span class="sc">+</span></span>
-<span id="cb29-8"><a href="#cb29-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">fill =</span> <span class="st">"#7DA3A1"</span>, <span class="at">alpha =</span> <span class="fl">0.85</span>) <span class="sc">+</span></span>
-<span id="cb29-9"><a href="#cb29-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_flip</span>() <span class="sc">+</span></span>
-<span id="cb29-10"><a href="#cb29-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Mean Log Price by Municipality"</span>, <span class="at">subtitle =</span> <span class="st">"Municipalities with at least 50 observations"</span>, <span class="at">x =</span> <span class="st">"Municipality"</span>, <span class="at">y =</span> <span class="st">"Mean log adjusted sale price"</span>) <span class="sc">+</span></span>
-<span id="cb29-11"><a href="#cb29-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>city_summary <span class="ot">&lt;-</span> bayes_data <span class="sc">%&gt;%</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(site_city) <span class="sc">%&gt;%</span></span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">mean_log_price =</span> <span class="fu">mean</span>(log_price, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="at">count =</span> <span class="fu">n</span>(), <span class="at">.groups =</span> <span class="st">"drop"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(count <span class="sc">&gt;=</span> <span class="dv">50</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(mean_log_price))</span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(city_summary, <span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">reorder</span>(site_city, mean_log_price), <span class="at">y =</span> mean_log_price)) <span class="sc">+</span></span>
+<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">fill =</span> <span class="st">"#7DA3A1"</span>, <span class="at">alpha =</span> <span class="fl">0.85</span>) <span class="sc">+</span></span>
+<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_flip</span>() <span class="sc">+</span></span>
+<span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Mean Log Price by Municipality"</span>, <span class="at">subtitle =</span> <span class="st">"Municipalities with at least 50 observations"</span>, <span class="at">x =</span> <span class="st">"Municipality"</span>, <span class="at">y =</span> <span class="st">"Mean log adjusted sale price"</span>) <span class="sc">+</span></span>
+<span id="cb24-11"><a href="#cb24-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -1980,19 +1728,19 @@ Walls, Margaret, Nicholas Magliocca, and Virginia McConnell. 2018. <span>“Mode
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span>(inla_city<span class="sc">$</span>summary.fixed)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span>(inla_city<span class="sc">$</span>summary.fixed)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 <div class="cell-output-display">
 <table class="table table-sm table-striped small">
 <colgroup>
 <col style="width: 25%">
-<col style="width: 9%">
+<col style="width: 10%">
 <col style="width: 11%">
 <col style="width: 12%">
-<col style="width: 9%">
+<col style="width: 10%">
 <col style="width: 12%">
-<col style="width: 9%">
-<col style="width: 8%">
+<col style="width: 10%">
+<col style="width: 7%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -2009,163 +1757,163 @@ Walls, Margaret, Nicholas Magliocca, and Virginia McConnell. 2018. <span>“Mode
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">(Intercept)</td>
-<td style="text-align: right;">0.0885300</td>
-<td style="text-align: right;">4476.7884075</td>
-<td style="text-align: right;">-1.053935e+04</td>
-<td style="text-align: right;">-0.0625606</td>
-<td style="text-align: right;">10540.5252730</td>
-<td style="text-align: right;">0.0187568</td>
-<td style="text-align: right;">7.84e-05</td>
+<td style="text-align: right;">-0.2193977</td>
+<td style="text-align: right;">7177.8331510</td>
+<td style="text-align: right;">-1.705381e+04</td>
+<td style="text-align: right;">-0.0877489</td>
+<td style="text-align: right;">17052.2729850</td>
+<td style="text-align: right;">-0.1835827</td>
+<td style="text-align: right;">1.5e-05</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">sale_year_c</td>
 <td style="text-align: right;">-0.0038312</td>
 <td style="text-align: right;">0.0002796</td>
-<td style="text-align: right;">-4.379400e-03</td>
+<td style="text-align: right;">-4.379500e-03</td>
 <td style="text-align: right;">-0.0038312</td>
-<td style="text-align: right;">-0.0032830</td>
+<td style="text-align: right;">-0.0032829</td>
 <td style="text-align: right;">-0.0038312</td>
-<td style="text-align: right;">0.00e+00</td>
+<td style="text-align: right;">0.0e+00</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">frontage_groupLake</td>
 <td style="text-align: right;">0.0917336</td>
-<td style="text-align: right;">0.0095008</td>
-<td style="text-align: right;">7.310340e-02</td>
+<td style="text-align: right;">0.0095017</td>
+<td style="text-align: right;">7.310160e-02</td>
 <td style="text-align: right;">0.0917336</td>
-<td style="text-align: right;">0.1103637</td>
+<td style="text-align: right;">0.1103655</td>
 <td style="text-align: right;">0.0917336</td>
-<td style="text-align: right;">0.00e+00</td>
+<td style="text-align: right;">0.0e+00</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">frontage_groupBay</td>
 <td style="text-align: right;">0.3124940</td>
-<td style="text-align: right;">0.0151933</td>
-<td style="text-align: right;">2.827015e-01</td>
+<td style="text-align: right;">0.0151947</td>
+<td style="text-align: right;">2.826986e-01</td>
 <td style="text-align: right;">0.3124940</td>
-<td style="text-align: right;">0.3422865</td>
+<td style="text-align: right;">0.3422894</td>
 <td style="text-align: right;">0.3124940</td>
-<td style="text-align: right;">0.00e+00</td>
+<td style="text-align: right;">0.0e+00</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">frontage_groupOther</td>
 <td style="text-align: right;">0.3177161</td>
-<td style="text-align: right;">0.0103279</td>
-<td style="text-align: right;">2.974642e-01</td>
+<td style="text-align: right;">0.0103289</td>
+<td style="text-align: right;">2.974623e-01</td>
 <td style="text-align: right;">0.3177161</td>
-<td style="text-align: right;">0.3379680</td>
+<td style="text-align: right;">0.3379700</td>
 <td style="text-align: right;">0.3177161</td>
-<td style="text-align: right;">0.00e+00</td>
+<td style="text-align: right;">0.0e+00</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">seawall_groupYes</td>
 <td style="text-align: right;">0.3219899</td>
-<td style="text-align: right;">0.0111638</td>
-<td style="text-align: right;">3.000988e-01</td>
+<td style="text-align: right;">0.0111649</td>
+<td style="text-align: right;">3.000966e-01</td>
 <td style="text-align: right;">0.3219899</td>
-<td style="text-align: right;">0.3438809</td>
+<td style="text-align: right;">0.3438831</td>
 <td style="text-align: right;">0.3219899</td>
-<td style="text-align: right;">0.00e+00</td>
+<td style="text-align: right;">0.0e+00</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">cccl_distance_b</td>
 <td style="text-align: right;">0.1251247</td>
-<td style="text-align: right;">0.0028810</td>
-<td style="text-align: right;">1.194754e-01</td>
+<td style="text-align: right;">0.0028813</td>
+<td style="text-align: right;">1.194749e-01</td>
 <td style="text-align: right;">0.1251247</td>
-<td style="text-align: right;">0.1307740</td>
+<td style="text-align: right;">0.1307746</td>
 <td style="text-align: right;">0.1251247</td>
-<td style="text-align: right;">0.00e+00</td>
+<td style="text-align: right;">0.0e+00</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">tb_distance_b</td>
 <td style="text-align: right;">0.1302433</td>
-<td style="text-align: right;">0.0035245</td>
-<td style="text-align: right;">1.233320e-01</td>
+<td style="text-align: right;">0.0035249</td>
+<td style="text-align: right;">1.233314e-01</td>
 <td style="text-align: right;">0.1302433</td>
-<td style="text-align: right;">0.1371546</td>
+<td style="text-align: right;">0.1371552</td>
 <td style="text-align: right;">0.1302433</td>
-<td style="text-align: right;">0.00e+00</td>
+<td style="text-align: right;">0.0e+00</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">quality_groupFair</td>
 <td style="text-align: right;">-0.4790986</td>
-<td style="text-align: right;">0.0051638</td>
-<td style="text-align: right;">-4.892243e-01</td>
+<td style="text-align: right;">0.0051643</td>
+<td style="text-align: right;">-4.892252e-01</td>
 <td style="text-align: right;">-0.4790986</td>
-<td style="text-align: right;">-0.4689729</td>
+<td style="text-align: right;">-0.4689720</td>
 <td style="text-align: right;">-0.4790986</td>
-<td style="text-align: right;">0.00e+00</td>
+<td style="text-align: right;">0.0e+00</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">quality_groupAbove Average</td>
 <td style="text-align: right;">0.2675840</td>
-<td style="text-align: right;">0.0056229</td>
-<td style="text-align: right;">2.565580e-01</td>
+<td style="text-align: right;">0.0056235</td>
+<td style="text-align: right;">2.565569e-01</td>
 <td style="text-align: right;">0.2675840</td>
-<td style="text-align: right;">0.2786100</td>
+<td style="text-align: right;">0.2786110</td>
 <td style="text-align: right;">0.2675840</td>
-<td style="text-align: right;">0.00e+00</td>
+<td style="text-align: right;">0.0e+00</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">heated_area_b</td>
 <td style="text-align: right;">0.3152818</td>
-<td style="text-align: right;">0.0022902</td>
-<td style="text-align: right;">3.107910e-01</td>
+<td style="text-align: right;">0.0022904</td>
+<td style="text-align: right;">3.107905e-01</td>
 <td style="text-align: right;">0.3152818</td>
-<td style="text-align: right;">0.3197726</td>
+<td style="text-align: right;">0.3197730</td>
 <td style="text-align: right;">0.3152818</td>
-<td style="text-align: right;">0.00e+00</td>
+<td style="text-align: right;">0.0e+00</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">acreage_b</td>
 <td style="text-align: right;">0.0148450</td>
-<td style="text-align: right;">0.0015106</td>
-<td style="text-align: right;">1.188290e-02</td>
+<td style="text-align: right;">0.0015108</td>
+<td style="text-align: right;">1.188260e-02</td>
 <td style="text-align: right;">0.0148450</td>
-<td style="text-align: right;">0.0178072</td>
+<td style="text-align: right;">0.0178075</td>
 <td style="text-align: right;">0.0148450</td>
-<td style="text-align: right;">0.00e+00</td>
+<td style="text-align: right;">0.0e+00</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">barrier_municipalityBarrier</td>
-<td style="text-align: right;">0.0000000</td>
-<td style="text-align: right;">31.6225415</td>
+<td style="text-align: right;">-0.0000001</td>
+<td style="text-align: right;">31.6225416</td>
 <td style="text-align: right;">-6.200867e+01</td>
-<td style="text-align: right;">0.0000000</td>
-<td style="text-align: right;">62.0086677</td>
-<td style="text-align: right;">0.0000000</td>
-<td style="text-align: right;">0.00e+00</td>
+<td style="text-align: right;">-0.0000001</td>
+<td style="text-align: right;">62.0086678</td>
+<td style="text-align: right;">-0.0000001</td>
+<td style="text-align: right;">0.0e+00</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">stories_group2</td>
 <td style="text-align: right;">-0.0708822</td>
-<td style="text-align: right;">0.0054724</td>
-<td style="text-align: right;">-8.161310e-02</td>
+<td style="text-align: right;">0.0054730</td>
+<td style="text-align: right;">-8.161410e-02</td>
 <td style="text-align: right;">-0.0708822</td>
-<td style="text-align: right;">-0.0601513</td>
+<td style="text-align: right;">-0.0601502</td>
 <td style="text-align: right;">-0.0708822</td>
-<td style="text-align: right;">0.00e+00</td>
+<td style="text-align: right;">0.0e+00</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">stories_group3+</td>
 <td style="text-align: right;">-0.1191706</td>
-<td style="text-align: right;">0.0143125</td>
-<td style="text-align: right;">-1.472361e-01</td>
+<td style="text-align: right;">0.0143139</td>
+<td style="text-align: right;">-1.472388e-01</td>
 <td style="text-align: right;">-0.1191706</td>
-<td style="text-align: right;">-0.0911051</td>
+<td style="text-align: right;">-0.0911024</td>
 <td style="text-align: right;">-0.1191706</td>
-<td style="text-align: right;">0.00e+00</td>
+<td style="text-align: right;">0.0e+00</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">foundation_groupYes</td>
 <td style="text-align: right;">0.1322515</td>
-<td style="text-align: right;">0.0068719</td>
-<td style="text-align: right;">1.187764e-01</td>
+<td style="text-align: right;">0.0068725</td>
+<td style="text-align: right;">1.187751e-01</td>
 <td style="text-align: right;">0.1322515</td>
-<td style="text-align: right;">0.1457265</td>
+<td style="text-align: right;">0.1457278</td>
 <td style="text-align: right;">0.1322515</td>
-<td style="text-align: right;">0.00e+00</td>
+<td style="text-align: right;">0.0e+00</td>
 </tr>
 </tbody>
 </table>
@@ -2177,19 +1925,19 @@ Walls, Margaret, Nicholas Magliocca, and Virginia McConnell. 2018. <span>“Mode
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span>(inla_city<span class="sc">$</span>summary.random<span class="sc">$</span>city_id)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span>(inla_city<span class="sc">$</span>summary.random<span class="sc">$</span>city_id)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 <div class="cell-output-display">
 <table class="table table-sm table-striped small">
 <colgroup>
 <col style="width: 4%">
-<col style="width: 12%">
-<col style="width: 12%">
+<col style="width: 13%">
+<col style="width: 13%">
 <col style="width: 15%">
-<col style="width: 12%">
+<col style="width: 13%">
 <col style="width: 15%">
-<col style="width: 12%">
-<col style="width: 12%">
+<col style="width: 13%">
+<col style="width: 11%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -2206,273 +1954,273 @@ Walls, Margaret, Nicholas Magliocca, and Virginia McConnell. 2018. <span>“Mode
 <tbody>
 <tr class="odd">
 <td style="text-align: right;">1</td>
-<td style="text-align: right;">11.60003</td>
-<td style="text-align: right;">4476.788</td>
-<td style="text-align: right;">-10528.84</td>
-<td style="text-align: right;">11.75112</td>
-<td style="text-align: right;">10551.04</td>
-<td style="text-align: right;">11.66980</td>
-<td style="text-align: right;">7.84e-05</td>
+<td style="text-align: right;">11.90796</td>
+<td style="text-align: right;">7177.833</td>
+<td style="text-align: right;">-17040.58</td>
+<td style="text-align: right;">11.77631</td>
+<td style="text-align: right;">17065.49</td>
+<td style="text-align: right;">11.87214</td>
+<td style="text-align: right;">1.5e-05</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">2</td>
-<td style="text-align: right;">11.80280</td>
-<td style="text-align: right;">4476.903</td>
-<td style="text-align: right;">-10528.73</td>
-<td style="text-align: right;">11.95388</td>
-<td style="text-align: right;">10551.34</td>
-<td style="text-align: right;">11.87257</td>
-<td style="text-align: right;">7.84e-05</td>
+<td style="text-align: right;">12.11073</td>
+<td style="text-align: right;">7177.894</td>
+<td style="text-align: right;">-17040.42</td>
+<td style="text-align: right;">11.97908</td>
+<td style="text-align: right;">17065.74</td>
+<td style="text-align: right;">12.07491</td>
+<td style="text-align: right;">1.5e-05</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">3</td>
-<td style="text-align: right;">11.47091</td>
-<td style="text-align: right;">4476.788</td>
-<td style="text-align: right;">-10528.97</td>
-<td style="text-align: right;">11.62200</td>
-<td style="text-align: right;">10550.91</td>
-<td style="text-align: right;">11.54068</td>
-<td style="text-align: right;">7.84e-05</td>
+<td style="text-align: right;">11.77883</td>
+<td style="text-align: right;">7177.833</td>
+<td style="text-align: right;">-17040.71</td>
+<td style="text-align: right;">11.64718</td>
+<td style="text-align: right;">17065.37</td>
+<td style="text-align: right;">11.74302</td>
+<td style="text-align: right;">1.5e-05</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">4</td>
-<td style="text-align: right;">11.84300</td>
-<td style="text-align: right;">4476.788</td>
-<td style="text-align: right;">-10528.59</td>
-<td style="text-align: right;">11.99410</td>
-<td style="text-align: right;">10551.29</td>
-<td style="text-align: right;">11.91278</td>
-<td style="text-align: right;">7.84e-05</td>
+<td style="text-align: right;">12.15093</td>
+<td style="text-align: right;">7177.833</td>
+<td style="text-align: right;">-17040.34</td>
+<td style="text-align: right;">12.01928</td>
+<td style="text-align: right;">17065.74</td>
+<td style="text-align: right;">12.11512</td>
+<td style="text-align: right;">1.5e-05</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">5</td>
-<td style="text-align: right;">11.20534</td>
-<td style="text-align: right;">4476.788</td>
-<td style="text-align: right;">-10529.23</td>
-<td style="text-align: right;">11.35643</td>
-<td style="text-align: right;">10550.65</td>
-<td style="text-align: right;">11.27511</td>
-<td style="text-align: right;">7.84e-05</td>
+<td style="text-align: right;">11.51327</td>
+<td style="text-align: right;">7177.833</td>
+<td style="text-align: right;">-17040.98</td>
+<td style="text-align: right;">11.38162</td>
+<td style="text-align: right;">17065.10</td>
+<td style="text-align: right;">11.47745</td>
+<td style="text-align: right;">1.5e-05</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">6</td>
-<td style="text-align: right;">11.34643</td>
-<td style="text-align: right;">4476.788</td>
-<td style="text-align: right;">-10529.09</td>
-<td style="text-align: right;">11.49752</td>
-<td style="text-align: right;">10550.79</td>
-<td style="text-align: right;">11.41621</td>
-<td style="text-align: right;">7.84e-05</td>
+<td style="text-align: right;">11.65436</td>
+<td style="text-align: right;">7177.833</td>
+<td style="text-align: right;">-17040.84</td>
+<td style="text-align: right;">11.52271</td>
+<td style="text-align: right;">17065.24</td>
+<td style="text-align: right;">11.61855</td>
+<td style="text-align: right;">1.5e-05</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">7</td>
-<td style="text-align: right;">11.25331</td>
-<td style="text-align: right;">4476.788</td>
-<td style="text-align: right;">-10529.18</td>
-<td style="text-align: right;">11.40441</td>
-<td style="text-align: right;">10550.70</td>
-<td style="text-align: right;">11.32309</td>
-<td style="text-align: right;">7.84e-05</td>
+<td style="text-align: right;">11.56124</td>
+<td style="text-align: right;">7177.833</td>
+<td style="text-align: right;">-17040.93</td>
+<td style="text-align: right;">11.42959</td>
+<td style="text-align: right;">17065.15</td>
+<td style="text-align: right;">11.52543</td>
+<td style="text-align: right;">1.5e-05</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">8</td>
-<td style="text-align: right;">11.12359</td>
-<td style="text-align: right;">4476.788</td>
-<td style="text-align: right;">-10529.31</td>
-<td style="text-align: right;">11.27468</td>
-<td style="text-align: right;">10550.57</td>
-<td style="text-align: right;">11.19336</td>
-<td style="text-align: right;">7.84e-05</td>
+<td style="text-align: right;">11.43152</td>
+<td style="text-align: right;">7177.833</td>
+<td style="text-align: right;">-17041.06</td>
+<td style="text-align: right;">11.29987</td>
+<td style="text-align: right;">17065.02</td>
+<td style="text-align: right;">11.39570</td>
+<td style="text-align: right;">1.5e-05</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">9</td>
-<td style="text-align: right;">11.70885</td>
-<td style="text-align: right;">4476.903</td>
-<td style="text-align: right;">-10528.82</td>
-<td style="text-align: right;">11.85993</td>
-<td style="text-align: right;">10551.25</td>
-<td style="text-align: right;">11.77862</td>
-<td style="text-align: right;">7.84e-05</td>
+<td style="text-align: right;">12.01678</td>
+<td style="text-align: right;">7177.894</td>
+<td style="text-align: right;">-17040.52</td>
+<td style="text-align: right;">11.88513</td>
+<td style="text-align: right;">17065.65</td>
+<td style="text-align: right;">11.98096</td>
+<td style="text-align: right;">1.5e-05</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">10</td>
-<td style="text-align: right;">12.12832</td>
-<td style="text-align: right;">4476.903</td>
-<td style="text-align: right;">-10528.40</td>
-<td style="text-align: right;">12.27940</td>
-<td style="text-align: right;">10551.67</td>
-<td style="text-align: right;">12.19810</td>
-<td style="text-align: right;">7.84e-05</td>
+<td style="text-align: right;">12.43625</td>
+<td style="text-align: right;">7177.894</td>
+<td style="text-align: right;">-17040.10</td>
+<td style="text-align: right;">12.30461</td>
+<td style="text-align: right;">17066.07</td>
+<td style="text-align: right;">12.40043</td>
+<td style="text-align: right;">1.5e-05</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">11</td>
-<td style="text-align: right;">10.98174</td>
-<td style="text-align: right;">4476.788</td>
-<td style="text-align: right;">-10529.45</td>
-<td style="text-align: right;">11.13283</td>
-<td style="text-align: right;">10550.42</td>
-<td style="text-align: right;">11.05152</td>
-<td style="text-align: right;">7.84e-05</td>
+<td style="text-align: right;">11.28967</td>
+<td style="text-align: right;">7177.833</td>
+<td style="text-align: right;">-17041.20</td>
+<td style="text-align: right;">11.15802</td>
+<td style="text-align: right;">17064.88</td>
+<td style="text-align: right;">11.25386</td>
+<td style="text-align: right;">1.5e-05</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">12</td>
-<td style="text-align: right;">11.23352</td>
-<td style="text-align: right;">4476.788</td>
-<td style="text-align: right;">-10529.20</td>
-<td style="text-align: right;">11.38461</td>
-<td style="text-align: right;">10550.68</td>
-<td style="text-align: right;">11.30329</td>
-<td style="text-align: right;">7.84e-05</td>
+<td style="text-align: right;">11.54145</td>
+<td style="text-align: right;">7177.833</td>
+<td style="text-align: right;">-17040.95</td>
+<td style="text-align: right;">11.40980</td>
+<td style="text-align: right;">17065.13</td>
+<td style="text-align: right;">11.50563</td>
+<td style="text-align: right;">1.5e-05</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">13</td>
-<td style="text-align: right;">11.50543</td>
-<td style="text-align: right;">4476.903</td>
-<td style="text-align: right;">-10529.03</td>
-<td style="text-align: right;">11.65651</td>
-<td style="text-align: right;">10551.04</td>
-<td style="text-align: right;">11.57520</td>
-<td style="text-align: right;">7.84e-05</td>
+<td style="text-align: right;">11.81336</td>
+<td style="text-align: right;">7177.894</td>
+<td style="text-align: right;">-17040.72</td>
+<td style="text-align: right;">11.68171</td>
+<td style="text-align: right;">17065.44</td>
+<td style="text-align: right;">11.77754</td>
+<td style="text-align: right;">1.5e-05</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">14</td>
-<td style="text-align: right;">11.46294</td>
-<td style="text-align: right;">4476.903</td>
-<td style="text-align: right;">-10529.07</td>
-<td style="text-align: right;">11.61402</td>
-<td style="text-align: right;">10551.00</td>
-<td style="text-align: right;">11.53271</td>
-<td style="text-align: right;">7.84e-05</td>
+<td style="text-align: right;">11.77087</td>
+<td style="text-align: right;">7177.894</td>
+<td style="text-align: right;">-17040.76</td>
+<td style="text-align: right;">11.63922</td>
+<td style="text-align: right;">17065.40</td>
+<td style="text-align: right;">11.73505</td>
+<td style="text-align: right;">1.5e-05</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">15</td>
-<td style="text-align: right;">11.11425</td>
-<td style="text-align: right;">4476.788</td>
-<td style="text-align: right;">-10529.32</td>
-<td style="text-align: right;">11.26534</td>
-<td style="text-align: right;">10550.56</td>
-<td style="text-align: right;">11.18403</td>
-<td style="text-align: right;">7.84e-05</td>
+<td style="text-align: right;">11.42218</td>
+<td style="text-align: right;">7177.833</td>
+<td style="text-align: right;">-17041.07</td>
+<td style="text-align: right;">11.29053</td>
+<td style="text-align: right;">17065.01</td>
+<td style="text-align: right;">11.38636</td>
+<td style="text-align: right;">1.5e-05</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">16</td>
-<td style="text-align: right;">11.15906</td>
-<td style="text-align: right;">4476.788</td>
-<td style="text-align: right;">-10529.28</td>
-<td style="text-align: right;">11.31015</td>
-<td style="text-align: right;">10550.60</td>
-<td style="text-align: right;">11.22883</td>
-<td style="text-align: right;">7.84e-05</td>
+<td style="text-align: right;">11.46698</td>
+<td style="text-align: right;">7177.833</td>
+<td style="text-align: right;">-17041.03</td>
+<td style="text-align: right;">11.33534</td>
+<td style="text-align: right;">17065.05</td>
+<td style="text-align: right;">11.43117</td>
+<td style="text-align: right;">1.5e-05</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">17</td>
-<td style="text-align: right;">10.89084</td>
-<td style="text-align: right;">4476.788</td>
-<td style="text-align: right;">-10529.55</td>
-<td style="text-align: right;">11.04193</td>
-<td style="text-align: right;">10550.33</td>
-<td style="text-align: right;">10.96061</td>
-<td style="text-align: right;">7.84e-05</td>
+<td style="text-align: right;">11.19877</td>
+<td style="text-align: right;">7177.833</td>
+<td style="text-align: right;">-17041.29</td>
+<td style="text-align: right;">11.06712</td>
+<td style="text-align: right;">17064.79</td>
+<td style="text-align: right;">11.16295</td>
+<td style="text-align: right;">1.5e-05</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">18</td>
-<td style="text-align: right;">11.54197</td>
-<td style="text-align: right;">4476.903</td>
-<td style="text-align: right;">-10528.99</td>
-<td style="text-align: right;">11.69305</td>
-<td style="text-align: right;">10551.08</td>
-<td style="text-align: right;">11.61175</td>
-<td style="text-align: right;">7.84e-05</td>
+<td style="text-align: right;">11.84990</td>
+<td style="text-align: right;">7177.894</td>
+<td style="text-align: right;">-17040.69</td>
+<td style="text-align: right;">11.71826</td>
+<td style="text-align: right;">17065.48</td>
+<td style="text-align: right;">11.81408</td>
+<td style="text-align: right;">1.5e-05</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">19</td>
-<td style="text-align: right;">11.41171</td>
-<td style="text-align: right;">4476.903</td>
-<td style="text-align: right;">-10529.12</td>
-<td style="text-align: right;">11.56279</td>
-<td style="text-align: right;">10550.95</td>
-<td style="text-align: right;">11.48149</td>
-<td style="text-align: right;">7.84e-05</td>
+<td style="text-align: right;">11.71964</td>
+<td style="text-align: right;">7177.894</td>
+<td style="text-align: right;">-17040.82</td>
+<td style="text-align: right;">11.58799</td>
+<td style="text-align: right;">17065.35</td>
+<td style="text-align: right;">11.68382</td>
+<td style="text-align: right;">1.5e-05</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">20</td>
-<td style="text-align: right;">11.26013</td>
-<td style="text-align: right;">4476.788</td>
-<td style="text-align: right;">-10529.18</td>
-<td style="text-align: right;">11.41122</td>
-<td style="text-align: right;">10550.70</td>
-<td style="text-align: right;">11.32991</td>
-<td style="text-align: right;">7.84e-05</td>
+<td style="text-align: right;">11.56806</td>
+<td style="text-align: right;">7177.833</td>
+<td style="text-align: right;">-17040.92</td>
+<td style="text-align: right;">11.43641</td>
+<td style="text-align: right;">17065.15</td>
+<td style="text-align: right;">11.53224</td>
+<td style="text-align: right;">1.5e-05</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">21</td>
-<td style="text-align: right;">11.17568</td>
-<td style="text-align: right;">4476.788</td>
-<td style="text-align: right;">-10529.26</td>
-<td style="text-align: right;">11.32677</td>
-<td style="text-align: right;">10550.62</td>
-<td style="text-align: right;">11.24546</td>
-<td style="text-align: right;">7.84e-05</td>
+<td style="text-align: right;">11.48361</td>
+<td style="text-align: right;">7177.833</td>
+<td style="text-align: right;">-17041.01</td>
+<td style="text-align: right;">11.35196</td>
+<td style="text-align: right;">17065.07</td>
+<td style="text-align: right;">11.44780</td>
+<td style="text-align: right;">1.5e-05</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">22</td>
-<td style="text-align: right;">11.09701</td>
-<td style="text-align: right;">4476.788</td>
-<td style="text-align: right;">-10529.34</td>
-<td style="text-align: right;">11.24810</td>
-<td style="text-align: right;">10550.54</td>
-<td style="text-align: right;">11.16679</td>
-<td style="text-align: right;">7.84e-05</td>
+<td style="text-align: right;">11.40494</td>
+<td style="text-align: right;">7177.833</td>
+<td style="text-align: right;">-17041.09</td>
+<td style="text-align: right;">11.27329</td>
+<td style="text-align: right;">17064.99</td>
+<td style="text-align: right;">11.36913</td>
+<td style="text-align: right;">1.5e-05</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">23</td>
-<td style="text-align: right;">11.88852</td>
-<td style="text-align: right;">4476.903</td>
-<td style="text-align: right;">-10528.64</td>
-<td style="text-align: right;">12.03960</td>
-<td style="text-align: right;">10551.43</td>
-<td style="text-align: right;">11.95829</td>
-<td style="text-align: right;">7.84e-05</td>
+<td style="text-align: right;">12.19645</td>
+<td style="text-align: right;">7177.894</td>
+<td style="text-align: right;">-17040.34</td>
+<td style="text-align: right;">12.06480</td>
+<td style="text-align: right;">17065.83</td>
+<td style="text-align: right;">12.16063</td>
+<td style="text-align: right;">1.5e-05</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">24</td>
-<td style="text-align: right;">10.97158</td>
-<td style="text-align: right;">4476.788</td>
-<td style="text-align: right;">-10529.47</td>
-<td style="text-align: right;">11.12267</td>
-<td style="text-align: right;">10550.41</td>
-<td style="text-align: right;">11.04135</td>
-<td style="text-align: right;">7.84e-05</td>
+<td style="text-align: right;">11.27951</td>
+<td style="text-align: right;">7177.833</td>
+<td style="text-align: right;">-17041.21</td>
+<td style="text-align: right;">11.14786</td>
+<td style="text-align: right;">17064.87</td>
+<td style="text-align: right;">11.24369</td>
+<td style="text-align: right;">1.5e-05</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">25</td>
-<td style="text-align: right;">10.72257</td>
-<td style="text-align: right;">4476.788</td>
-<td style="text-align: right;">-10529.71</td>
-<td style="text-align: right;">10.87366</td>
-<td style="text-align: right;">10550.17</td>
-<td style="text-align: right;">10.79235</td>
-<td style="text-align: right;">7.84e-05</td>
+<td style="text-align: right;">11.03050</td>
+<td style="text-align: right;">7177.833</td>
+<td style="text-align: right;">-17041.46</td>
+<td style="text-align: right;">10.89885</td>
+<td style="text-align: right;">17064.62</td>
+<td style="text-align: right;">10.99469</td>
+<td style="text-align: right;">1.5e-05</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">26</td>
-<td style="text-align: right;">11.74455</td>
-<td style="text-align: right;">4476.788</td>
-<td style="text-align: right;">-10528.69</td>
-<td style="text-align: right;">11.89564</td>
-<td style="text-align: right;">10551.19</td>
-<td style="text-align: right;">11.81432</td>
-<td style="text-align: right;">7.84e-05</td>
+<td style="text-align: right;">12.05248</td>
+<td style="text-align: right;">7177.833</td>
+<td style="text-align: right;">-17040.44</td>
+<td style="text-align: right;">11.92083</td>
+<td style="text-align: right;">17065.64</td>
+<td style="text-align: right;">12.01666</td>
+<td style="text-align: right;">1.5e-05</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">27</td>
-<td style="text-align: right;">11.73973</td>
-<td style="text-align: right;">4476.903</td>
-<td style="text-align: right;">-10528.79</td>
-<td style="text-align: right;">11.89081</td>
-<td style="text-align: right;">10551.28</td>
-<td style="text-align: right;">11.80951</td>
-<td style="text-align: right;">7.84e-05</td>
+<td style="text-align: right;">12.04766</td>
+<td style="text-align: right;">7177.894</td>
+<td style="text-align: right;">-17040.49</td>
+<td style="text-align: right;">11.91601</td>
+<td style="text-align: right;">17065.68</td>
+<td style="text-align: right;">12.01184</td>
+<td style="text-align: right;">1.5e-05</td>
 </tr>
 </tbody>
 </table>
@@ -2484,14 +2232,14 @@ Walls, Margaret, Nicholas Magliocca, and Virginia McConnell. 2018. <span>“Mode
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>city_model_fit <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
-<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">Model =</span> <span class="st">"INLA municipality"</span>,</span>
-<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">N =</span> <span class="fu">nrow</span>(bayes_data),</span>
-<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">DIC =</span> inla_city<span class="sc">$</span>dic<span class="sc">$</span>dic,</span>
-<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">WAIC =</span> inla_city<span class="sc">$</span>waic<span class="sc">$</span>waic</span>
-<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb32-7"><a href="#cb32-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb32-8"><a href="#cb32-8" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span>(city_model_fit)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>city_model_fit <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">Model =</span> <span class="st">"INLA municipality"</span>,</span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">N =</span> <span class="fu">nrow</span>(bayes_data),</span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">DIC =</span> inla_city<span class="sc">$</span>dic<span class="sc">$</span>dic,</span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">WAIC =</span> inla_city<span class="sc">$</span>waic<span class="sc">$</span>waic</span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span>(city_model_fit)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 <div class="cell-output-display">
 <table class="table table-sm table-striped small">
@@ -2507,8 +2255,8 @@ Walls, Margaret, Nicholas Magliocca, and Virginia McConnell. 2018. <span>“Mode
 <tr class="odd">
 <td style="text-align: left;">INLA municipality</td>
 <td style="text-align: right;">245477</td>
-<td style="text-align: right;">506324.4</td>
-<td style="text-align: right;">503193.9</td>
+<td style="text-align: right;">506325</td>
+<td style="text-align: right;">503199.7</td>
 </tr>
 </tbody>
 </table>
