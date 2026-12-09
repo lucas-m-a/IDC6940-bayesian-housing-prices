@@ -279,13 +279,8 @@ window.Quarto = {
 <h2 class="anchored" data-anchor-id="exploratory-data-analysis">Exploratory Data Analysis</h2>
 <section id="variable-definitions" class="level3">
 <h3 class="anchored" data-anchor-id="variable-definitions">Variable Definitions</h3>
-<div id="tbl-variables" class="quarto-float anchored">
-<figure class="quarto-float quarto-float-tbl figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-variables-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;1: Summary of Model Variables, Types, and Coding
-</figcaption>
-<div aria-describedby="tbl-variables-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="table">
+<caption>Summary of Model Variables, Types, and Coding {#tblz-variables}</caption>
 <colgroup>
 <col style="width: 33%">
 <col style="width: 33%">
@@ -371,20 +366,20 @@ Table&nbsp;1: Summary of Model Variables, Types, and Coding
 </tr>
 </tbody>
 </table>
-</div>
-</figure>
-</div>
 </section>
 </section>
 <section id="descriptive-tables" class="level2">
 <h2 class="anchored" data-anchor-id="descriptive-tables">Descriptive Tables</h2>
 <p>The property characteristics table shows descriptive statistics for the primary continuous variables used in the analysis. This includes adjusted sale price, log transformed sale price, sale year, heated living area, and property acreage. Sale Year table measures reflect the count, median, minimum, and maximum respectively. The table summarizes the rest of the variables with the number of observations, mean, standard deviation, and minimum and maximum values.</p>
 <div class="cell">
-<div id="fig-1a" class="cell-output-display quarto-figure quarto-figure-center quarto-float anchored">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-1a-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="table table-sm table-striped small">
-<caption>Table 1a. Property Characteristics</caption>
+<div id="tbl-1a" class="cell quarto-float anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-1a-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Property Characteristics
+</figcaption>
+<div aria-describedby="tbl-1a-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="do-not-create-environment cell table table-sm table-striped small">
 <colgroup>
 <col style="width: 30%">
 <col style="width: 10%">
@@ -447,15 +442,13 @@ Table&nbsp;1: Summary of Model Variables, Types, and Coding
 </tbody>
 </table>
 </div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-1a-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1: Property Characteristics
-</figcaption>
+</div>
 </figure>
 </div>
 </div>
 <p>An important part about the price of a home is the city where the home is located. Understanding the city layout can provide important geographic context for understanding differences in housing prices. <strong>?@fig-map</strong> shows the 27 cities in Pinellas County that are covered in this analysis.</p>
-<p><img src="images/MgmtBudget_PinellasCo_22x34_MuniUnincorpAreas_page-0001.jpg" class="img-fluid" style="width:80.0%" alt="City Map of Pinellas County"> {#fig-map}</p>
-<p>The price of homes is generally right skewed because of the substantial differences in housing values. To reduce this right skewness, we took the log of the adjusted home price to reduce the impact of extreme values on the low and high ends of price. <a href="#fig-plot-2" class="quarto-xref">Figure&nbsp;2</a> shows the histogram of the log adjusted price of homes sold in Pinellas County.</p>
+<p><img src="images/MgmtBudget_PinellasCo_22x34_MuniUnincorpAreas_page-0001.jpg" id="fig-map" class="img-fluid" alt="City Map of Pinellas County">{width=80%}</p>
+<p>The price of homes is generally right skewed because of the substantial differences in housing values. To reduce this right skewness, we took the log of the adjusted home price to reduce the impact of extreme values on the low and high ends of price. <a href="#fig-plot-2" class="quarto-xref">Figure&nbsp;1</a> shows the histogram of the log adjusted price of homes sold in Pinellas County.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -471,13 +464,13 @@ Figure&nbsp;1: Property Characteristics
 <img src="index_files/figure-html/fig-plot-2-1.png" class="img-fluid figure-img" width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-plot-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;2: Distribution of Log-Adjusted Sale Price
+Figure&nbsp;1: Distribution of Log-Adjusted Sale Price
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p><a href="#fig-plot-3" class="quarto-xref">Figure&nbsp;3</a> merges the spatial aspect of <strong>?@fig-map</strong> and the adjusted price of <a href="#fig-plot-2" class="quarto-xref">Figure&nbsp;2</a>. Each point represents a property sold, with the color depicting the log adjusted price.</p>
+<p><a href="#fig-plot-3" class="quarto-xref">Figure&nbsp;2</a> merges the spatial aspect of <strong>?@fig-map</strong> and the adjusted price of <a href="#fig-plot-2" class="quarto-xref">Figure&nbsp;1</a>. Each point represents a property sold, with the color depicting the log adjusted price.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -498,7 +491,7 @@ Figure&nbsp;2: Distribution of Log-Adjusted Sale Price
 <img src="index_files/figure-html/fig-plot-3-1.png" class="img-fluid figure-img" width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-plot-3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;3: Spatial Distribution of Properties
+Figure&nbsp;2: Spatial Distribution of Properties
 </figcaption>
 </figure>
 </div>
@@ -599,16 +592,16 @@ Table&nbsp;2: Unified Performance and Fit Comparison Across All Modeling Tiers
 <td style="text-align: right;">0.679</td>
 <td style="text-align: right;">0.448</td>
 <td style="text-align: right;">0.422</td>
-<td style="text-align: right;">506324.9</td>
-<td style="text-align: right;">503187.3</td>
+<td style="text-align: right;">506326.6</td>
+<td style="text-align: right;">503231.3</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">3. Primary INLA Spatial Model</td>
 <td style="text-align: right;">0.609</td>
 <td style="text-align: right;">0.384</td>
 <td style="text-align: right;">0.534</td>
-<td style="text-align: right;">460295.1</td>
-<td style="text-align: right;">457197.7</td>
+<td style="text-align: right;">460301.9</td>
+<td style="text-align: right;">457199.9</td>
 </tr>
 </tbody>
 </table>
@@ -661,7 +654,7 @@ Table&nbsp;2: Unified Performance and Fit Comparison Across All Modeling Tiers
 \end{aligned}
 \tag{1}\]</span></span></p>
 <p>Because the response variable is natural-log transformed, exact percentage impacts for binary and categorical predictors are calculated via <span class="math inline">\(\left(\exp(\beta) - 1\right) \times 100\%\)</span>, while continuous standardized predictors reflect percentage shifts per one-standard-deviation increase. The Credible Interval (CI) is the way to tell if there is an effect on the log adjusted price. If a CI contains 0 within the interval there is no effect on log adjusted price.</p>
-<p><a href="#fig-spatial-mesh" class="quarto-xref">Figure&nbsp;4</a> shows the spatial mesh constructed using the INLA SPDE approach. The mesh consists of 8,779 vertices and 17,472 triangles, providing the spatial structure used to represent the continuous Matérn spatial field. The light blue points represent the geographic locations of the 245,477 residential property sales included in the analysis. The mesh extends beyond the study area to support spatial estimation near its boundaries.</p>
+<p><a href="#fig-spatial-mesh" class="quarto-xref">Figure&nbsp;3</a> shows the spatial mesh constructed using the INLA SPDE approach. The mesh consists of 8,779 vertices and 17,472 triangles, providing the spatial structure used to represent the continuous Matérn spatial field. The light blue points represent the geographic locations of the 245,477 residential property sales included in the analysis. The mesh extends beyond the study area to support spatial estimation near its boundaries.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -675,7 +668,7 @@ Table&nbsp;2: Unified Performance and Fit Comparison Across All Modeling Tiers
 <img src="index_files/figure-html/fig-spatial-mesh-1.png" class="img-fluid figure-img" width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-spatial-mesh-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4: Spatial Mesh
+Figure&nbsp;3: Spatial Mesh
 </figcaption>
 </figure>
 </div>
@@ -1467,14 +1460,14 @@ Walls, Margaret, Nicholas Magliocca, and Virginia McConnell. 2018. <span>“Mode
 <div class="cell-output-display">
 <table class="table table-sm table-striped small">
 <colgroup>
-<col style="width: 25%">
+<col style="width: 26%">
 <col style="width: 10%">
-<col style="width: 11%">
+<col style="width: 12%">
+<col style="width: 13%">
+<col style="width: 10%">
 <col style="width: 12%">
 <col style="width: 10%">
-<col style="width: 11%">
-<col style="width: 10%">
-<col style="width: 8%">
+<col style="width: 5%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -1491,163 +1484,163 @@ Walls, Margaret, Nicholas Magliocca, and Virginia McConnell. 2018. <span>“Mode
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">(Intercept)</td>
-<td style="text-align: right;">-0.1390289</td>
-<td style="text-align: right;">2602.9039343</td>
-<td style="text-align: right;">-5134.6373999</td>
-<td style="text-align: right;">-0.1302562</td>
-<td style="text-align: right;">5134.3083829</td>
-<td style="text-align: right;">-0.1317928</td>
-<td style="text-align: right;">2.63e-05</td>
+<td style="text-align: right;">-0.1289449</td>
+<td style="text-align: right;">3022.3791023</td>
+<td style="text-align: right;">-6239.4447981</td>
+<td style="text-align: right;">-0.1212435</td>
+<td style="text-align: right;">6239.1347377</td>
+<td style="text-align: right;">-0.1239448</td>
+<td style="text-align: right;">1e-07</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">sale_year_c</td>
 <td style="text-align: right;">-0.0038312</td>
-<td style="text-align: right;">0.0002795</td>
-<td style="text-align: right;">-0.0043793</td>
+<td style="text-align: right;">0.0002799</td>
+<td style="text-align: right;">-0.0043800</td>
 <td style="text-align: right;">-0.0038312</td>
-<td style="text-align: right;">-0.0032831</td>
+<td style="text-align: right;">-0.0032824</td>
 <td style="text-align: right;">-0.0038312</td>
-<td style="text-align: right;">0.00e+00</td>
+<td style="text-align: right;">0e+00</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">frontage_groupLake</td>
 <td style="text-align: right;">0.0917336</td>
-<td style="text-align: right;">0.0094989</td>
-<td style="text-align: right;">0.0731071</td>
+<td style="text-align: right;">0.0095103</td>
+<td style="text-align: right;">0.0730848</td>
 <td style="text-align: right;">0.0917336</td>
-<td style="text-align: right;">0.1103600</td>
+<td style="text-align: right;">0.1103823</td>
 <td style="text-align: right;">0.0917336</td>
-<td style="text-align: right;">0.00e+00</td>
+<td style="text-align: right;">0e+00</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">frontage_groupBay</td>
 <td style="text-align: right;">0.3124940</td>
-<td style="text-align: right;">0.0151903</td>
-<td style="text-align: right;">0.2827074</td>
+<td style="text-align: right;">0.0152084</td>
+<td style="text-align: right;">0.2826717</td>
 <td style="text-align: right;">0.3124940</td>
-<td style="text-align: right;">0.3422806</td>
+<td style="text-align: right;">0.3423163</td>
 <td style="text-align: right;">0.3124940</td>
-<td style="text-align: right;">0.00e+00</td>
+<td style="text-align: right;">0e+00</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">frontage_groupOther</td>
 <td style="text-align: right;">0.3177161</td>
-<td style="text-align: right;">0.0103258</td>
-<td style="text-align: right;">0.2974682</td>
+<td style="text-align: right;">0.0103382</td>
+<td style="text-align: right;">0.2974440</td>
 <td style="text-align: right;">0.3177161</td>
-<td style="text-align: right;">0.3379640</td>
+<td style="text-align: right;">0.3379883</td>
 <td style="text-align: right;">0.3177161</td>
-<td style="text-align: right;">0.00e+00</td>
+<td style="text-align: right;">0e+00</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">seawall_groupYes</td>
 <td style="text-align: right;">0.3219899</td>
-<td style="text-align: right;">0.0111616</td>
-<td style="text-align: right;">0.3001031</td>
+<td style="text-align: right;">0.0111749</td>
+<td style="text-align: right;">0.3000769</td>
 <td style="text-align: right;">0.3219899</td>
-<td style="text-align: right;">0.3438766</td>
+<td style="text-align: right;">0.3439028</td>
 <td style="text-align: right;">0.3219899</td>
-<td style="text-align: right;">0.00e+00</td>
+<td style="text-align: right;">0e+00</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">cccl_distance_b</td>
 <td style="text-align: right;">0.1251247</td>
-<td style="text-align: right;">0.0028804</td>
-<td style="text-align: right;">0.1194765</td>
+<td style="text-align: right;">0.0028838</td>
+<td style="text-align: right;">0.1194698</td>
 <td style="text-align: right;">0.1251247</td>
-<td style="text-align: right;">0.1307729</td>
+<td style="text-align: right;">0.1307797</td>
 <td style="text-align: right;">0.1251247</td>
-<td style="text-align: right;">0.00e+00</td>
+<td style="text-align: right;">0e+00</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">tb_distance_b</td>
 <td style="text-align: right;">0.1302433</td>
-<td style="text-align: right;">0.0035238</td>
-<td style="text-align: right;">0.1233334</td>
+<td style="text-align: right;">0.0035280</td>
+<td style="text-align: right;">0.1233251</td>
 <td style="text-align: right;">0.1302433</td>
-<td style="text-align: right;">0.1371532</td>
+<td style="text-align: right;">0.1371615</td>
 <td style="text-align: right;">0.1302433</td>
-<td style="text-align: right;">0.00e+00</td>
+<td style="text-align: right;">0e+00</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">quality_groupFair</td>
 <td style="text-align: right;">-0.4790986</td>
-<td style="text-align: right;">0.0051628</td>
-<td style="text-align: right;">-0.4892223</td>
+<td style="text-align: right;">0.0051689</td>
+<td style="text-align: right;">-0.4892344</td>
 <td style="text-align: right;">-0.4790986</td>
-<td style="text-align: right;">-0.4689749</td>
+<td style="text-align: right;">-0.4689628</td>
 <td style="text-align: right;">-0.4790986</td>
-<td style="text-align: right;">0.00e+00</td>
+<td style="text-align: right;">0e+00</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">quality_groupAbove Average</td>
 <td style="text-align: right;">0.2675840</td>
-<td style="text-align: right;">0.0056218</td>
-<td style="text-align: right;">0.2565602</td>
+<td style="text-align: right;">0.0056285</td>
+<td style="text-align: right;">0.2565470</td>
 <td style="text-align: right;">0.2675840</td>
-<td style="text-align: right;">0.2786078</td>
+<td style="text-align: right;">0.2786210</td>
 <td style="text-align: right;">0.2675840</td>
-<td style="text-align: right;">0.00e+00</td>
+<td style="text-align: right;">0e+00</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">heated_area_b</td>
 <td style="text-align: right;">0.3152818</td>
-<td style="text-align: right;">0.0022897</td>
-<td style="text-align: right;">0.3107919</td>
+<td style="text-align: right;">0.0022925</td>
+<td style="text-align: right;">0.3107865</td>
 <td style="text-align: right;">0.3152818</td>
-<td style="text-align: right;">0.3197717</td>
+<td style="text-align: right;">0.3197771</td>
 <td style="text-align: right;">0.3152818</td>
-<td style="text-align: right;">0.00e+00</td>
+<td style="text-align: right;">0e+00</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">acreage_b</td>
 <td style="text-align: right;">0.0148450</td>
-<td style="text-align: right;">0.0015103</td>
-<td style="text-align: right;">0.0118835</td>
+<td style="text-align: right;">0.0015121</td>
+<td style="text-align: right;">0.0118799</td>
 <td style="text-align: right;">0.0148450</td>
-<td style="text-align: right;">0.0178066</td>
+<td style="text-align: right;">0.0178101</td>
 <td style="text-align: right;">0.0148450</td>
-<td style="text-align: right;">0.00e+00</td>
+<td style="text-align: right;">0e+00</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">barrier_municipalityBarrier</td>
-<td style="text-align: right;">0.0000000</td>
+<td style="text-align: right;">-0.0000001</td>
 <td style="text-align: right;">31.6225416</td>
-<td style="text-align: right;">-62.0086678</td>
-<td style="text-align: right;">0.0000000</td>
+<td style="text-align: right;">-62.0086679</td>
+<td style="text-align: right;">-0.0000001</td>
 <td style="text-align: right;">62.0086678</td>
-<td style="text-align: right;">0.0000000</td>
-<td style="text-align: right;">0.00e+00</td>
+<td style="text-align: right;">-0.0000001</td>
+<td style="text-align: right;">0e+00</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">stories_group2</td>
 <td style="text-align: right;">-0.0708822</td>
-<td style="text-align: right;">0.0054714</td>
-<td style="text-align: right;">-0.0816109</td>
+<td style="text-align: right;">0.0054779</td>
+<td style="text-align: right;">-0.0816238</td>
 <td style="text-align: right;">-0.0708822</td>
-<td style="text-align: right;">-0.0601534</td>
+<td style="text-align: right;">-0.0601405</td>
 <td style="text-align: right;">-0.0708822</td>
-<td style="text-align: right;">0.00e+00</td>
+<td style="text-align: right;">0e+00</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">stories_group3+</td>
 <td style="text-align: right;">-0.1191706</td>
-<td style="text-align: right;">0.0143097</td>
-<td style="text-align: right;">-0.1472305</td>
+<td style="text-align: right;">0.0143268</td>
+<td style="text-align: right;">-0.1472641</td>
 <td style="text-align: right;">-0.1191706</td>
-<td style="text-align: right;">-0.0911107</td>
+<td style="text-align: right;">-0.0910771</td>
 <td style="text-align: right;">-0.1191706</td>
-<td style="text-align: right;">0.00e+00</td>
+<td style="text-align: right;">0e+00</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">foundation_groupYes</td>
 <td style="text-align: right;">0.1322515</td>
-<td style="text-align: right;">0.0068705</td>
-<td style="text-align: right;">0.1187791</td>
+<td style="text-align: right;">0.0068787</td>
+<td style="text-align: right;">0.1187630</td>
 <td style="text-align: right;">0.1322515</td>
-<td style="text-align: right;">0.1457238</td>
+<td style="text-align: right;">0.1457400</td>
 <td style="text-align: right;">0.1322515</td>
-<td style="text-align: right;">0.00e+00</td>
+<td style="text-align: right;">0e+00</td>
 </tr>
 </tbody>
 </table>
@@ -1665,13 +1658,13 @@ Walls, Margaret, Nicholas Magliocca, and Virginia McConnell. 2018. <span>“Mode
 <table class="table table-sm table-striped small">
 <colgroup>
 <col style="width: 4%">
-<col style="width: 12%">
-<col style="width: 12%">
-<col style="width: 15%">
-<col style="width: 12%">
-<col style="width: 15%">
-<col style="width: 12%">
-<col style="width: 12%">
+<col style="width: 13%">
+<col style="width: 13%">
+<col style="width: 16%">
+<col style="width: 13%">
+<col style="width: 16%">
+<col style="width: 13%">
+<col style="width: 8%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -1688,273 +1681,273 @@ Walls, Margaret, Nicholas Magliocca, and Virginia McConnell. 2018. <span>“Mode
 <tbody>
 <tr class="odd">
 <td style="text-align: right;">1</td>
-<td style="text-align: right;">11.82759</td>
-<td style="text-align: right;">2602.904</td>
-<td style="text-align: right;">-5122.620</td>
-<td style="text-align: right;">11.81882</td>
-<td style="text-align: right;">5146.326</td>
-<td style="text-align: right;">11.82035</td>
-<td style="text-align: right;">2.63e-05</td>
+<td style="text-align: right;">11.81750</td>
+<td style="text-align: right;">3022.379</td>
+<td style="text-align: right;">-6227.446</td>
+<td style="text-align: right;">11.80980</td>
+<td style="text-align: right;">6251.133</td>
+<td style="text-align: right;">11.81250</td>
+<td style="text-align: right;">1e-07</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">2</td>
-<td style="text-align: right;">12.03036</td>
-<td style="text-align: right;">2603.099</td>
-<td style="text-align: right;">-5122.792</td>
-<td style="text-align: right;">12.02159</td>
-<td style="text-align: right;">5146.903</td>
-<td style="text-align: right;">12.02313</td>
-<td style="text-align: right;">2.63e-05</td>
+<td style="text-align: right;">12.02028</td>
+<td style="text-align: right;">3022.545</td>
+<td style="text-align: right;">-6227.502</td>
+<td style="text-align: right;">12.01258</td>
+<td style="text-align: right;">6251.595</td>
+<td style="text-align: right;">12.01528</td>
+<td style="text-align: right;">1e-07</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">3</td>
-<td style="text-align: right;">11.69846</td>
-<td style="text-align: right;">2602.904</td>
-<td style="text-align: right;">-5122.749</td>
-<td style="text-align: right;">11.68969</td>
-<td style="text-align: right;">5146.197</td>
-<td style="text-align: right;">11.69123</td>
-<td style="text-align: right;">2.63e-05</td>
+<td style="text-align: right;">11.68838</td>
+<td style="text-align: right;">3022.379</td>
+<td style="text-align: right;">-6227.575</td>
+<td style="text-align: right;">11.68068</td>
+<td style="text-align: right;">6251.004</td>
+<td style="text-align: right;">11.68338</td>
+<td style="text-align: right;">1e-07</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">4</td>
-<td style="text-align: right;">12.07056</td>
-<td style="text-align: right;">2602.904</td>
-<td style="text-align: right;">-5122.377</td>
-<td style="text-align: right;">12.06179</td>
-<td style="text-align: right;">5146.569</td>
-<td style="text-align: right;">12.06333</td>
-<td style="text-align: right;">2.63e-05</td>
+<td style="text-align: right;">12.06048</td>
+<td style="text-align: right;">3022.379</td>
+<td style="text-align: right;">-6227.203</td>
+<td style="text-align: right;">12.05278</td>
+<td style="text-align: right;">6251.376</td>
+<td style="text-align: right;">12.05548</td>
+<td style="text-align: right;">1e-07</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">5</td>
-<td style="text-align: right;">11.43290</td>
-<td style="text-align: right;">2602.904</td>
-<td style="text-align: right;">-5123.015</td>
-<td style="text-align: right;">11.42413</td>
-<td style="text-align: right;">5145.931</td>
-<td style="text-align: right;">11.42566</td>
-<td style="text-align: right;">2.63e-05</td>
+<td style="text-align: right;">11.42281</td>
+<td style="text-align: right;">3022.379</td>
+<td style="text-align: right;">-6227.841</td>
+<td style="text-align: right;">11.41511</td>
+<td style="text-align: right;">6250.739</td>
+<td style="text-align: right;">11.41781</td>
+<td style="text-align: right;">1e-07</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">6</td>
-<td style="text-align: right;">11.57399</td>
-<td style="text-align: right;">2602.904</td>
-<td style="text-align: right;">-5122.873</td>
-<td style="text-align: right;">11.56522</td>
-<td style="text-align: right;">5146.072</td>
-<td style="text-align: right;">11.56676</td>
-<td style="text-align: right;">2.63e-05</td>
+<td style="text-align: right;">11.56391</td>
+<td style="text-align: right;">3022.379</td>
+<td style="text-align: right;">-6227.700</td>
+<td style="text-align: right;">11.55621</td>
+<td style="text-align: right;">6250.880</td>
+<td style="text-align: right;">11.55891</td>
+<td style="text-align: right;">1e-07</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">7</td>
-<td style="text-align: right;">11.48087</td>
-<td style="text-align: right;">2602.904</td>
-<td style="text-align: right;">-5122.967</td>
-<td style="text-align: right;">11.47210</td>
-<td style="text-align: right;">5145.979</td>
-<td style="text-align: right;">11.47364</td>
-<td style="text-align: right;">2.63e-05</td>
+<td style="text-align: right;">11.47079</td>
+<td style="text-align: right;">3022.379</td>
+<td style="text-align: right;">-6227.793</td>
+<td style="text-align: right;">11.46309</td>
+<td style="text-align: right;">6250.787</td>
+<td style="text-align: right;">11.46579</td>
+<td style="text-align: right;">1e-07</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">8</td>
-<td style="text-align: right;">11.35115</td>
-<td style="text-align: right;">2602.904</td>
-<td style="text-align: right;">-5123.096</td>
-<td style="text-align: right;">11.34238</td>
-<td style="text-align: right;">5145.850</td>
-<td style="text-align: right;">11.34391</td>
-<td style="text-align: right;">2.63e-05</td>
+<td style="text-align: right;">11.34107</td>
+<td style="text-align: right;">3022.379</td>
+<td style="text-align: right;">-6227.923</td>
+<td style="text-align: right;">11.33336</td>
+<td style="text-align: right;">6250.657</td>
+<td style="text-align: right;">11.33607</td>
+<td style="text-align: right;">1e-07</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">9</td>
-<td style="text-align: right;">11.93641</td>
-<td style="text-align: right;">2603.099</td>
-<td style="text-align: right;">-5122.886</td>
-<td style="text-align: right;">11.92763</td>
-<td style="text-align: right;">5146.809</td>
-<td style="text-align: right;">11.92917</td>
-<td style="text-align: right;">2.63e-05</td>
+<td style="text-align: right;">11.92632</td>
+<td style="text-align: right;">3022.545</td>
+<td style="text-align: right;">-6227.596</td>
+<td style="text-align: right;">11.91862</td>
+<td style="text-align: right;">6251.501</td>
+<td style="text-align: right;">11.92132</td>
+<td style="text-align: right;">1e-07</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">10</td>
-<td style="text-align: right;">12.35588</td>
-<td style="text-align: right;">2603.099</td>
-<td style="text-align: right;">-5122.466</td>
-<td style="text-align: right;">12.34711</td>
-<td style="text-align: right;">5147.229</td>
-<td style="text-align: right;">12.34865</td>
-<td style="text-align: right;">2.63e-05</td>
+<td style="text-align: right;">12.34580</td>
+<td style="text-align: right;">3022.545</td>
+<td style="text-align: right;">-6227.176</td>
+<td style="text-align: right;">12.33810</td>
+<td style="text-align: right;">6251.920</td>
+<td style="text-align: right;">12.34080</td>
+<td style="text-align: right;">1e-07</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">11</td>
-<td style="text-align: right;">11.20930</td>
-<td style="text-align: right;">2602.904</td>
-<td style="text-align: right;">-5123.238</td>
-<td style="text-align: right;">11.20053</td>
-<td style="text-align: right;">5145.708</td>
-<td style="text-align: right;">11.20207</td>
-<td style="text-align: right;">2.63e-05</td>
+<td style="text-align: right;">11.19922</td>
+<td style="text-align: right;">3022.379</td>
+<td style="text-align: right;">-6228.064</td>
+<td style="text-align: right;">11.19152</td>
+<td style="text-align: right;">6250.515</td>
+<td style="text-align: right;">11.19422</td>
+<td style="text-align: right;">1e-07</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">12</td>
-<td style="text-align: right;">11.46108</td>
-<td style="text-align: right;">2602.904</td>
-<td style="text-align: right;">-5122.986</td>
-<td style="text-align: right;">11.45231</td>
-<td style="text-align: right;">5145.959</td>
-<td style="text-align: right;">11.45384</td>
-<td style="text-align: right;">2.63e-05</td>
+<td style="text-align: right;">11.45100</td>
+<td style="text-align: right;">3022.379</td>
+<td style="text-align: right;">-6227.813</td>
+<td style="text-align: right;">11.44329</td>
+<td style="text-align: right;">6250.767</td>
+<td style="text-align: right;">11.44600</td>
+<td style="text-align: right;">1e-07</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">13</td>
-<td style="text-align: right;">11.73299</td>
-<td style="text-align: right;">2603.099</td>
-<td style="text-align: right;">-5123.089</td>
-<td style="text-align: right;">11.72422</td>
-<td style="text-align: right;">5146.606</td>
-<td style="text-align: right;">11.72575</td>
-<td style="text-align: right;">2.63e-05</td>
+<td style="text-align: right;">11.72291</td>
+<td style="text-align: right;">3022.545</td>
+<td style="text-align: right;">-6227.799</td>
+<td style="text-align: right;">11.71520</td>
+<td style="text-align: right;">6251.297</td>
+<td style="text-align: right;">11.71791</td>
+<td style="text-align: right;">1e-07</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">14</td>
-<td style="text-align: right;">11.69050</td>
-<td style="text-align: right;">2603.099</td>
-<td style="text-align: right;">-5123.132</td>
-<td style="text-align: right;">11.68173</td>
-<td style="text-align: right;">5146.563</td>
-<td style="text-align: right;">11.68326</td>
-<td style="text-align: right;">2.63e-05</td>
+<td style="text-align: right;">11.68041</td>
+<td style="text-align: right;">3022.545</td>
+<td style="text-align: right;">-6227.842</td>
+<td style="text-align: right;">11.67271</td>
+<td style="text-align: right;">6251.255</td>
+<td style="text-align: right;">11.67541</td>
+<td style="text-align: right;">1e-07</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">15</td>
-<td style="text-align: right;">11.34181</td>
-<td style="text-align: right;">2602.904</td>
-<td style="text-align: right;">-5123.106</td>
-<td style="text-align: right;">11.33304</td>
-<td style="text-align: right;">5145.840</td>
-<td style="text-align: right;">11.33457</td>
-<td style="text-align: right;">2.63e-05</td>
+<td style="text-align: right;">11.33173</td>
+<td style="text-align: right;">3022.379</td>
+<td style="text-align: right;">-6227.932</td>
+<td style="text-align: right;">11.32403</td>
+<td style="text-align: right;">6250.648</td>
+<td style="text-align: right;">11.32673</td>
+<td style="text-align: right;">1e-07</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">16</td>
-<td style="text-align: right;">11.38662</td>
-<td style="text-align: right;">2602.904</td>
-<td style="text-align: right;">-5123.061</td>
-<td style="text-align: right;">11.37784</td>
-<td style="text-align: right;">5145.885</td>
-<td style="text-align: right;">11.37938</td>
-<td style="text-align: right;">2.63e-05</td>
+<td style="text-align: right;">11.37653</td>
+<td style="text-align: right;">3022.379</td>
+<td style="text-align: right;">-6227.887</td>
+<td style="text-align: right;">11.36883</td>
+<td style="text-align: right;">6250.692</td>
+<td style="text-align: right;">11.37153</td>
+<td style="text-align: right;">1e-07</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">17</td>
-<td style="text-align: right;">11.11840</td>
-<td style="text-align: right;">2602.904</td>
-<td style="text-align: right;">-5123.329</td>
-<td style="text-align: right;">11.10963</td>
-<td style="text-align: right;">5145.617</td>
-<td style="text-align: right;">11.11116</td>
-<td style="text-align: right;">2.63e-05</td>
+<td style="text-align: right;">11.10831</td>
+<td style="text-align: right;">3022.379</td>
+<td style="text-align: right;">-6228.155</td>
+<td style="text-align: right;">11.10061</td>
+<td style="text-align: right;">6250.424</td>
+<td style="text-align: right;">11.10331</td>
+<td style="text-align: right;">1e-07</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">18</td>
-<td style="text-align: right;">11.76953</td>
-<td style="text-align: right;">2603.099</td>
-<td style="text-align: right;">-5123.052</td>
-<td style="text-align: right;">11.76076</td>
-<td style="text-align: right;">5146.642</td>
-<td style="text-align: right;">11.76230</td>
-<td style="text-align: right;">2.63e-05</td>
+<td style="text-align: right;">11.75945</td>
+<td style="text-align: right;">3022.545</td>
+<td style="text-align: right;">-6227.763</td>
+<td style="text-align: right;">11.75175</td>
+<td style="text-align: right;">6251.334</td>
+<td style="text-align: right;">11.75445</td>
+<td style="text-align: right;">1e-07</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">19</td>
-<td style="text-align: right;">11.63927</td>
-<td style="text-align: right;">2603.099</td>
-<td style="text-align: right;">-5123.183</td>
-<td style="text-align: right;">11.63050</td>
-<td style="text-align: right;">5146.512</td>
-<td style="text-align: right;">11.63204</td>
-<td style="text-align: right;">2.63e-05</td>
+<td style="text-align: right;">11.62919</td>
+<td style="text-align: right;">3022.545</td>
+<td style="text-align: right;">-6227.893</td>
+<td style="text-align: right;">11.62149</td>
+<td style="text-align: right;">6251.203</td>
+<td style="text-align: right;">11.62419</td>
+<td style="text-align: right;">1e-07</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">20</td>
-<td style="text-align: right;">11.48769</td>
-<td style="text-align: right;">2602.904</td>
-<td style="text-align: right;">-5122.960</td>
-<td style="text-align: right;">11.47892</td>
-<td style="text-align: right;">5145.986</td>
-<td style="text-align: right;">11.48045</td>
-<td style="text-align: right;">2.63e-05</td>
+<td style="text-align: right;">11.47761</td>
+<td style="text-align: right;">3022.379</td>
+<td style="text-align: right;">-6227.786</td>
+<td style="text-align: right;">11.46991</td>
+<td style="text-align: right;">6250.793</td>
+<td style="text-align: right;">11.47261</td>
+<td style="text-align: right;">1e-07</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">21</td>
-<td style="text-align: right;">11.40324</td>
-<td style="text-align: right;">2602.904</td>
-<td style="text-align: right;">-5123.044</td>
-<td style="text-align: right;">11.39447</td>
-<td style="text-align: right;">5145.902</td>
-<td style="text-align: right;">11.39601</td>
-<td style="text-align: right;">2.63e-05</td>
+<td style="text-align: right;">11.39316</td>
+<td style="text-align: right;">3022.379</td>
+<td style="text-align: right;">-6227.871</td>
+<td style="text-align: right;">11.38546</td>
+<td style="text-align: right;">6250.709</td>
+<td style="text-align: right;">11.38816</td>
+<td style="text-align: right;">1e-07</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">22</td>
-<td style="text-align: right;">11.32457</td>
-<td style="text-align: right;">2602.904</td>
-<td style="text-align: right;">-5123.123</td>
-<td style="text-align: right;">11.31580</td>
-<td style="text-align: right;">5145.823</td>
-<td style="text-align: right;">11.31734</td>
-<td style="text-align: right;">2.63e-05</td>
+<td style="text-align: right;">11.31449</td>
+<td style="text-align: right;">3022.379</td>
+<td style="text-align: right;">-6227.949</td>
+<td style="text-align: right;">11.30679</td>
+<td style="text-align: right;">6250.630</td>
+<td style="text-align: right;">11.30949</td>
+<td style="text-align: right;">1e-07</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">23</td>
-<td style="text-align: right;">12.11608</td>
-<td style="text-align: right;">2603.099</td>
-<td style="text-align: right;">-5122.706</td>
-<td style="text-align: right;">12.10731</td>
-<td style="text-align: right;">5146.989</td>
-<td style="text-align: right;">12.10884</td>
-<td style="text-align: right;">2.63e-05</td>
+<td style="text-align: right;">12.10599</td>
+<td style="text-align: right;">3022.545</td>
+<td style="text-align: right;">-6227.416</td>
+<td style="text-align: right;">12.09829</td>
+<td style="text-align: right;">6251.680</td>
+<td style="text-align: right;">12.10099</td>
+<td style="text-align: right;">1e-07</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">24</td>
-<td style="text-align: right;">11.19914</td>
-<td style="text-align: right;">2602.904</td>
-<td style="text-align: right;">-5123.248</td>
-<td style="text-align: right;">11.19037</td>
-<td style="text-align: right;">5145.698</td>
-<td style="text-align: right;">11.19190</td>
-<td style="text-align: right;">2.63e-05</td>
+<td style="text-align: right;">11.18905</td>
+<td style="text-align: right;">3022.379</td>
+<td style="text-align: right;">-6228.075</td>
+<td style="text-align: right;">11.18135</td>
+<td style="text-align: right;">6250.505</td>
+<td style="text-align: right;">11.18405</td>
+<td style="text-align: right;">1e-07</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">25</td>
-<td style="text-align: right;">10.95013</td>
-<td style="text-align: right;">2602.904</td>
-<td style="text-align: right;">-5123.497</td>
-<td style="text-align: right;">10.94136</td>
-<td style="text-align: right;">5145.449</td>
-<td style="text-align: right;">10.94290</td>
-<td style="text-align: right;">2.63e-05</td>
+<td style="text-align: right;">10.94005</td>
+<td style="text-align: right;">3022.379</td>
+<td style="text-align: right;">-6228.324</td>
+<td style="text-align: right;">10.93235</td>
+<td style="text-align: right;">6250.256</td>
+<td style="text-align: right;">10.93505</td>
+<td style="text-align: right;">1e-07</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">26</td>
-<td style="text-align: right;">11.97211</td>
-<td style="text-align: right;">2602.904</td>
-<td style="text-align: right;">-5122.475</td>
-<td style="text-align: right;">11.96333</td>
-<td style="text-align: right;">5146.470</td>
-<td style="text-align: right;">11.96487</td>
-<td style="text-align: right;">2.63e-05</td>
+<td style="text-align: right;">11.96202</td>
+<td style="text-align: right;">3022.379</td>
+<td style="text-align: right;">-6227.302</td>
+<td style="text-align: right;">11.95432</td>
+<td style="text-align: right;">6251.278</td>
+<td style="text-align: right;">11.95702</td>
+<td style="text-align: right;">1e-07</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">27</td>
-<td style="text-align: right;">11.96729</td>
-<td style="text-align: right;">2603.099</td>
-<td style="text-align: right;">-5122.855</td>
-<td style="text-align: right;">11.95852</td>
-<td style="text-align: right;">5146.840</td>
-<td style="text-align: right;">11.96006</td>
-<td style="text-align: right;">2.63e-05</td>
+<td style="text-align: right;">11.95721</td>
+<td style="text-align: right;">3022.545</td>
+<td style="text-align: right;">-6227.565</td>
+<td style="text-align: right;">11.94951</td>
+<td style="text-align: right;">6251.531</td>
+<td style="text-align: right;">11.95221</td>
+<td style="text-align: right;">1e-07</td>
 </tr>
 </tbody>
 </table>
@@ -1989,8 +1982,8 @@ Walls, Margaret, Nicholas Magliocca, and Virginia McConnell. 2018. <span>“Mode
 <tr class="odd">
 <td style="text-align: left;">INLA municipality</td>
 <td style="text-align: right;">245477</td>
-<td style="text-align: right;">506324.9</td>
-<td style="text-align: right;">503187.3</td>
+<td style="text-align: right;">506326.6</td>
+<td style="text-align: right;">503231.3</td>
 </tr>
 </tbody>
 </table>
