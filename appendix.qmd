@@ -1,0 +1,424 @@
+---
+title: "Appendix"
+editor: source
+---
+
+```{r importing, warning=FALSE, message=FALSE, echo=FALSE, include=FALSE}
+required_packages <- c("tidyverse","janitor","lubridate","sf","sp","INLA","ggplot2","scales","patchwork","broom","knitr","viridis","viridisLite")
+cran_packages <- setdiff(setdiff(required_packages, rownames(installed.packages())), "INLA")
+
+if (length(cran_packages) > 0) install.packages(cran_packages, dependencies=TRUE)
+
+if (!requireNamespace("INLA", quietly=TRUE)) {
+  options(timeout=600)
+  install.packages("INLA", repos=c(getOption("repos"), INLA="https://inla.r-inla-download.org/R/stable"), dependencies=TRUE, type="binary")
+}
+
+invisible(lapply(required_packages, library, character.only=TRUE))
+
+analysis_version <- "pinellas_full_data_capstone_inla_spde_v1"
+
+data_path <- paste0("G:/.shortcut-targets-by-id/1IwJJwifiMkxN1ZtZ-lx4TooG6WGbO18w/Alderfer and Evans/1-data/pinellasdata.csv")
+
+if (!file.exists(data_path)) stop(paste0("DATA FILE NOT FOUND. Check that the Google Drive location is available. Current path: ", data_path))
+
+required_17_columns <- c("uid","parcelid","sale_year","adj_price","heated_area","acreage","stories","quality","foundation","seawall","cccl_distance","tb_distance","icw_distance","frontage","x_coord","y_coord","site_city")
+
+raw_data <- readr::read_csv(
+  file=data_path,
+  col_select=tidyselect::all_of(required_17_columns),
+  col_types=readr::cols(.default=readr::col_character()),
+  na=c("","NA","N/A",".","null","NULL","*"),
+  progress=TRUE,
+  show_col_types=FALSE
+)
+```
+
+```{r cleaning, warning=FALSE, message=FALSE, echo=FALSE}
+df_clean <- raw_data %>%
+  mutate(
+    sale_year = parse_number(sale_year),
+    sale_year_c = sale_year - 2000,
+    adj_price = parse_number(adj_price),
+    heated_area = parse_number(heated_area),
+    acreage = parse_number(acreage),
+    cccl_distance = parse_number(cccl_distance),
+    tb_distance = parse_number(tb_distance),
+    icw_distance = parse_number(icw_distance),
+    x_coord = parse_number(x_coord),
+    y_coord = parse_number(y_coord),
+    frontage_raw = str_squish(str_to_upper(frontage)),
+    seawall_raw = str_squish(str_to_upper(seawall)),
+    quality_raw = str_squish(str_to_upper(quality)),
+    foundation_raw = str_squish(str_to_upper(foundation)),
+    site_city = str_squish(site_city),
+    frontage_group = case_when(
+      is.na(frontage_raw) ~ NA_character_,
+      frontage_raw %in% c("NONE","NO","NO FRONTAGE","NO FRONT") ~ "None",
+      str_detect(frontage_raw,"BAY|TAMPA BAY") ~ "Bay",
+      str_detect(frontage_raw,"LAKE|POND") ~ "Lake",
+      TRUE ~ "Other"
+    ),
+    seawall_group = case_when(
+      is.na(seawall_raw) ~ NA_character_,
+      str_detect(seawall_raw,"NO SEAWALL|^NO|N|FALSE|^0|NONE") ~ "No",
+      str_detect(seawall_raw,"^YES|Y|TRUE|^1$|HAS SEAWALL|SEAWALL") ~ "Yes",
+      TRUE ~ NA_character_
+    ),
+    quality_group = case_when(
+      is.na(quality_raw) ~ NA_character_,
+      str_detect(quality_raw,"ABOVE\\s*AVERAGE|SUPERIOR|EXCELLENT") ~ "Above Average",
+      str_detect(quality_raw,"MINIMAL|FAIR") ~ "Fair",
+      str_detect(quality_raw,"AVERAGE") ~ "Average",
+      TRUE ~ NA_character_
+    ),
+    foundation_group = case_when(
+      is.na(foundation_raw) ~ NA_character_,
+      str_detect(foundation_raw,"CONTINUOUS") ~ "Yes",
+      TRUE ~ "No"
+    ),
+    stories_num = parse_number(stories),
+    stories_group = case_when(
+      is.na(stories_num) ~ NA_character_,
+      stories_num == 1 ~ "1",
+      stories_num == 2 ~ "2",
+      stories_num >= 3 ~ "3+",
+      TRUE ~ NA_character_
+    ),
+    barrier_municipality = if_else(
+      str_to_upper(site_city) %in% c("ST PETE BEACH","TREASURE ISLAND","MADEIRA BEACH","INDIAN ROCKS BEACH","REDINGTON SHORES","BELLEAIR BEACH","REDINGTON BEACH","NORTH REDINGTON BEACH","INDIAN SHORES","CLEARWATER BEACH"),
+      "Barrier","Non-Barrier",missing = NA_character_
+    ),
+    log_price = if_else(!is.na(adj_price) & adj_price > 0,log(adj_price),NA_real_)
+  ) %>%
+  filter(sale_year >= 2000,sale_year <= 2015,!is.na(log_price),heated_area > 200,!is.na(x_coord),!is.na(y_coord),!is.na(site_city))
+
+model_vars <- c("log_price","sale_year_c","frontage_group","seawall_group","cccl_distance","tb_distance","quality_group","heated_area","acreage","site_city","barrier_municipality","stories_group","foundation_group","x_coord","y_coord")
+
+model_data <- df_clean %>%
+  filter(if_all(all_of(model_vars),~ !is.na(.x))) %>%
+  mutate(
+    frontage_group = factor(frontage_group,levels=c("None","Lake","Bay","Other")),
+    seawall_group = factor(seawall_group,levels=c("No","Yes")),
+    quality_group = factor(quality_group,levels=c("Average","Fair","Above Average")),
+    foundation_group = factor(foundation_group,levels=c("No","Yes")),
+    stories_group = factor(stories_group,levels=c("1","2","3+")),
+    barrier_municipality = factor(barrier_municipality,levels=c("Non-Barrier","Barrier")),
+    site_city = factor(site_city)
+  ) %>%
+  droplevels() %>%
+  mutate(
+    frontage_group = relevel(frontage_group,ref="None"),
+    seawall_group = relevel(seawall_group,ref="No"),
+    quality_group = relevel(quality_group,ref="Average"),
+    foundation_group = relevel(foundation_group,ref="No"),
+    stories_group = relevel(stories_group,ref="1"),
+    barrier_municipality = relevel(barrier_municipality,ref="Non-Barrier")
+  )
+
+rownames(model_data) <- NULL
+
+cleaning_summary <- tibble(
+  Stage = c("After initial filters","Final complete-case dataset"),
+  Observations = c(nrow(df_clean),nrow(model_data)),
+  Municipalities = c(NA_integer_,nlevels(model_data$site_city))
+)
+
+knitr::kable(cleaning_summary,caption="Data Cleaning and Sample Selection")
+```
+
+```{r stdize, warning=FALSE, message=FALSE, echo=FALSE}
+bayes_data <- model_data %>%
+  mutate(
+    cccl_distance_b = as.numeric(scale(cccl_distance)),
+    tb_distance_b = as.numeric(scale(tb_distance)),
+    heated_area_b = as.numeric(scale(heated_area)),
+    acreage_b = as.numeric(scale(acreage)),
+    city_id = as.integer(site_city)
+  )
+bayesian_data_summary <- tibble(
+  Metric = c("Observations entering analysis","Municipalities represented"),
+  Value = c(nrow(bayes_data),nlevels(bayes_data$site_city))
+)
+knitr::kable(bayesian_data_summary,caption = "Analytic Modeling Dataset Summary")
+```
+
+
+
+## Table 1b.  Categorical Property Characteristics
+
+```{r table-1b, echo=FALSE}
+cat_summary_fn <- function(data,var_col,var_label,ref_level = NULL) {
+  out <- data %>%
+    filter(!is.na(.data[[var_col]])) %>%
+    mutate(cat_chr = as.character(.data[[var_col]])) %>%
+    count(cat_chr,name = "n_obs") %>%
+    mutate(total_n = sum(n_obs),pct_val = (n_obs/total_n)*100)
+
+  if (!is.null(ref_level)) {
+    out <- out %>%
+      mutate(Category = if_else(cat_chr == ref_level,paste0(cat_chr," (Reference)"),cat_chr))
+  } else {
+    out <- out %>%
+      mutate(Category = cat_chr)
+  }
+
+  out %>%
+    mutate(
+      Variable = if_else(row_number() == 1L,var_label,""),
+      N = format(n_obs,big.mark = ","),
+      Percent = formatC(pct_val,format = "f",digits = 2)
+    ) %>%
+    select(Variable,Category,N,Percent)
+}
+
+table_1b <- bind_rows(
+  cat_summary_fn(bayes_data,"quality_group","Quality",ref_level = "Average"),
+  cat_summary_fn(bayes_data,"stories_group","Stories",ref_level = "1"),
+  cat_summary_fn(bayes_data,"foundation_group","Foundation",ref_level = "No")
+)
+stopifnot(nrow(table_1b) > 0)
+knitr::kable(table_1b,caption = "Table 1b. Categorical Property Characteristics")
+```
+
+
+| Variable | Category | N | Percent (%) |
+|:---|:---|---:|---:|
+| Quality | Fair | `r sum(model_data$quality_group == "Fair")` | `r round(100*mean(model_data$quality_group == "Fair"), 2)` |
+|  | Average (Reference) | `r sum(model_data$quality_group == "Average")` | `r round(100*mean(model_data$quality_group == "Average"), 2)` |
+|  | Above Average | `r sum(model_data$quality_group == "Above Average")` | `r round(100*mean(model_data$quality_group == "Above Average"), 2)` |
+| Stories | 1 (Reference) | `r sum(model_data$stories_group == "1")` | `r round(100*mean(model_data$stories_group == "1"), 2)` |
+|  | 2 | `r sum(model_data$stories_group == "2")` | `r round(100*mean(model_data$stories_group == "2"), 2)` |
+|  | 3+ | `r sum(model_data$stories_group == "3+")` | `r round(100*mean(model_data$stories_group == "3+"), 2)` |
+| Foundation | No (Reference) | `r sum(model_data$foundation_group == "No")` | `r round(100*mean(model_data$foundation_group == "No"), 2)` |
+|  | Yes | `r sum(model_data$foundation_group == "Yes")` | `r round(100*mean(model_data$foundation_group == "Yes"), 2)` |
+
+ The categorical property characteristics table summarizes the distributions of property characteristics including quality, number of stories, and foundation type.  Property quality was grouped from the original data in that ratings were combined such that minimal and fair quality became fair, average remained average and serves as the reference category, and superior, excellent and above average were combined to Above Average.  Denominators used in calculating percentages reflect the total number of non missing observations.
+
+## Table 1c.  Waterfront Characteristics
+
+```{r table-1c, echo=FALSE}
+table_1c <- bind_rows(
+  cat_summary_fn(bayes_data, "frontage_group", "Frontage", ref_level = "None"),
+  cat_summary_fn(bayes_data, "seawall_group",  "Sea Wall", ref_level = "No")
+)
+
+knitr::kable(
+  table_1c,
+  caption = "Table 1c. Waterfront Characteristics"
+)
+```
+
+| Variable | Category | N | Percent (%) |
+|:---|:---|---:|---:|
+| Frontage | None (Reference) | `r sum(model_data$frontage_group == "None")` | `r round(100*mean(model_data$frontage_group == "None"), 2)` |
+|  | Lake | `r sum(model_data$frontage_group == "Lake")` | `r round(100*mean(model_data$frontage_group == "Lake"), 2)` |
+|  | Bay | `r sum(model_data$frontage_group == "Bay")` | `r round(100*mean(model_data$frontage_group == "Bay"), 2)` |
+|  | Other | `r sum(model_data$frontage_group == "Other")` | `r round(100*mean(model_data$frontage_group == "Other"), 2)` |
+| Sea Wall | No (Reference) | `r sum(model_data$seawall_group == "No")` | `r round(100*mean(model_data$seawall_group == "No"), 2)` |
+|  | Yes | `r sum(model_data$seawall_group == "Yes")` | `r round(100*mean(model_data$seawall_group == "Yes"), 2)` |
+
+The waterfront characteristics table shows the distribution of properties by waterfront frontage type.  Properties are distinguished by lakes, bays, Gulf of Mexico, and other. The original data was combined such that lake and pond entries became lake, bay and tampa bay became bay, Gulf of Mexico stayed Gulf of Mexico, and golf course and river/canal became other.  This table also summarizes seawall prevalence, reporting the number and percentage of properties with and without a seawall.
+
+## Table 1d.  Regional Characteristics
+
+```{r table-1d, echo=FALSE}
+barrier_rows <- cat_summary_fn(bayes_data,"barrier_municipality","Barrier Island Municipality",ref_level = "Non-Barrier")
+city_count_row <- tibble(
+  Variable = "Site City",
+  Category = "Number of distinct municipalities",
+  N = format(n_distinct(bayes_data$site_city),big.mark = ","),
+  Percent = "-"
+)
+table_1d <- bind_rows(barrier_rows,city_count_row)
+knitr::kable(table_1d,caption = "Table 1d. Regional Characteristics")
+```
+
+| Variable | Category | N | Percent (%) |
+|:---|:---|---:|---:|
+| Barrier Island Municipality | Non-Barrier (Reference) | `r sum(model_data$barrier_municipality == "Non-Barrier")` | `r round(100*mean(model_data$barrier_municipality == "Non-Barrier"), 2)` |
+|  | Barrier | `r sum(model_data$barrier_municipality == "Barrier")` | `r round(100*mean(model_data$barrier_municipality == "Barrier"), 2)` |
+| Site City | Number of Cities | `r nlevels(model_data$site_city)` | * |
+
+The regional characteristics table summarizes the distribution of municipalites by barrier island status, including the number and percentage of observations located in a barrier island or non-barrier island municipality.  It also reports the total number of distinct cities represented in the study sample.
+
+
+## Table 1e.  Distance Characteristics
+
+| Variable | N | Mean | SD | Min | Max |
+|:---|---:|---:|---:|---:|---:|
+| CCCL Distance (meters) | `r sum(!is.na(model_data$cccl_distance))` | `r round(mean(model_data$cccl_distance, na.rm=TRUE), 2)` | `r round(sd(model_data$cccl_distance, na.rm=TRUE), 2)` | `r round(min(model_data$cccl_distance, na.rm=TRUE), 2)` | `r round(max(model_data$cccl_distance, na.rm=TRUE), 2)` |
+| Tampa Bay Distance (meters) | `r sum(!is.na(model_data$tb_distance))` | `r round(mean(model_data$tb_distance, na.rm=TRUE), 2)` | `r round(sd(model_data$tb_distance, na.rm=TRUE), 2)` | `r round(min(model_data$tb_distance, na.rm=TRUE), 2)` | `r round(max(model_data$tb_distance, na.rm=TRUE), 2)` |
+
+The distance characteristics table presents descriptive statistics for the geographic distance variables including distance to the Coastal Construction Control Line (CCCL) and Tampa Bay.  For each variable the table reports the number of nonmissing observations, mean, standard deviation,and minimum and maximum distances in miles.
+
+## 4.2 Distribution of adjusted price
+
+```{r adjPrice}
+price_cap <- quantile(bayes_data$adj_price,0.99,na.rm = TRUE)
+ggplot(bayes_data,aes(x = adj_price)) +
+  geom_histogram(bins = 80,fill = "#7DA3A1",color = "white",alpha = 0.85) +
+  scale_x_continuous(labels = scales::dollar,limits = c(0,price_cap)) +
+  labs(title = "Distribution of Adjusted Sale Price",subtitle = "X-axis capped at 99th percentile for visualization",x = "Adjusted sale price ($)",y = "Count") +
+  theme_minimal()
+```
+
+## 4.3 Sales volume by year
+
+```{r salesVolume}
+bayes_data %>%
+  count(sale_year) %>%
+  ggplot(aes(x = sale_year,y = n)) +
+  geom_col(fill = "#7DA3A1",alpha = 0.85) +
+  labs(title = "Number of Sales by Year",x = "Sale year",y = "Number of sales") +
+  theme_minimal()
+```
+
+## 4.4 Log price versus sale year
+
+```{r lPvsY}
+ggplot(bayes_data,aes(x = sale_year,y = log_price)) +
+  geom_bin2d(bins = 70) +
+  scale_fill_viridis_c() +
+  geom_smooth(method = "lm",se = TRUE,color = "white") +
+  labs(title = "Log Price Across Sale Years",x = "Sale year",y = "Log adjusted sale price",fill = "Count") +
+  theme_minimal()
+```
+
+## 4.5 Price by frontage
+
+```{r frontP}
+ggplot(bayes_data, aes(x = frontage_group, y = log_price)) +
+  geom_boxplot(outlier.alpha = 0.03, fill = "#EAEFEF") +
+  labs(title = "Log Price by Frontage Group", x = "Frontage group", y = "Log adjusted sale price") +
+  theme_minimal()
+```
+
+## 4.6 Price by quality
+
+```{r qualityP}
+ggplot(bayes_data, aes(x = quality_group, y = log_price)) +
+  geom_boxplot(outlier.alpha = 0.03, fill = "#EAEFEF") +
+  labs(title = "Log Price by Property Quality", x = "Quality group", y = "Log adjusted sale price") +
+  theme_minimal()
+
+```
+
+## 4.7 Price by seawall
+
+```{r seawallP}
+ggplot(bayes_data, aes(x = seawall_group, y = log_price)) +
+  geom_boxplot(outlier.alpha = 0.03, fill = "#EAEFEF") +
+  labs(title = "Log Price by Seawall Presence", x = "Seawall present", y = "Log adjusted sale price") +
+  theme_minimal()
+```
+
+## 4.8 Price by stories
+
+```{r storiesP}
+ggplot(bayes_data, aes(x = stories_group, y = log_price)) +
+  geom_boxplot(outlier.alpha = 0.03, fill = "#EAEFEF") +
+  labs(title = "Log Price by Number of Stories", x = "Stories group", y = "Log adjusted sale price") +
+  theme_minimal()
+```
+
+## 4.9 Price by foundation
+
+```{r foundationP}
+ggplot(bayes_data, aes(x = foundation_group, y = log_price)) +
+  geom_boxplot(outlier.alpha = 0.03, fill = "#EAEFEF") +
+  labs(title = "Log Price by Foundation Type", x = "Continuous footing foundation", y = "Log adjusted sale price") +
+  theme_minimal()
+```
+
+## 4.10 Price by barrier municipality
+
+```{r barrierP}
+ggplot(bayes_data, aes(x = barrier_municipality, y = log_price)) +
+  geom_boxplot(outlier.alpha = 0.03, fill = "#EAEFEF") +
+  labs(title = "Log Price by Barrier Municipality Status", x = "Barrier municipality", y = "Log adjusted sale price") +
+  theme_minimal()
+```
+
+## 4.11 Categorical predictor frequencies
+
+```{r catF}
+cat_data_long <- bayes_data %>%
+  select(frontage_group,seawall_group,quality_group,barrier_municipality,stories_group,foundation_group) %>%
+  mutate(across(everything(),as.character)) %>%
+  pivot_longer(everything(),names_to = "Variable",values_to = "Category") %>%
+  count(Variable,Category)
+
+ggplot(cat_data_long,aes(x = Category,y = n)) +
+  geom_col(fill = "#7DA3A1",alpha = 0.85) +
+  facet_wrap(~ Variable,scales = "free",ncol = 2) +
+  labs(title = "Categorical Predictor Frequencies",x = NULL,y = "Count") +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 35,hjust = 1))
+```
+
+## 4.12 Continuous predictor distributions
+
+```{r contD}
+cont_data_long <- bayes_data %>%
+  select(cccl_distance, tb_distance, heated_area, acreage) %>%
+  pivot_longer(everything(), names_to = "Variable", values_to = "Value")
+
+ggplot(cont_data_long, aes(x = Value)) +
+  geom_histogram(bins = 60, fill = "#7DA3A1", color = "white", alpha = 0.85) +
+  facet_wrap(~Variable, scales = "free", ncol = 2) +
+  labs(title = "Distributions of Continuous Predictors", x = "Raw value", y = "Count") +
+  theme_minimal()
+```
+
+## 4.13 Heated area versus price
+
+```{r heatP}
+ggplot(bayes_data, aes(x = heated_area, y = log_price)) +
+  geom_bin2d(bins = 100) +
+  scale_fill_viridis_c() +
+  geom_smooth(method = "gam", se = TRUE, color = "white") +
+  labs(title = "Heated Area vs. Log-Adjusted Sale Price", x = "Heated area (sq ft)", y = "Log adjusted sale price", fill = "Count") +
+  theme_minimal()
+```
+
+## 4.14 Mean price by municipality
+
+```{r municipalityP}
+city_summary <- bayes_data %>%
+  group_by(site_city) %>%
+  summarise(mean_log_price = mean(log_price, na.rm = TRUE), count = n(), .groups = "drop") %>%
+  filter(count >= 50) %>%
+  arrange(desc(mean_log_price))
+
+ggplot(city_summary, aes(x = reorder(site_city, mean_log_price), y = mean_log_price)) +
+  geom_col(fill = "#7DA3A1", alpha = 0.85) +
+  coord_flip() +
+  labs(title = "Mean Log Price by Municipality", subtitle = "Municipalities with at least 50 observations", x = "Municipality", y = "Mean log adjusted sale price") +
+  theme_minimal()
+```
+
+## 6.1 Municipality fixed effects
+
+```{r mFE}
+inla_city$summary.fixed
+```
+
+## 6.2 Municipality random effects
+
+```{r mRE}
+inla_city$summary.random$city_id
+```
+
+## 6.3 Municipality model fit statistics
+
+```{r mMFstat}
+city_model_fit <- tibble(
+  Model = "INLA municipality",
+  N = nrow(bayes_data),
+  DIC = inla_city$dic$dic,
+  WAIC = inla_city$waic$waic
+)
+
+city_model_fit
+```

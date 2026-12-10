@@ -1,0 +1,16 @@
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+INLAtest.qmd
+INLAtest.markdown
+INLAtest_files/
+INLAtest.html
+INLAtest.pdf
+data/
+pinellasdata.csv
+
+/.quarto/
+/_site/
+/site_libs/
+"data/pinellasdata.csv" 

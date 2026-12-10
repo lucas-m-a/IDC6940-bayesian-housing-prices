@@ -1,0 +1,514 @@
+---
+title: "Modeling Pinellas Home Prices"
+author: "Lucas Alderfer and Hunter Evans (Advisors: Dr. Cohen and Dr. Seals)"
+date: '`r Sys.Date()`'
+format:
+  revealjs:
+    theme: styles.scss
+course: Capstone Projects in Data Science
+bibliography: citations.bib
+self-contained: true
+execute: 
+  warning: false
+  message: false
+editor: 
+  markdown: 
+    wrap: 72
+---
+
+```{r, warning=FALSE, message=FALSE, echo=FALSE, include=FALSE}
+# SECTION 0: PACKAGES AND DATA IMPORT
+
+required_packages <- c("tidyverse","janitor","lubridate","sf","sp","INLA","ggplot2","scales","patchwork","broom","knitr","viridis","viridisLite")
+cran_packages <- setdiff(setdiff(required_packages, rownames(installed.packages())), "INLA")
+
+if (length(cran_packages) > 0) install.packages(cran_packages, dependencies=TRUE)
+
+if (!requireNamespace("INLA", quietly=TRUE)) {
+  options(timeout=600)
+  install.packages("INLA", repos=c(getOption("repos"), INLA="https://inla.r-inla-download.org/R/stable"), dependencies=TRUE, type="binary")
+}
+
+invisible(lapply(required_packages, library, character.only=TRUE))
+
+analysis_version <- "pinellas_full_data_capstone_inla_spde_v1"
+
+data_path <- paste0("G:/.shortcut-targets-by-id/1IwJJwifiMkxN1ZtZ-lx4TooG6WGbO18w/Alderfer and Evans/1-data/pinellasdata.csv")
+
+if (!file.exists(data_path)) stop(paste0("DATA FILE NOT FOUND. Check that the Google Drive location is available. Current path: ", data_path))
+
+required_17_columns <- c("uid","parcelid","sale_year","adj_price","heated_area","acreage","stories","quality","foundation","seawall","cccl_distance","tb_distance","icw_distance","frontage","x_coord","y_coord","site_city")
+
+raw_data <- readr::read_csv(
+  file=data_path,
+  col_select=tidyselect::all_of(required_17_columns),
+  col_types=readr::cols(.default=readr::col_character()),
+  na=c("","NA","N/A",".","null","NULL","*"),
+  progress=TRUE,
+  show_col_types=FALSE
+)
+```
+
+```{r cleaning, warning=FALSE, message=FALSE, echo=FALSE, include=FALSE}
+df_clean <- raw_data %>%
+  mutate(
+    sale_year = parse_number(sale_year),
+    sale_year_c = sale_year - 2000,
+    adj_price = parse_number(adj_price),
+    heated_area = parse_number(heated_area),
+    acreage = parse_number(acreage),
+    cccl_distance = parse_number(cccl_distance),
+    tb_distance = parse_number(tb_distance),
+    icw_distance = parse_number(icw_distance),
+    x_coord = parse_number(x_coord),
+    y_coord = parse_number(y_coord),
+    frontage_raw = str_squish(str_to_upper(frontage)),
+    seawall_raw = str_squish(str_to_upper(seawall)),
+    quality_raw = str_squish(str_to_upper(quality)),
+    foundation_raw = str_squish(str_to_upper(foundation)),
+    site_city = str_squish(site_city),
+    frontage_group = case_when(
+      is.na(frontage_raw) ~ NA_character_,
+      frontage_raw %in% c("NONE","NO","NO FRONTAGE","NO FRONT") ~ "None",
+      str_detect(frontage_raw,"BAY|TAMPA BAY") ~ "Bay",
+      str_detect(frontage_raw,"LAKE|POND") ~ "Lake",
+      TRUE ~ "Other"
+    ),
+    seawall_group = case_when(
+      is.na(seawall_raw) ~ NA_character_,
+      str_detect(seawall_raw,"NO SEAWALL|^NO|N|FALSE|^0|NONE") ~ "No",
+      str_detect(seawall_raw,"^YES|Y|TRUE|^1$|HAS SEAWALL|SEAWALL") ~ "Yes",
+      TRUE ~ NA_character_
+    ),
+    quality_group = case_when(
+      is.na(quality_raw) ~ NA_character_,
+      str_detect(quality_raw,"ABOVE\\s*AVERAGE|SUPERIOR|EXCELLENT") ~ "Above Average",
+      str_detect(quality_raw,"MINIMAL|FAIR") ~ "Fair",
+      str_detect(quality_raw,"AVERAGE") ~ "Average",
+      TRUE ~ NA_character_
+    ),
+    foundation_group = case_when(
+      is.na(foundation_raw) ~ NA_character_,
+      str_detect(foundation_raw,"CONTINUOUS") ~ "Yes",
+      TRUE ~ "No"
+    ),
+    stories_num = parse_number(stories),
+    stories_group = case_when(
+      is.na(stories_num) ~ NA_character_,
+      stories_num == 1 ~ "1",
+      stories_num == 2 ~ "2",
+      stories_num >= 3 ~ "3+",
+      TRUE ~ NA_character_
+    ),
+    barrier_municipality = if_else(
+      str_to_upper(site_city) %in% c("ST PETE BEACH","TREASURE ISLAND","MADEIRA BEACH","INDIAN ROCKS BEACH","REDINGTON SHORES","BELLEAIR BEACH","REDINGTON BEACH","NORTH REDINGTON BEACH","INDIAN SHORES","CLEARWATER BEACH"),
+      "Barrier","Non-Barrier",missing = NA_character_
+    ),
+    log_price = if_else(!is.na(adj_price) & adj_price > 0,log(adj_price),NA_real_)
+  ) %>%
+  filter(sale_year >= 2000,sale_year <= 2015,!is.na(log_price),heated_area > 200,!is.na(x_coord),!is.na(y_coord),!is.na(site_city))
+
+model_vars <- c("log_price","sale_year_c","frontage_group","seawall_group","cccl_distance","tb_distance","quality_group","heated_area","acreage","site_city","barrier_municipality","stories_group","foundation_group","x_coord","y_coord")
+
+model_data <- df_clean %>%
+  filter(if_all(all_of(model_vars),~ !is.na(.x))) %>%
+  mutate(
+    frontage_group = factor(frontage_group,levels=c("None","Lake","Bay","Other")),
+    seawall_group = factor(seawall_group,levels=c("No","Yes")),
+    quality_group = factor(quality_group,levels=c("Average","Fair","Above Average")),
+    foundation_group = factor(foundation_group,levels=c("No","Yes")),
+    stories_group = factor(stories_group,levels=c("1","2","3+")),
+    barrier_municipality = factor(barrier_municipality,levels=c("Non-Barrier","Barrier")),
+    site_city = factor(site_city)
+  ) %>%
+  droplevels() %>%
+  mutate(
+    frontage_group = relevel(frontage_group,ref="None"),
+    seawall_group = relevel(seawall_group,ref="No"),
+    quality_group = relevel(quality_group,ref="Average"),
+    foundation_group = relevel(foundation_group,ref="No"),
+    stories_group = relevel(stories_group,ref="1"),
+    barrier_municipality = relevel(barrier_municipality,ref="Non-Barrier")
+  )
+
+rownames(model_data) <- NULL
+
+cleaning_summary <- tibble(
+  Stage = c("After initial filters","Final complete-case dataset"),
+  Observations = c(nrow(df_clean),nrow(model_data)),
+  Municipalities = c(NA_integer_,nlevels(model_data$site_city))
+)
+
+knitr::kable(cleaning_summary,caption="Data Cleaning and Sample Selection")
+```
+
+```{r stdize, warning=FALSE, message=FALSE, echo=FALSE, include=FALSE}
+bayes_data <- model_data %>%
+  mutate(
+    cccl_distance_b = as.numeric(scale(cccl_distance)),
+    tb_distance_b = as.numeric(scale(tb_distance)),
+    heated_area_b = as.numeric(scale(heated_area)),
+    acreage_b = as.numeric(scale(acreage)),
+    city_id = as.integer(site_city)
+  )
+bayesian_data_summary <- tibble(
+  Metric = c("Observations entering analysis","Municipalities represented"),
+  Value = c(nrow(bayes_data),nlevels(bayes_data$site_city))
+)
+knitr::kable(bayesian_data_summary,caption = "Analytic Modeling Dataset Summary")
+```
+
+
+# Research Question  {.smaller}
+
+- We decided to model home prices in Pinellas County Florida using environmental, temporal, and home characteristics. 
+- Our goals:
+  - Which housing, coastal, and geographic characteristics are associated with adjusted sale price?
+  - Does adding city-level and continuous spatial effects improve model performance?
+  - Does our primary advanced model perform better than other easier to fit models?
+
+- To answer our goals, we extend by estimating city-level baseline differences and continuous residual spatial dependence simultaneously through a Bayesian hierarchical Matérn-SPDE model estimated with INLA. This model to compared to an OLS and a Bayesian hierarchal model estimated with INLA. 
+
+# Prior Study and Motivation
+
+- Morgan, Douthat, and Lin examined evacuation-zone changes and Pinellas County property values using OLS, spatial error modeling, and difference-in-differences.
+
+- This study retains the hedonic-price setting but focuses on housing factors and whether hierarchical and continuous spatial effects improve housing-price modeling.
+
+# Literature Review
+
+- **Basic Bayesian knowledge:**
+  - @Johnson2022-bd
+- **INLA:**
+  - @Martins2013
+- **Spatial:** 
+  - @anselin1988spatial
+- **Linear mixed effects:**
+  - @galecki2013
+
+Background readings included various housing price studies, storm effects on housing prices, and spatial econometrics.
+
+# The Data
+
+- There 245,000 data points in our data set. This goes from the years 2000-2015.
+- This data covers 27 cities/municipalities.
+- Outcome variable: Log of adjusted price (adjusted by Case-Schiller Index)
+- We used 12 predictors.
+  - **Temporal Trends:** Sale Year
+  - **Proximity Measures:** Distance to coastal construction control line, distance to Tampa Bay.
+  - **Property and site characteristics:** frontage group, seawall presence, house quality, number of stories, heated area, acreage, housing foundation, barrier island city, city. 
+  
+# Methods
+
+- **Bayesian Inference & Priors:**
+  - Combines prior distributions (INLA defaults) with the likelihood across $\approx 245,000+$ sales to estimate full posterior distributions and 95% credible intervals for model parameters and variance components.
+  
+- **Municipality Random Intercepts ($\mu_{j[i]}$):**
+  - Adds partially pooled random intercepts across Pinellas County's 27 municipalities.
+  - **Why:** Captures broad city level differences (like local taxes, zoning, and baselines) without letting small cities swing wildly.
+  
+## Spatial Methods
+
+- **The Computational Bottleneck:** Standard spatial models build a dense $245,000 \times 245,000$ distance matrix and rely on MCMC sampling making estimation impractical at this scale.
+
+- **INLA (Integrated Nested Laplace Approximation):**  Replaces MCMC with fast, deterministic numerical approximation of posterior distributions.
+
+- **SPDE Mesh Approximation:** Breaks down Pinellas County into a sparse 15,000 vertex triangulated mesh, estimating a continuous Matérn spatial surface across all sales.
+
+- **Projection Matrix:**  Maps every home sale's exact coordinates onto its surrounding mesh triangles to link discrete vertices to continuous space.
+
+# The Three Fit Models
+
+- **Model 1:** OLS hedonic baseline
+
+- **Model 2:** Bayesian municipality random-intercept model
+
+- **Model 3:** Bayesian municipality + continuous spatial-field model
+
+## Model 1: OLS Hedonic Baseline
+
+- **Baseline Benchmark (No grouping, no space)**
+- **Model Specification:**
+  - $ln({Price}_i) = \beta_0 + \mathbf{X_i \beta} + \epsilon_i$
+- **Key Components:**
+  - $\beta_0 + \mathbf{X_i \beta}$: Global intercept and fixed effects for property traits, coastal proximity and sale year.
+  - $\epsilon_i$:  Unstructured sale level residual error (no municipality grouping or spatial structure).
+  
+## Model 2: Bayesian Municipality Random Intercept Model
+
+- **Accounting for City Level Differences**
+- **Model Specification:**
+  - $ln({Price}_i) = \beta_0 + \mathbf{X_i \beta} + \mu_{j[i]} + \epsilon_i$
+- **Key Components:**
+  - $\beta_0 + \mathbf{X_i \beta}$: Global intercept and fixed effects for property traits, coastal proximity and sale year.
+  - $\mu_{j[i]}$: Partially pooled random intercept for the property's municipality (j = 1,...,27).
+  - $\epsilon_i$:  Unstructured sale level residual error (no municipality grouping or spatial structure).
+  
+## Model 3: Bayesian City + Continuous Spatial SPDE Model (Primary Model)
+
+- **Capturing Both City Borders and Smooth Neighborhood Space**
+- **Model Specification:**
+  - $ln({Price}_i) = \beta_0 + \mathbf{X_i \beta} + \mu_{j[i]} + \epsilon_i$
+- **Key Components:**
+  - $\beta_0 + \mathbf{X_i \beta}$: Global intercept and fixed effects for property traits, coastal proximity and sale year.
+  - $\mu_{j[i]}$: Partially pooled random intercept for the property's municipality (j = 1,...,27).
+  - $\xi(\mathbf{s_i})$: Continuous Matérn SPDE spatial field interpolated across the triangulated mesh vertices. 
+  - $\epsilon_i$:  Unstructured sale level residual error (no municipality grouping or spatial structure).
+
+## EDA: Plot of Spatial Map
+
+```{r, warning=FALSE, message=FALSE}
+ggplot(bayes_data,aes(x = x_coord,y = y_coord,color = log_price)) +
+  geom_point(alpha = 0.3,size = 0.4) +
+  scale_color_viridis_c(option = "plasma") +
+  scale_x_continuous(labels = scales::label_comma()) +
+  scale_y_continuous(labels = scales::label_comma()) +
+  coord_equal() +
+  labs(title = "Spatial Distribution of Properties",x = "X coordinate (UTM Meters)",y = "Y coordinate (UTM Meters)",color = "Log price") +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 20,hjust = 1))
+```
+
+## EDA:  Plot Log adjusted price and county maps
+
+```{r logPrice}
+ggplot(bayes_data, aes(x = log_price)) +
+  geom_histogram(bins = 80, fill = "#7DA3A1", color = "white", alpha = 0.85) +
+  labs(title = "Distribution of Log-Adjusted Sale Price", x = "Log adjusted sale price", y = "Count") +
+  theme_minimal()
+```
+
+# Model Comparison
+
+```{r hedonicBaseline, warning=FALSE, message=FALSE, echo=FALSE, include=FALSE}
+hedonic_formula_std <- log_price ~ sale_year_c + frontage_group + seawall_group + cccl_distance_b + tb_distance_b + quality_group + heated_area_b + acreage_b + barrier_municipality + stories_group + foundation_group
+
+ols_model <- lm(formula = hedonic_formula_std,data = bayes_data)
+summary(ols_model)
+
+ols_fit <- tibble(
+  Model = "OLS hedonic baseline",
+  N = nobs(ols_model),
+  R_squared = summary(ols_model)$r.squared,
+  Adjusted_R_squared = summary(ols_model)$adj.r.squared,
+  AIC = AIC(ols_model),
+  BIC = BIC(ols_model),
+  RMSE = sqrt(mean(residuals(ols_model)^2)),
+  MAE = mean(abs(residuals(ols_model)))
+)
+ols_fit
+```
+
+```{r INLAhMm, warning=FALSE, message=FALSE, echo=FALSE, include=FALSE}
+city_formula <- log_price ~ sale_year_c + frontage_group + seawall_group + cccl_distance_b + tb_distance_b + quality_group + heated_area_b + acreage_b + barrier_municipality + stories_group + foundation_group + f(city_id,model = "iid")
+
+inla_city <- inla(
+  formula = city_formula,
+  family = "gaussian",
+  data = bayes_data,
+  control.predictor = list(compute = TRUE,link = 1),
+  control.compute = list(dic = TRUE,waic = TRUE,cpo = TRUE,return.marginals.predictor = TRUE),
+  control.inla = list(strategy = "simplified.laplace"),
+  verbose = FALSE
+)
+summary(inla_city)
+```
+
+```{r mEffects, warning=FALSE, message=FALSE, echo=FALSE, include=FALSE}
+# Municipality fixed effects
+inla_city$summary.fixed
+
+# Municipality random effects
+inla_city$summary.random$city_id
+
+# Municipality model fit statistics
+city_model_fit <- tibble(
+  Model = "INLA municipality",
+  N = nrow(bayes_data),
+  DIC = inla_city$dic$dic,
+  WAIC = inla_city$waic$waic)
+
+city_model_fit
+```
+
+```{r coordPrep, warning=FALSE, message=FALSE, echo=FALSE, include=FALSE}
+projected_coords <-
+  as.matrix(bayes_data[,c("x_coord", "y_coord")])
+
+colnames(projected_coords) <- c("x", "y")
+
+stopifnot(
+  nrow(projected_coords) == nrow(bayes_data),
+  ncol(projected_coords) == 2,
+  all(is.finite(projected_coords)))
+```
+
+```{r INLASPDEmesh, warning=FALSE, message=FALSE, echo=FALSE, include=FALSE}
+set.seed(12345)
+
+mesh_n <- min(15000L, nrow(projected_coords))
+mesh_sample_id <- sample(
+  seq_len(nrow(projected_coords)),
+  size = mesh_n)
+
+mesh_coords <- projected_coords[mesh_sample_id, , drop = FALSE]
+```
+
+```{r meshCont, warning=FALSE, message=FALSE, echo=FALSE, include=FALSE}
+mesh <- inla.mesh.2d(
+  loc = mesh_coords,
+  cutoff = 150,
+  max.edge = c(1000, 3000),
+  offset = c(1000, 3000))
+
+mesh_summary <- tibble(
+  Metric = c("Mesh vertices", "Mesh triangles", "Coordinates used for mesh construction"),
+  Value = c(nrow(mesh$loc), nrow(mesh$graph$tv), nrow(mesh_coords)))
+
+knitr::kable(mesh_summary, caption = "SPDE Mesh Diagnostics")
+```
+
+```{r defMatern, warning=FALSE, message=FALSE, echo=FALSE, include=FALSE}
+spde <- inla.spde2.pcmatern(mesh = mesh, alpha = 2, prior.range = c(1000, 0.5), prior.sigma = c(1, 0.5), constr = TRUE)
+
+spde_summary <- tibble(Metric = "SPDE latent nodes", Value = spde$n.spde)
+
+knitr::kable(spde_summary, caption = "SPDE Model Summary")
+```
+
+```{r cProjMx, warning=FALSE, message=FALSE, echo=FALSE, include=FALSE}
+A_spde <- inla.spde.make.A(mesh = mesh, loc = projected_coords)
+
+projection_summary <- tibble(Metric = c("Projection matrix rows", "Projection matrix columns", "SPDE latent nodes"), Value = c(nrow(A_spde), ncol(A_spde), spde$n.spde))
+
+knitr::kable(projection_summary, caption = "SPDE Projection Matrix Dimensions")
+```
+
+```{r spatialIndexc, warning=FALSE, message=FALSE, echo=FALSE, include=FALSE}
+spatial_index <- inla.spde.make.index(name = "spatial_field", n.spde = spde$n.spde)
+```
+
+```{r INLAmodelStack, warning=FALSE, message=FALSE, echo=FALSE, include=FALSE}
+frontage_levels <- c("None", "Lake", "Bay", "Other")
+fe_df <- bayes_data %>%
+  mutate(frontage_group = factor(as.character(frontage_group), levels = frontage_levels), seawall_group = factor(seawall_group, levels = c("No", "Yes")), quality_group = factor(quality_group, levels = c("Average", "Fair", "Above Average")), foundation_group = factor(foundation_group, levels = c("No", "Yes")), stories_group = factor(stories_group, levels = c("1", "2", "3+")), barrier_municipality = factor(barrier_municipality, levels = c("Non-Barrier", "Barrier")), site_city = factor(site_city))
+
+stopifnot(levels(fe_df$frontage_group)[1] == "None")
+
+# Expand non-frontage factors cleanly, and create explicit dummies for Lake, Bay, Other only
+X_base <- model.matrix(~ sale_year_c + seawall_group + cccl_distance_b + tb_distance_b + quality_group + heated_area_b + acreage_b + barrier_municipality + stories_group + foundation_group, data = fe_df)
+colnames(X_base) <- make.names(colnames(X_base))
+colnames(X_base)[colnames(X_base) == "X.Intercept."] <- "intercept"
+
+fixed_effects <- cbind(as.data.frame(X_base), data.frame(frontage_Lake = as.numeric(fe_df$frontage_group == "Lake"), frontage_Bay = as.numeric(fe_df$frontage_group == "Bay"), frontage_Other = as.numeric(fe_df$frontage_group == "Other"), site_city = fe_df$site_city))
+
+spatial_stack <- inla.stack(tag = "est", data = list(y = bayes_data$log_price), A = list(1, A_spde), effects = list(fixed_effects, spatial_index), remove.unused = FALSE)
+```
+
+```{r primINLAModel, warning=FALSE, message=FALSE, echo=FALSE, include=FALSE}
+spatial_formula <- y ~ 0 + intercept + sale_year_c + frontage_Lake + frontage_Bay + frontage_Other + seawall_groupYes + cccl_distance_b + tb_distance_b + quality_groupFair + quality_groupAbove.Average + heated_area_b + acreage_b + barrier_municipalityBarrier + stories_group2 + stories_group3. + foundation_groupYes + f(site_city, model = "iid") + f(spatial_field, model = spde)
+
+inla_spatial <- inla(
+  formula = spatial_formula,
+  family = "gaussian",
+  data = inla.stack.data(spatial_stack),
+  control.predictor = list(A = inla.stack.A(spatial_stack), compute = TRUE, link = 1),
+  control.compute = list(dic = TRUE, waic = TRUE, cpo = TRUE, return.marginals.predictor = TRUE, config = TRUE),
+  control.inla = list(strategy = "simplified.laplace"),
+  verbose = FALSE
+)
+
+summary(inla_spatial)
+```
+
+```{r 14modelcomp}
+ols_fitted <- fitted(ols_model)
+inla_city_fitted <- inla_city$summary.fitted.values[1:nrow(bayes_data),"mean"]
+inla_spatial_fitted <- inla_spatial$summary.fitted.values[1:nrow(bayes_data),"mean"]
+y_obs <- bayes_data$log_price
+
+evaluate_model <- function(y_true,y_pred,model_name,aic_val = NA,dic_val = NA,waic_val = NA) {
+  res <- y_true-y_pred
+  tibble(Model = model_name, RMSE = sqrt(mean(res^2)), MAE = mean(abs(res)), `Pseudo R²` = cor(y_true,y_pred)^2, DIC = dic_val, WAIC = waic_val)}
+
+comprehensive_comparison <- bind_rows(
+  evaluate_model(y_obs,ols_fitted,"1. OLS Hedonic Baseline",aic_val = AIC(ols_model)),
+  evaluate_model(y_obs,inla_city_fitted,"2. INLA Municipality Model",dic_val = inla_city$dic$dic,waic_val = inla_city$waic$waic),
+  evaluate_model(y_obs,inla_spatial_fitted,"3. Primary INLA Spatial Model",dic_val = inla_spatial$dic$dic,waic_val = inla_spatial$waic$waic)
+)
+
+knitr::kable(comprehensive_comparison,digits = 3,caption = "Unified Performance and Fit Comparison Across All Modeling Tiers")
+```
+
+# Final Fitted Model
+
+$$
+\begin{aligned}
+\widehat{\ln(\text{Price}_i)} = 11.558 &- 0.004 \cdot \text{Sale Year}_i + 0.049 \cdot \text{Frontage (Lake)}_i \\
+&+ 0.332 \cdot \text{Frontage (Bay)}_i + 0.258 \cdot \text{Frontage (Other)}_i + 0.160 \cdot \text{Seawall}_i \\
+&+ 0.002 \cdot \text{CCCL Dist}_i + 0.069 \cdot \text{TB Dist}_i - 0.185 \cdot \text{Quality (Fair)}_i \\
+&+ 0.158 \cdot \text{Quality (Above Avg)}_i + 0.203 \cdot \text{Heated Area}_i + 0.028 \cdot \text{Acreage}_i \\
+&+ 0.335 \cdot \text{Barrier Municipality}_i - 0.022 \cdot \text{Stories (2)}_i - 0.057 \cdot \text{Stories (3+)}_i \\
+&+ 0.053 \cdot \text{Foundation}_i + u_{j[i]} + \xi(\mathbf{s}_i)
+\end{aligned}
+$$
+
+# SPDE Mesh & Spatial Variance
+
+```{r plotMesh, warning=FALSE, message=FALSE}
+plot(mesh, asp = 1, main = "INLA SPDE Mesh - Pinellas County")
+points(mesh_coords, pch = 16, cex = 0.1, col = "#7DA3A1")
+```
+
+## SPDE Mesh & Spatial Variance
+
+- **Spatial Correlation Range ($\rho$)**: 1558.01 m ($\approx 1.56 km$)
+  - Neighborhood price correlation stretches roughly 1 mile before fading out
+- **Spatial vs City Spread**: Continuous spatial standard deviation ($\sigma_{\xi} = 0.398$) is nearly **twice as large** as municipality to municipality intercept spread ($\sigma_{\mu} \approx 0.223$, from $\tau_{\mu} = 20.193$).
+- **Takeaway**:  Smooth hyper local neighborhood variation matters even more than city borders alone.
+
+## Continuous Factors Interpretation {.smaller}
+
+Continuous predictor coefficients were converted using $100 \times (exp (\beta) - 1)$ to show the estimated percentage change in housing prices.  Standardized predictors represent a one-standard-deviation increase, while sale year represents a one year increase.
+
+| Predictor | One-SD Increase (Actual Units) | Posterior Mean ($\beta$) | 95% Credible Interval | Estimated Price Change |
+|:---|---:|---:|:---:|---:|
+| Heated living area | 785.63 sq. ft. | 0.2034 | [0.198, 0.208] | +22.56% |
+| Distance to Tampa Bay | 4,396.19 m | 0.0706 | [0.009, 0.132] | +7.32% |
+| Property acreage | 0.22 acres | 0.0280 | [0.025, 0.031] | +2.84% |
+| Distance to CCCL | 3,929.47 m | 0.0021 | **[-0.055, 0.058]** | +0.21% |
+| Sale year | 1 year | -0.0037 | [-0.004, -0.003] | -0.37% |
+
+## Categorical Factors Interpretation {.smaller}
+
+Posterior estimates for categorical predictors in the primary Bayesian hierarchical spatial model. Percentage changes are calculated relative to the corresponding reference category.
+
+| Predictor | Comparison | Posterior Mean ($\beta$) | 95% Credible Interval | Estimated Price Change |
+|:---|:---|---:|:---:|---:|
+| Bay frontage | Bay vs. no frontage | 0.332 | [0.299, 0.365] | +39.38% |
+| Barrier-island municipality | Barrier vs. non-barrier | 0.339 | [0.108, 0.575] | +40.35% |
+| Other frontage | Other vs. no frontage | 0.258 | [0.235, 0.281] | +29.43% |
+| Seawall presence | Yes vs. no | 0.160 | [0.136, 0.184] | +17.35% |
+| Above-average quality | Above Average vs. Average | 0.158 | [0.146, 0.171] | +17.12% |
+
+
+## Categorical Factors Interpretation (cont.) {.smaller}
+
+Posterior estimates for categorical predictors in the primary Bayesian hierarchical spatial model. Percentage changes are calculated relative to the corresponding reference category.
+
+| Predictor | Comparison | Posterior Mean ($\beta$) | 95% Credible Interval | Estimated Price Change |
+|:---|:---|---:|:---:|---:|
+| Foundation footing | Yes vs. no | 0.053 | [0.039, 0.066] | +5.44% |
+| Lake frontage | Lake vs. no frontage | 0.049 | [0.030, 0.069] | +5.02% |
+| Fair construction quality | Fair vs. Average | -0.185 | [-0.196, -0.174] | -16.89% |
+| Three or more stories | 3+ vs. 1 story | -0.057 | [-0.085, -0.029] | -5.54% |
+| Two stories | 2 vs. 1 story | -0.022 | [-0.033, -0.011] | -2.18% |
+
+# Conclusion
+
+- Our primary Bayesian Hierarchical Spatial model ended up being the best fitting model.
+- Heated living area, Distance to Tampa Bay, Property acreage, Bay frontage, Barrier-island municipality, Other frontage, Seawall presence, Above-average quality, Foundation footing, Lake frontage increased log price.
+- Sale year, Three or more stories, Two stories decreased log price.
+- Future work: Adding more impactful predictors like school district. Model a frequentist spatial model to compare as well.
+
+# References

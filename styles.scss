@@ -1,0 +1,550 @@
+
+/*-- scss:rules --*/
+
+
+/* ---------- Colors ---------- */
+
+$ppuff4:     #404040;
+$weet:       #9C9C9C;
+$cornslk3:   #CFCFCF;
+$thissle4:   #8C8C8C;
+$thissle:    #D8BFD8;
+$thissle1:   #8B7B8B;
+$bg:         #F0F0F0;
+$text:       #121212;
+$text-muted: #4a4a4a;
+
+
+/* ---------- Global styling ---------- */
+
+html,
+body {
+  background-color: $cornslk3 !important;
+  color: $text !important;
+  font-family: "Times New Roman", Times, serif !important;
+}
+
+
+/* ---------- Global text ---------- */
+
+body,
+p,
+li,
+td,
+th {
+  color: $text;
+  font-family: "Times New Roman", Times, serif !important;
+}
+
+
+/* ---------- Paragraph indentation ---------- */
+
+p {
+  text-indent: 0.5in;
+  margin-bottom: 1em;
+}
+
+
+/* ---------- Headings ---------- */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: $ppuff4;
+  font-family: "Times New Roman", Times, serif !important;
+  font-weight: 700;
+}
+
+
+/* ---------- Links ---------- */
+
+a,
+a:visited {
+  color: $thissle4;
+  text-decoration: none;
+}
+
+a:hover,
+a:focus {
+  color: $thissle1;
+}
+
+
+/* ---------- Code ---------- */
+
+code,
+pre {
+  color: $ppuff4;
+  background: rgba($ppuff4, 0.05);
+  font-family: monospace !important;
+}
+
+
+/* ---------- Homepage layout ---------- */
+
+.bio-card,
+.readings,
+.courses-list,
+.introduction,
+.methods,
+.analysis-results,
+.conc {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 1.25rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 6px 16px rgba($ppuff4, 0.12);
+}
+
+
+/* ---------- Introduction ---------- */
+
+.introduction,
+.introduction p,
+.introduction li {
+  color: #121212 !important;
+  font-family: "Times New Roman", Times, serif !important;
+}
+
+
+/* ---------- Introduction paragraph indentation ---------- */
+
+.introduction p {
+  text-indent: 0.5in;
+  margin-bottom: 1em;
+}
+
+
+/* ---------- Bio card ---------- */
+
+.bio-card {
+
+  h3 {
+    margin: 0.25rem 0 0.1rem;
+    color: $ppuff4;
+  }
+
+  i {
+    margin-right: 0.75rem;
+    color: $weet;
+    font-size: 1.1rem;
+  }
+}
+
+
+/* ---------- Readings and Courses ---------- */
+
+.readings,
+.courses-list {
+
+  h4 {
+    margin-top: 0;
+    font-size: 1rem;
+    color: $thissle4;
+  }
+
+  ul {
+    list-style: none;
+    padding-left: 0;
+    margin: 0;
+  }
+
+  li {
+    border-top: 1px solid rgba($text, 0.1);
+    padding: 0.5rem 0;
+  }
+
+  li:last-child {
+    border-bottom: 1px solid rgba($text, 0.1);
+  }
+}
+
+
+/* ==================================================
+   REFERENCES SECTION
+   ================================================== */
+
+
+/* ---------- Outer appendix container ---------- */
+
+#quarto-appendix.default {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 30px !important;
+  overflow: visible !important;
+  margin-top: 2rem !important;
+  margin-bottom: 2rem !important;
+}
+
+
+/* ---------- Appendix contents wrapper ---------- */
+
+#quarto-appendix.default > .quarto-appendix-contents {
+  display: block;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  overflow: visible !important;
+  clip-path: none !important;
+}
+
+
+/* ---------- References heading OUTSIDE the card ---------- */
+
+#quarto-appendix.default .quarto-appendix-heading {
+  display: block !important;
+  visibility: visible !important;
+  height: auto !important;
+  margin: 0 0 1rem 0 !important;
+  padding: 0 !important;
+  color: $ppuff4 !important;
+  font-family: "Times New Roman", Times, serif !important;
+  font-size: 1.5rem !important;
+  font-weight: 700 !important;
+}
+
+
+/* ---------- Rounded white bibliography card ---------- */
+
+#quarto-appendix.default #refs {
+  display: block;
+  background: #ffffff !important;
+  border: 2px solid #ffffff !important;
+  border-radius: 30px !important;
+  padding: 2rem !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+  clip-path: inset(0 round 30px) !important;
+  box-shadow: 0 6px 16px rgba(139, 119, 101, 0.18) !important;
+}
+
+
+/* ---------- Bibliography body ---------- */
+
+#quarto-appendix.default #refs .csl-bib-body {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+
+/* ---------- Individual references ---------- */
+
+#quarto-appendix.default #refs .csl-entry {
+  background: transparent !important;
+  border: none !important;
+  color: $text !important;
+  font-family: "Times New Roman", Times, serif !important;
+  font-size: inherit;
+  line-height: 1.5;
+  margin-bottom: 1.25rem;
+  padding-left: 2rem;
+  text-indent: -2rem;
+}
+
+
+/* ---------- Last reference ---------- */
+
+#quarto-appendix.default #refs .csl-entry:last-child {
+  margin-bottom: 0 !important;
+}
+
+
+/* ---------- Reference links ---------- */
+
+#quarto-appendix.default #refs a,
+#quarto-appendix.default #refs a:visited {
+  color: $ppuff4 !important;
+  text-decoration: none !important;
+}
+
+#quarto-appendix.default #refs a:hover,
+#quarto-appendix.default #refs a:focus {
+  color: $thissle1 !important;
+}
+
+
+/* ==================================================
+   IN-TEXT CITATIONS
+   ================================================== */
+
+
+/* ---------- Author names: dark text ---------- */
+
+.citation,
+.citation a,
+a.citation,
+span.citation {
+  color: $text !important;
+  text-decoration: none !important;
+}
+
+
+/* ---------- Citation year: brown ---------- */
+
+.citation a,
+.citation .citation-year {
+  color: $ppuff4 !important;
+}
+
+
+/* ---------- Hover only on citation year ---------- */
+
+.citation a:hover,
+.citation .citation-year:hover {
+  color: $thissle1 !important;
+  text-decoration: underline !important;
+}
+
+
+
+/* ==================================================
+   REVEALJS PRESENTATION STYLING
+   ================================================== */
+
+/* ---------- Slide backgrounds and global text ---------- */
+
+.reveal-viewport {
+  background: $cornslk3 !important;
+}
+
+.reveal {
+  background: $cornslk3 !important;
+  color: $text !important;
+  font-family: "Times New Roman", Times, serif !important;
+  font-size: 30px;
+}
+
+/* ---------- Slide content ---------- */
+
+.reveal .slides {
+  text-align: left;
+}
+
+.reveal .slides section {
+  background: $cornslk3 !important;
+  color: $text !important;
+  font-family: "Times New Roman", Times, serif !important;
+  padding: 20px;
+}
+
+/* ---------- Headings ---------- */
+
+.reveal h1,
+.reveal h2,
+.reveal h3,
+.reveal h4,
+.reveal h5,
+.reveal h6 {
+  color: $ppuff4 !important;
+  font-family: "Times New Roman", Times, serif !important;
+  font-weight: 700 !important;
+  text-transform: none !important;
+  text-shadow: none !important;
+}
+
+/* ---------- Heading sizes ---------- */
+
+.reveal h1 {
+  font-size: 2.2em;
+}
+
+.reveal h2 {
+  font-size: 1.7em;
+}
+
+.reveal h3 {
+  font-size: 1.3em;
+}
+
+.reveal h4 {
+  font-size: 1.1em;
+}
+
+/* ---------- Paragraphs and lists ---------- */
+
+.reveal p,
+.reveal li,
+.reveal td,
+.reveal th {
+  color: $text !important;
+  font-family: "Times New Roman", Times, serif !important;
+  line-height: 1.5;
+}
+
+.reveal p {
+  text-indent: 0.5in;
+  margin-bottom: 1em;
+}
+
+.reveal ul,
+.reveal ol {
+  display: block;
+}
+
+.reveal li {
+  margin-bottom: 0.4em;
+}
+
+/* ---------- Links ---------- */
+
+.reveal a,
+.reveal a:visited {
+  color: $thissle4 !important;
+  text-decoration: none !important;
+}
+
+.reveal a:hover,
+.reveal a:focus {
+  color: $thissle1 !important;
+}
+
+/* ---------- Code ---------- */
+
+.reveal code,
+.reveal pre {
+  color: $ppuff4 !important;
+  background: rgba($ppuff4, 0.05) !important;
+  font-family: monospace !important;
+  text-shadow: none !important;
+}
+
+.reveal pre {
+  border: 1px solid rgba($ppuff4, 0.2);
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: 0 6px 16px rgba($ppuff4, 0.12);
+}
+
+/* ---------- Tables ---------- */
+
+.reveal table {
+  border-collapse: collapse;
+  border-spacing: 0;
+  color: $text;
+  font-family: "Times New Roman", Times, serif !important;
+}
+
+.reveal table th {
+  color: $ppuff4 !important;
+  font-weight: 700;
+}
+
+.reveal table td,
+.reveal table th {
+  border-bottom: 1px solid rgba($text, 0.15);
+  padding: 0.5em;
+}
+
+/* ---------- White content cards ---------- */
+
+.reveal .bio-card,
+.reveal .readings,
+.reveal .courses-list,
+.reveal .introduction,
+.reveal .methods,
+.reveal .analysis-results,
+.reveal .conc {
+  background: #ffffff !important;
+  border-radius: 12px;
+  padding: 1.25rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 6px 16px rgba($ppuff4, 0.12);
+}
+
+/* ---------- Blockquotes ---------- */
+
+.reveal blockquote {
+  background: #ffffff !important;
+  border-left: 5px solid $ppuff4;
+  border-radius: 0 12px 12px 0;
+  padding: 1rem 1.5rem;
+  box-shadow: 0 6px 16px rgba($ppuff4, 0.12);
+  color: $text !important;
+}
+
+/* ---------- Slide number ---------- */
+
+.reveal .slide-number {
+  color: $ppuff4 !important;
+  background: transparent !important;
+  font-family: "Times New Roman", Times, serif !important;
+}
+
+/* ---------- Navigation controls ---------- */
+
+.reveal .controls {
+  color: $ppuff4 !important;
+}
+
+.reveal .progress {
+  color: $thissle4 !important;
+  background: rgba($ppuff4, 0.15) !important;
+}
+
+/* ---------- Selection ---------- */
+
+.reveal ::selection {
+  background: $thissle !important;
+  color: $text !important;
+}
+
+/* ---------- Print and PDF export ---------- */
+
+@media print {
+  .reveal-viewport,
+  .reveal,
+  .reveal .slides section {
+    background: $cornslk3 !important;
+  }
+}
+
+/* ==================================================
+   CUSTOM LINKS IN TOC
+   ================================================== */
+
+.custom-toc-links {
+  margin-top: 1.25rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba($text, 0.15);
+
+  /* Force everything inside into a vertical column */
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+}
+
+/* LINKS heading */
+.custom-toc-links-title {
+  color: $thissle4 !important;
+  font-family: "Times New Roman", Times, serif !important;
+  font-size: 0.85rem !important;
+  font-weight: 700 !important;
+  line-height: 1.4 !important;
+  margin: 0 0 0.35rem 0 !important;
+  padding: 0 !important;
+}
+
+/* Individual links */
+.custom-toc-links a {
+  display: block !important;
+  width: auto !important;
+  color: $text !important;
+  font-family: "Times New Roman", Times, serif !important;
+  font-size: 0.85rem !important;
+  line-height: 1.4 !important;
+  text-decoration: none !important;
+  margin: 0.15rem 0 !important;
+  padding: 0 !important;
+}
+
+/* Hover */
+.custom-toc-links a:hover {
+  color: $thissle4 !important;
+}

@@ -1,0 +1,23 @@
+project:
+  type: website
+  render:
+    - "*.qmd"
+    - "!appendix.qmd"
+  preview:
+    port: 4200
+    browser: true
+website:
+  title: "Lucas Alderfer and Hunter Evans"
+  description: ""
+  site-url: ""
+  search: false
+format:
+  html:
+    theme:
+      light: [flatly, styles.scss]
+    mainfont: "Lato"
+    monofont: "Fira Code"
+    toc: false
+    toc-depth: 3
+    page-layout: full
+    fontsize: 1.05em
